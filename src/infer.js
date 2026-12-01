@@ -332,6 +332,8 @@ function infer(manifest, opts = {}) {
   // lexical cleanup for loose tensors the shapes could not place
   if (lex) for (const [n, t] of Object.entries(out.tensors)) if (t.block == null && (t.kind === "other" || t.kind === "adapter" || t.kind === "head" && t.role === "pool/proj" && /merger|projector|multi_modal|mm_proj|connector/i.test(n))) {
     if (/(^|\.)(lm_head|classifier|score|qa_outputs|proj_out|head|joint)/i.test(n)) t.kind = "head";
+    // a lookup table whose width happens to equal another component's (Qwen3-Omni's codec_embedding.N [2048 × 1024])
+    else if (t.kind === "adapter" && /(^|[._])(embedding|embeddings|embed_tokens|wte)(\.\d+)?\.weight$/i.test(n) && !/merger|projector|proj\b|connector/i.test(n)) Object.assign(t, {kind: "embed", role: "tokens"});
     else if (/merger|projector|multi_modal|mm_proj|adapter|connector|mlp1/i.test(n)) t.kind = "adapter";
     else if (/embed|wte|wpe|position|pos_emb|token_type|cls_token|mask_token/i.test(n) && t.kind === "other") t.kind = "embed";
     else if (/conv|patch|subsampl|feature_extractor/i.test(n) && t.kind === "other") t.kind = "conv";
@@ -378,7 +380,10 @@ function infer(manifest, opts = {}) {
     const M2 = ns.filter(n => T[n].shape.length === 2); if (!M2.length) continue;
     const outsW = new Set(M2.map(n => T[n].shape[0])), insW = new Set(M2.map(n => T[n].shape[1]));
     const src = [...insW].find(w => !outsW.has(w)) || T[M2[0]].shape[1], dst = [...outsW].find(w => !insW.has(w)) || T[M2[M2.length - 1]].shape[0];
-    const from = comps.find(c => c.d === src && c.d !== dst) || comps.find(c => c.d !== dst && [4, 9, 16].some(k => c.d * k === src)) || comps.find(c => c.d === src), to = comps.find(c => c.d === dst && c !== from);
+    // several components can share a width (omni: talker.model and code2wav are both 1024 wide): prefer the nearest by path
+    const near = c => { const a = (key || "").split("."), b = (c.path || "").split("."); let k = 0; while (k < a.length && k < b.length && a[k] === b[k]) k++; return k; };
+    const depth = c => c.stacks.reduce((x, y) => x + y.n, 0), pick = f => comps.filter(f).sort((a, b) => near(b) - near(a) || depth(b) - depth(a))[0];
+    const from = pick(c => c.d === src && c.d !== dst) || pick(c => c.d !== dst && [4, 9, 16].some(k => c.d * k === src)) || pick(c => c.d === src), to = pick(c => c.d === dst && c !== from);
     if (!from || !to) continue;
     const merge = src !== from.d ? Math.round(Math.sqrt(src / from.d)) : 1;
     const A = {id: key || "(adapter)", path: key, stacks: [], d: dst, params: 0, bytes: 0, ev: [`maps ${from.id} (${from.d}${merge > 1 ? ` ×${merge}² merged = ${src}` : ""}) → ${to.id} (${dst})`], adapter: true, merge};
@@ -455,7 +460,7 @@ function infer(manifest, opts = {}) {
   const byD = d => comps.filter(c => c.d === d);
   for (const [n, t] of Object.entries(out.tensors)) if (t.kind === "adapter" && T[n].shape.length === 2) {
     const [o, i] = T[n].shape, to = byD(o).find(c => c.id !== t.comp) || byD(o)[0], from = comps.find(c => c.id === t.comp);
-    if (to && from && to !== from) addEdge(out, from.id, to.id, `adapter ${i}→${o}`);
+    if (to && from && to !== from && !from.adapter) addEdge(out, from.id, to.id, `adapter ${i}→${o}`);   // adapter components got their edges above
   }
   for (const C of comps) for (const st of C.stacks) for (const ty of st.types) for (const rg of ty.regions) if (rg.kind === "cross") {
     const src = comps.find(c => c !== C && (c.d === rg.kvIn || !rg.kvIn)); if (src) addEdge(out, src.id, C.id, "cross-attention");

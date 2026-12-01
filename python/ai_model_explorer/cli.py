@@ -6,6 +6,7 @@
   ai-model-explorer plot     MODEL -o anatomy.png            diagram as PNG, SVG or PDF
   ai-model-explorer report   MODEL -o report.html            self-contained HTML report
   ai-model-explorer memory   MODEL --context 32768           weights + KV cache estimate
+  ai-model-explorer serve-plan MODEL --gpus 2 --ctx 8192      vLLM / vLLM-Omni stages, edge payloads, placement, who waits
   ai-model-explorer compare  MODEL MODEL ... [--csv|--json]  side-by-side table
   ai-model-explorer fits     MODEL DEVICE [--context N]      will it fit; longest context that fits
   ai-model-explorer diff     A B                             what differs between two checkpoints
@@ -84,6 +85,26 @@ def main(argv=None) -> int:
     pn.add_argument("--text-only", action="store_true", help="count vision / audio towers as removable")
     pn.add_argument("--tokenizer", help="path to tokenizer.json (default: the model's own)")
     pn.add_argument("--json", action="store_true", help="print the plan as JSON")
+
+    sv = sub.add_parser("serve-plan", help="how to serve it with vLLM / vLLM-Omni: stages, edge payloads, GPU placement, who waits, draft config")
+    _model_args(sv)
+    sv.add_argument("--gpu", default="H100-80GB", help="GPU model (H100-80GB, H200-141GB, B200-180GB, A100-80GB, A100-40GB, L40S-48GB, RTX-4090-24GB, RTX-5090-32GB)")
+    sv.add_argument("--gpu-mem", type=float, help="GPU memory in GB, instead of --gpu's")
+    sv.add_argument("--gpus", type=int, default=2, help="GPUs in total (default 2)")
+    sv.add_argument("--nodes", type=int, default=1, help="nodes the GPUs are spread over (default 1)")
+    sv.add_argument("--ctx", type=int, default=8192, help="context length, max_model_len (default 8192)")
+    sv.add_argument("--concurrency", type=int, default=8, help="requests at once (default 8)")
+    sv.add_argument("--precision", choices=["bf16", "fp16", "fp8", "int4"], default="bf16", help="weight precision (default bf16)")
+    sv.add_argument("--util", type=float, default=0.9, help="gpu_memory_utilization (default 0.9)")
+    sv.add_argument("--prompt", type=int, help="prompt tokens per request (default 1024)")
+    sv.add_argument("--tokens", help="tokens each stage generates, e.g. 0=151,1=545")
+    sv.add_argument("--preset", help="cited workload, e.g. video_qa or chat_only for Qwen3-Omni; 'none' for no preset")
+    sv.add_argument("--stream", dest="stream", action="store_true", default=None, help="stream between stages (async_chunk)")
+    sv.add_argument("--no-stream", dest="stream", action="store_false", help="no streaming between stages")
+    sv.add_argument("--pd", action="store_true", help="split prefill and decode (single-stage LLM)")
+    sv.add_argument("--pin", help="put stages on nodes, e.g. 1=1,2=1")
+    sv.add_argument("--json", action="store_true", help="print the full plan as JSON")
+    sv.add_argument("--yaml-out", help="write the draft vLLM-Omni deploy YAML to this file")
 
     tx = sub.add_parser("tax", help="vocabulary tax: token-table rows (and bytes) a set of languages never uses; one model or many")
     tx.add_argument("models", nargs="*", help="Hub repo ids, folders, .safetensors or .gguf files")
@@ -267,6 +288,23 @@ def main(argv=None) -> int:
                 print(json.dumps(mdl.plan(langs, a.text_only, tokenizer=a.tokenizer, token=a.token), indent=1, ensure_ascii=False))
             else:
                 print(mdl.plan_text(langs, a.text_only, tokenizer=a.tokenizer, token=a.token))
+        elif a.cmd == "serve-plan":
+            kv = lambda x: {int(k): int(v) for k, v in (p.split("=") for p in x.split(",") if p.strip())} if x else None
+            kw = dict(gpu=a.gpu, gpus=a.gpus, nodes=a.nodes, ctx=a.ctx, concurrency=a.concurrency, precision=a.precision, util=a.util,
+                      prompt=a.prompt, tokens=kv(a.tokens), preset=("" if a.preset == "none" else a.preset), stream=a.stream, pd=a.pd,
+                      pin=kv(a.pin), gpu_mem_gb=a.gpu_mem)
+            if a.json or a.yaml_out:
+                r = mdl.serve_plan(**kw)
+                if a.yaml_out:
+                    if not r["export"].get("yaml"):
+                        print("error: no vLLM-Omni YAML for this plan: " + (r["export"].get("note") or "single-stage models use the command line"), file=sys.stderr)
+                        return 1
+                    open(a.yaml_out, "w", encoding="utf-8").write(r["export"]["yaml"])
+                    print(f"wrote {a.yaml_out}", file=sys.stderr)
+                if a.json:
+                    print(json.dumps(r, indent=1, ensure_ascii=False))
+            else:
+                print(mdl.serve_plan_text(**kw))
         elif a.cmd == "plot":
             mdl.plot(a.output, theme=a.theme, dpi=a.dpi)
             print(f"wrote {a.output}")

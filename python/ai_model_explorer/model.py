@@ -31,6 +31,7 @@ class Model:
     """The anatomy of one model. Create it with `explore()`."""
 
     def __init__(self, data: dict):
+        self._serve_in = data.pop("_serve_input", None)
         self.data = data
 
     # ------------------------------------------------------------------ basics
@@ -661,6 +662,74 @@ class Model:
         lev.sort(key=lambda x: -(x.get("saves") or x.get("params") or 0))   # same order as the website
         return lev
 
+    def serve_plan(self, gpu: str = "H100-80GB", gpus: int = 2, nodes: int = 1, ctx: int = 8192, concurrency: int = 8,
+                   precision: str = "bf16", util: float = 0.9, prompt: Optional[int] = None, tokens: Optional[dict] = None,
+                   preset: Optional[str] = None, stream: Optional[bool] = None, pd: bool = False, pin: Optional[dict] = None,
+                   gpu_mem_gb: Optional[float] = None) -> dict:
+        """How to serve the model with vLLM or vLLM-Omni: stages (with weights, active weights, KV cache, smallest
+        tensor-parallel size and GPU placement), what crosses each edge and how many bytes, decode steps per stage
+        ("who waits"), checks with their rules, and a draft deploy config. The same JavaScript as the website's
+        Serve plan, so the numbers match for the same inputs.
+        tokens: {stage_id: tokens it generates}; preset: a cited workload such as "video_qa" for Qwen3-Omni
+        (None = the pipeline's first preset, "" = none); pd: split prefill and decode for a single-stage LLM;
+        pin: {stage_id: node}. Every value in the result carries a provenance tag."""
+        if not self._serve_in:
+            raise ValueError("serve_plan needs a model loaded with explore() (the anatomy is not kept in saved JSON)")
+        eng, anatomy, shapes = self._serve_in
+        opt = {"gpu": gpu, "gpus": gpus, "nodes": nodes, "ctx": ctx, "concurrency": concurrency, "precision": precision, "util": util,
+               "model": self.data["source"].get("repo") or "MODEL"}
+        for k, v in (("prompt", prompt), ("stream", stream), ("pin", pin), ("gpu_mem_gb", gpu_mem_gb)):
+            if v is not None:
+                opt[k] = v
+        if preset is not None:
+            opt["preset"] = preset
+        if tokens:
+            opt["tokens"] = {str(k): int(v) for k, v in tokens.items()}
+        if pd:
+            opt["pd"] = True
+        return eng.serve(anatomy, shapes, self.config, opt)
+
+    def serve_plan_text(self, **kw) -> str:
+        """serve_plan() as a readable report."""
+        r = self.serve_plan(**kw)
+        p, i = r["pipeline"], r["inputs"]
+        lab = {"registry": "vLLM-Omni pipeline", "registry-thinker-only": "vLLM-Omni pipeline (thinker only)", "estimated": "estimated from the weights, not a supported vLLM-Omni pipeline",
+               "llm": "single-stage LLM (vLLM)", "llm-pd": "prefill / decode split (vLLM)", "diffusion": "single diffusion stage (estimated)", "encoder": "single encoder stage"}[p["kind"]]
+        L = [f"{self.name}: {lab}" + (f" {p['label']}, checked against vLLM-Omni {r['versions']['vllm_omni']}" if p["supported"] else ""),
+             f"  {i['gpus']}x {i['gpu']} on {i['nodes']} node(s), context {i['ctx']:,}, {i['concurrency']} requests at once, weights {i['precision']}, gpu_memory_utilization {i['util']}"
+             + (f", workload preset {i['preset']}" if i["preset"] else "")]
+        L.append("stages:")
+        for s in r["stages"]:
+            if s.get("off"):
+                L.append(f"  [{s['id']}] {s['name']}: off"); continue
+            kv = s.get("kv") or {}
+            kvt = (fmt_b(kv["per_token"]) + "/token" if kv.get("per_token") is not None else "KV unknown") if kv else "no KV cache"
+            pl = s.get("place")
+            where = f"node {pl['node']} GPU {','.join(map(str, pl['gpus']))}{' (shared)' if pl['shared'] else ''}, util {s['util']}" if pl else "NO GPU"
+            L.append(f"  [{s['id']}] {s['name']} ({s['engine']}): {fmt_n(s['params'])} weights, {fmt_n(s['active_params'])} active, "
+                     f"{fmt_b(s['weight_bytes'])}" + (f" + KV {fmt_b(s['kv_total'])} ({kvt})" if kv.get("per_token") else f" ({kvt})") + f"; TP {s['tp'] or '-'}; {where}; {s.get('steps') or 0} steps")
+        if r["edges"]:
+            L.append("edges:")
+            for e in r["edges"]:
+                a, b = r["stages"][e["from"]]["name"], r["stages"][e["to"]]["name"]
+                bpr = fmt_b(e["bytes_per_request"]) if e["bytes_per_request"] is not None else "?"
+                L.append(f"  {a} -> {b}: {e['kind']}, {fmt_b(e['bytes_per_unit']) if e['bytes_per_unit'] is not None else '?'} per {e['per']}, {bpr} per request"
+                         f" via {e['transport']['name']}{', streams' if e['streaming'] else ''}  [{e['formula']}]")
+        ws = r["stages"][r["who_waits"]]["name"] if r["who_waits"] is not None else None
+        if ws and len([s for s in r["stages"] if not s.get("off")]) > 1:
+            L.append(f"who waits: {ws} (relative estimate, not measured: " + ", ".join(f"{s['name']} {s.get('est_rel', 0):.2f}" for s in r["stages"] if not s.get("off")) + ")")
+        L.append("checks:")
+        for c in r["checks"]:
+            L.append(f"  [{c['level']}] {c['text']}")
+            L.append(f"         rule: {c['rule']}" + (f"  ({c['source']})" if c.get("source") else ""))
+        x = r["export"]
+        L.append("draft config:" if x.get("yaml") or x.get("commands") else "draft config: " + (x.get("note") or ""))
+        if x.get("yaml"):
+            L.append("  # " + x["file"]); L += ["  " + ln for ln in x["yaml"].rstrip().split("\n")]
+        for c in x.get("commands") or []:
+            L += ["  " + ln for ln in c.split("\n")]
+        return "\n".join(L)
+
     def plan_text(self, languages: Optional[List[str]] = None, text_only: bool = False, **kw) -> str:
         """plan() as a readable report: each lever, what it removes, and the size before and after."""
         lev = self.plan(languages, text_only, **kw)
@@ -711,7 +780,7 @@ def explore(model, token: Optional[str] = None, config: Optional[dict] = None, i
     if tf:
         return TfliteModel(tf)
     from .api import inspect
-    return Model(inspect(model, token=token, config=config, include_tensors=include_tensors, cache=cache))
+    return Model(inspect(model, token=token, config=config, include_tensors=include_tensors, cache=cache, keep_ir=True))
 
 
 def compare(models: Iterable, token: Optional[str] = None) -> List[dict]:

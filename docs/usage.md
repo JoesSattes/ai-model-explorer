@@ -131,6 +131,43 @@ token, the Hub's own count and whether it matches, config check, bytes read); a 
 Repos come from the arguments, from `--file` (one repo id per line; blank lines and lines starting with `#` are
 skipped), or both. Without `-o` the CSV goes to standard output; `--workers` sets the number of parallel requests (default 4).
 
+### `serve-plan`: how to serve it with vLLM or vLLM-Omni
+
+```bash
+ai-model-explorer serve-plan Qwen/Qwen3-Omni-30B-A3B-Instruct --preset video_qa          # Thinker → Talker → Code2Wav
+ai-model-explorer serve-plan Qwen/Qwen3-Omni-30B-A3B-Instruct --gpus 4 --nodes 2 --pin 1=1 --yaml-out serve_plan.yaml
+ai-model-explorer serve-plan Qwen/Qwen3-8B --gpus 2 --pd --prompt 4000 --json              # prefill / decode split
+```
+
+The same plan as the website's Serve plan, computed by the same `serve.js`, so the JSON matches for the same inputs.
+It answers four questions before you write a serving config: how many stages there are and which one runs the most decode
+steps (not only which is biggest); what crosses each edge between stages and how many bytes per token and per request;
+which edges can stream (`async_chunk`); and which stage everyone waits on. Size decides placement; loop count decides who waits.
+
+- **Stages** come from a small registry of the pipelines vLLM-Omni ships (`src/serve_registry.js`: Qwen3-Omni, Qwen2.5-Omni,
+  BAGEL), each linked to its `pipeline.py` and checked against vLLM-Omni v0.34.0. A model that is not listed gets a split read off
+  its top-level weight names, labelled *estimated, not a supported vLLM-Omni pipeline*; a plain LLM is one stage, or two with `--pd`.
+- **Per stage**: weights, active weights (routed experts × top-k from config.json), weight bytes at `--precision`, KV cache per token
+  (from the stage's own key/value widths; latent attention from `kv_lora_rank + qk_rope_head_dim`), KV at `--ctx` × `--concurrency`,
+  the smallest tensor-parallel size that fits `GPU memory × --util`, and where it sits.
+- **Edges**: payload kind, bytes per token or frame (the producer's width × vectors × dtype, from the vLLM-Omni stage-input code),
+  bytes per request, transport (SharedMemoryConnector on one node, MooncakeTransferEngineConnector across nodes) and whether it streams.
+- **Who waits**: share of weights next to share of decode steps, and a relative time estimate (bytes read per step × steps). The
+  estimate is for comparing stages only; it is not a benchmark.
+- **Checks** each state their rule and inputs; **export** writes a draft deploy overlay (`base_config:` the bundled YAML) or a
+  `vllm serve` command line. Verify before use.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--gpu`, `--gpu-mem` | `H100-80GB` | GPU model, or its memory in GB |
+| `--gpus`, `--nodes` | 2, 1 | GPUs in total and the nodes they are spread over |
+| `--ctx`, `--concurrency` | 8192, 8 | `max_model_len` and requests at once (KV is sized for both) |
+| `--precision`, `--util` | `bf16`, 0.9 | weight precision; `gpu_memory_utilization` |
+| `--prompt`, `--tokens 0=151,1=545` | 1024, 256 | prompt tokens; tokens each stage generates |
+| `--preset` | the pipeline's first | cited workload (`video_qa`, `chat_only` for Qwen3-Omni); `none` for no preset |
+| `--stream` / `--no-stream`, `--pd`, `--pin 1=1` | | async_chunk; prefill/decode split; put a stage on a node |
+| `--json`, `--yaml-out FILE` | | full plan as JSON; write the draft YAML |
+
 ### `ready`, `census`: the Deploy-Ready board and the Hub census, from the terminal
 
 ```bash

@@ -123,9 +123,9 @@ nav.top{position:sticky;top:0;z-index:20;background:var(--ground);border-bottom:
 nav.top .wrap{display:flex;align-items:center;gap:22px;height:56px}
 .brand{font-weight:700;display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap;font-size:16px}
 .brand svg,.brand img{flex:none;border-radius:6px}
-nav.top a.l{font-size:14.5px;color:var(--soft);text-decoration:none}nav.top a.l:hover{color:var(--ink)}
+nav.top a.l{font-size:14.5px;color:var(--soft);text-decoration:none;white-space:nowrap}nav.top a.l:hover{color:var(--ink)}
 nav.top .sp{flex:1}
-#navModel{font-size:13.5px;color:var(--dim);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#navModel{font-size:13.5px;color:var(--dim);max-width:260px;min-width:0;flex-shrink:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lang{display:flex;border:1px solid var(--control);border-radius:var(--r);overflow:hidden}.lang button{font:600 13px var(--sans);background:var(--surface);border:0;color:var(--soft);padding:5px 10px;cursor:pointer}.lang button.on{background:var(--ink);color:var(--on-ink)}
 /* first screen */
 .hero{padding:44px 0 24px}
@@ -168,9 +168,26 @@ nav.top .sp{flex:1}
 #cur .note{grid-column:1/-1;font-size:14px;color:var(--soft);margin-top:0}
 .note{font-size:14px;color:var(--dim);margin-top:10px}
 /* anatomy */
+#serveBox{margin-top:16px;padding:22px 26px}#serveBox h4{margin:22px 0 8px;font-size:16px}.svhead{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}.svhead b{margin:0 8px}.svref{font-size:13px}
+.svknobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 14px;margin-top:16px}.svf{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--soft)}.svf span{display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.svf input,.svf select{font:500 14px var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--control);border-radius:8px;padding:6px 8px;width:100%;box-sizing:border-box}
+#serveBox .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center;font-size:13.5px}.svpre .xk{margin-right:4px}.svpn{font-size:12.5px;flex-basis:100%}
+.svtog label{display:inline-flex;gap:6px;align-items:center;margin-right:14px}
+#svSvg{width:100%;height:auto;display:block;margin-top:12px}#svSvg .svstage,#svSvg .svedge{cursor:pointer}#svSvg .svstage:hover rect{stroke:var(--ink)}#svSvg .svedge:hover path+path,#svSvg .svedge.on path+path{filter:brightness(1.25)}
+#svSvg .svn{font:700 26px var(--sans);fill:var(--ink)}#svSvg .svi{font:600 30px var(--sans);fill:var(--soft)}#svSvg .svb{font:700 34px var(--sans);fill:var(--ink)}#svSvg .svk{font:400 17px var(--sans);fill:var(--soft)}
+#svSvg .svg{font:600 17px var(--mono);fill:var(--ok)}#svSvg .svg.bad{fill:var(--neg)}#svSvg .svel{font:500 16px var(--sans);fill:var(--ink)}#svSvg .svel.b{font-weight:700}#svSvg .svel2{font:400 14px var(--mono);fill:var(--dim)}
+#svSvg .svo{font:600 19px var(--mono);fill:var(--soft)}#svSvg .svnl{font:600 15px var(--mono);fill:var(--dim)}#svSvg .svw{font:700 17px var(--sans);fill:var(--dec)}
+.svptr{font-size:13px;margin:6px 0 0}.svleg{margin-left:10px;white-space:nowrap}.svleg i{display:inline-block;width:18px;height:4px;border-radius:2px;margin:0 6px 2px 10px;vertical-align:middle}
+.svgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:8px}.svdet{border-left:1px solid var(--rule);padding-left:22px}.svdet h4{margin-top:22px}.svsrc{font-size:12.5px;margin-top:10px}
+.svbr{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;align-items:center;margin:10px 0}.svbr b{grid-row:span 2;font-size:14px}.svbw{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--soft)}
+.svbw div{flex:1;height:10px;border-radius:5px;background:var(--rule);overflow:hidden}.svbw i{display:block;height:100%;border-radius:5px}.svbw span{width:120px;font-variant-numeric:tabular-nums}.sve{display:flex;align-items:center;gap:4px}
+.svchk{list-style:none;padding:0;margin:0}.svchk li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--rule)}.svchk li>i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 12.5px var(--sans);font-style:normal;color:#fff}
+.svchk li.warn>i{background:var(--neg)}.svchk li.info>i{background:var(--enc)}.svchk li.ok>i{background:var(--ok)}.svchk p{margin:0;font-size:14px;line-height:1.5}.svchk p.dim{font-size:12.5px;margin-top:3px}
+.svx{background:var(--glass2,rgba(127,127,127,.08));border:1px solid var(--rule);border-radius:10px;padding:12px 14px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);white-space:pre;overflow:auto;max-height:420px}
+@media (max-width:820px){.svgrid{grid-template-columns:1fr}.svdet{border-left:0;padding-left:0}#serveBox{padding:16px}}
 #archBox{margin-top:16px;padding:18px 20px}
 #archSvg{width:100%;height:auto;display:block}#archSvg .acomp{cursor:pointer}#archSvg .acomp:hover>rect:first-child{stroke:var(--ink)}
-#archSvg .at{font:600 15px var(--sans)}#archSvg .am{font:500 17px var(--mono);fill:var(--ink)}#archSvg .ab{font:600 28px var(--sans);fill:var(--ink)}#archSvg .as{font:400 16px var(--sans);fill:var(--soft)}
+#archSvg .ag{font:600 15px var(--mono);fill:var(--soft);letter-spacing:.04em}#archSvg .at{font:600 15px var(--sans)}#archSvg .am{font:500 17px var(--mono);fill:var(--ink)}#archSvg .ab{font:600 28px var(--sans);fill:var(--ink)}#archSvg .as{font:400 16px var(--sans);fill:var(--soft)}
 .alegend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--soft);margin:10px 2px 2px}.alegend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .agrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;margin-top:18px}.agrid>div{min-width:0}
 .ahead{font-size:16px;font-weight:600;margin-bottom:4px}
@@ -249,6 +266,7 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}footer a{color:v
 #about .about{max-width:860px;padding:40px 0 10px}#about h2{font-size:26px;margin:28px 0 10px;color:var(--ink)}#about h3{font-size:17px;margin:18px 0 4px;color:var(--ink)}#about p{color:var(--soft);line-height:1.65;margin:0 0 10px}#about code{font-family:'IBM Plex Mono',monospace;font-size:.92em;background:var(--glass2);padding:1px 6px;border-radius:6px;color:var(--ink)}#about a{color:var(--ink)}
 footer .cite{margin-top:16px;max-width:860px}footer .cite summary{cursor:pointer;color:var(--ink);font-weight:600}footer .citeref{margin:10px 0 8px;color:var(--soft)}
 footer .cite pre{background:var(--glass2);border:1px solid var(--line,rgba(127,127,127,.25));border-radius:10px;padding:12px 14px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);white-space:pre-wrap;word-break:break-word;margin-bottom:8px}
+@media (max-width:1360px){#navModel{display:none}nav.top .wrap{gap:18px}}
 @media (max-width:1100px){.hgrid{grid-template-columns:1fr}.iogrid{grid-template-columns:1fr 1fr}.iomid{grid-column:1/-1;order:-1}.ionums{grid-column:1/-1}.xdg,.agrid{grid-template-columns:1fr}.cgrid{grid-template-columns:1fr 1fr}.qplay,.rgrid{grid-template-columns:1fr}#cur{grid-template-columns:1fr}}
 @media (max-width:760px){
   nav.top .wrap{gap:12px;padding:0 16px}nav.top a.l,#navModel{display:none}.wrap{padding:0 16px}section{padding:56px 0 8px}
@@ -270,7 +288,7 @@ footer .cite pre{background:var(--glass2);border:1px solid var(--line,rgba(127,1
 <body>
 <nav class="top"><div class="wrap">
   <a class="brand" href="#top"><img src="../assets/logo.svg" width="24" height="24" alt="" aria-hidden="true"><span data-i="brand">AI Model Explorer</span></a>
-  <a class="l" href="#arch" data-i="nav_arch">โครงสร้าง</a><a class="l" href="#big" data-i="nav_big">ภาพรวม</a><a class="l" href="#map" data-i="nav_map">แผนที่ layer</a><a class="l" href="#concepts" data-i="nav_concepts">แนวคิด</a><a class="l" href="#report" data-i="nav_report">รายงาน</a><a class="l" href="../census/" data-i="nav_census">สำรวจ Hub (Census)</a>
+  <a class="l" href="#arch" data-i="nav_arch">โครงสร้าง</a><a class="l" href="#serve" data-i="nav_serve">แผนเสิร์ฟ</a><a class="l" href="#big" data-i="nav_big">ภาพรวม</a><a class="l" href="#map" data-i="nav_map">แผนที่ layer</a><a class="l" href="#concepts" data-i="nav_concepts">แนวคิด</a><a class="l" href="#report" data-i="nav_report">รายงาน</a><a class="l" href="../census/" data-i="nav_census">สำรวจ Hub (Census)</a>
   <span class="sp"></span><span id="navModel"></span>
   <button class="theme" id="themeBtn" type="button" aria-label="Theme"><svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   <div class="lang" role="group" aria-label="Language"><button data-lang="th">TH</button><button data-lang="en">EN</button></div>
@@ -303,9 +321,15 @@ footer .cite pre{background:var(--glass2);border:1px solid var(--line,rgba(127,1
   <div class="panel" id="cutBox"></div>
 </div></section>
 
+<section id="serve"><div class="wrap">
+  <h2 class="sec" data-i="sv_h2">แผนเสิร์ฟด้วย vLLM / vLLM-Omni</h2><p class="lead" data-i="sv_lead">โมเดลนี้แบ่งเป็นกี่ stage อะไรวิ่งข้ามแต่ละเส้นและหนักแค่ไหน แต่ละ stage ควรอยู่ GPU ไหน และ stage ไหนที่ทุกคนต้องรอ ขนาดบอกว่าวางที่ไหน จำนวนรอบ decode บอกว่าใครรอใคร</p>
+  <div class="panel" id="serveBox"></div>
+</div></section>
+
 <section id="big"><div class="wrap">
   <h2 class="sec" id="bigH2"></h2>
   <p class="lead" data-i="big_lead">กด ▶ เล่นทีละขั้น เพื่อเดินทีละส่วน: แต่ละส่วนรับอะไรเข้า ส่งอะไรออก และทำไปทำไม · คลิกส่วนไหนก็ได้เพื่อเปิดดูข้างใน · เปลี่ยน lens เพื่อดูว่า weight, compute, จำนวน op หรือ precision อยู่ตรงไหน</p>
+  <p class="note" id="bigNote" hidden></p>
   <div class="xbar"><span class="xk" data-i="lens">มุมมอง</span>
     <button class="chip" data-xl="weights" data-i="lens_weights">Weights</button><button class="chip" data-xl="compute" data-i="lens_compute">Compute</button><button class="chip" data-xl="ops" data-i="lens_ops">TFLite ops</button><button class="chip" data-xl="precision" data-i="lens_precision">Precision</button><button class="chip" data-xl="fragility" data-i="lens_fragility">Fragility</button>
     <span class="xsay" id="lensSay"></span></div>
@@ -614,6 +638,49 @@ window.I18N = {
   arch_h2: ["โครงสร้างของโมเดล", "Anatomy"],
   arch_lead: ["แต่ละกล่องคือหนึ่งส่วนของโมเดล เรียงตามทางที่ข้อมูลไหล แถบสีคือชนิดของแต่ละ layer คลิกกล่องเพื่อดูว่าข้างในมีอะไร และค่าแต่ละค่ามาจากไหน", "Each box is one part of the model, in the order data flows through it. The strip shows the type of every layer. Click a box to see what is inside and where each value comes from."],
   hp_check: ["config ตรงกับ weight", "config vs weights"],
+  sv_active_s: ["ใช้งาน/token", "active"],
+  svr_estimated: ["model_type ไม่อยู่ใน pipeline registry ของ vLLM-Omni", "-"], svr_weights_split: ["หมายเหตุใน registry", "-"], svr_unassigned: ["ทุก tensor ต้องอยู่ใน stage ใด stage หนึ่ง", "-"],
+  svr_no_fit: ["weight + KV ที่ context และ concurrency ที่ตั้ง ≤ หน่วยความจำ GPU × gpu_memory_utilization × TP และ TP ≤ จำนวน GPU ต่อ node", "-"], svr_no_gpu: ["ทุก stage ต้องมี GPU ของตัวเอง", "-"],
+  svr_tp1: ["weight + KV ≤ งบของ GPU หนึ่งตัว", "-"], svr_cross_node: ["เส้นที่ข้าม node ส่ง payload ผ่านเครือข่ายทุก request", "-"],
+  svr_shared_over: ["stage ที่ใช้ GPU ร่วมกัน: weight + KV ของทุกตัวรวมกัน ≤ หน่วยความจำ × gpu_memory_utilization และแต่ละตัวอยู่ในส่วนของตัวเอง", "-"],
+  svr_who_waits: ["เตือนเมื่อ stage หนึ่งวน decode อย่างน้อย 2 เท่าของ stage ที่ใหญ่ที่สุด (กฎง่ายๆ ของเครื่องมือนี้)", "-"], svr_stream_off: ["pipeline ของ vLLM-Omni กำหนด async_chunk ให้เส้นนี้ แต่ปิดอยู่", "-"],
+  svr_dynamo: ["Dynamo โหมด disaggregated กับ async_chunk", "-"], svr_pd: ["แยก prefill/decode", "-"], svr_single: ["LLM ข้อความ stage เดียว", "-"], svr_kv_unknown: ["KV ต่อ token จากความกว้าง k/v projection หรือ config.json", "-"],
+  big_stages: ["ภาพนี้ตามเส้นทางของ {a} (เข้า → ข้อความ) ส่วน {b} ที่ทำงานต่อจากนั้นดูได้ในแผนเสิร์ฟ", "This view follows {a} (input → text). {b}, which run after it, are laid out in the serve plan."],
+  nav_serve: ["แผนเสิร์ฟ", "Serve plan"],
+  sv_h2: ["แผนเสิร์ฟด้วย vLLM / vLLM-Omni", "Serve plan for vLLM / vLLM-Omni"],
+  sv_lead: ["โมเดลนี้แบ่งเป็นกี่ stage อะไรวิ่งข้ามแต่ละเส้นและหนักแค่ไหน แต่ละ stage ควรอยู่ GPU ไหน และ stage ไหนที่ทุกคนต้องรอ ขนาดบอกว่าวางที่ไหน จำนวนรอบ decode บอกว่าใครรอใคร", "How the model splits into serving stages, what crosses each edge and how large it is, where each stage sits on your GPUs, and which stage everyone waits on. Size decides placement; loop count decides who waits."],
+  sv_none: ["แผนเสิร์ฟต้องใช้ weight แบบ safetensors (template จาก .tflite ไม่มีข้อมูลพอ)", "The serve plan needs safetensors weights (a .tflite template does not carry enough)."],
+  sv_reg: ["pipeline ที่ vLLM-Omni รองรับ", "vLLM-Omni pipeline"], sv_est: ["ประมาณจาก weight ไม่ใช่ pipeline ที่ vLLM-Omni รองรับ", "estimated from the weights, not a supported vLLM-Omni pipeline"],
+  sv_llm: ["LLM stage เดียว (vLLM)", "single-stage LLM (vLLM)"], sv_pd: ["แยก prefill / decode (vLLM)", "prefill / decode split (vLLM)"], sv_diff: ["diffusion stage เดียว (ประมาณการ)", "single diffusion stage (estimated)"],
+  sv_enc: ["encoder stage เดียว", "single encoder stage"], sv_checked: ["ตรวจกับ vLLM-Omni {v}", "checked against vLLM-Omni {v}"],
+  sv_preset: ["โหลดงาน", "Workload"], sv_custom: ["กำหนดเอง", "Custom"],
+  sv_gpu: ["GPU", "GPU"], sv_gpus: ["จำนวน GPU", "GPUs"], sv_nodes: ["node", "Nodes"], sv_ctx: ["context (max_model_len)", "Context (max_model_len)"], sv_conc: ["request พร้อมกัน", "Concurrency"],
+  sv_prec: ["precision ของ weight", "Weight precision"], sv_util: ["gpu_memory_utilization", "gpu_memory_utilization"], sv_prompt: ["token ขาเข้า", "Prompt tokens"],
+  sv_out: ["token ที่ {s} สร้าง", "Tokens {s} generates"], sv_steps: ["รอบ denoise ของ {s}", "{s} denoising steps"],
+  sv_stream: ["stream ระหว่าง stage (async_chunk)", "Stream between stages (async_chunk)"], sv_pdt: ["แยก prefill / decode", "Split prefill / decode"],
+  sv_ptr: ["orchestrator ส่งแค่ตัวอ้างอิง (pointer)", "Orchestrator passes references only"], sv_pin: ["วาง {s} ที่ node", "Put {s} on node"], sv_auto: ["อัตโนมัติ", "auto"],
+  sv_ptr_on: ["ข้อมูลวิ่งตรงจาก stage ถึง stage ผ่าน connector ส่วน orchestrator ถือแค่ตัวอ้างอิง (เส้นประ)", "Data goes stage to stage through the connector; the orchestrator holds only references (dashed)."],
+  sv_ptr_off: ["ทุกอย่างวิ่งผ่าน process เดียว: payload ทุกก้อนต้องผ่าน orchestrator สองครั้ง", "Everything goes through one process: every payload passes the orchestrator twice."],
+  sv_orch: ["orchestrator", "orchestrator"], sv_refs: ["ตัวอ้างอิง", "refs"], sv_node: ["node {n}", "node {n}"], sv_shared: ["ใช้ GPU ร่วม", "shared GPU"], sv_nofit: ["ใส่ไม่ลง", "does not fit"],
+  sv_off: ["ปิดอยู่", "off"], sv_stream_on: ["stream", "streams"], sv_per_req: ["/ request", "/ request"],
+  sv_bars: ["น้ำหนักเทียบจำนวนรอบ", "Weights vs loops"], sv_bars_lead: ["แท่งบนคือสัดส่วน weight แท่งล่างคือสัดส่วนรอบ decode ต่อ request", "Top bar: share of the weights. Bottom bar: share of the decode steps per request."],
+  sv_w: ["weight", "weights"], sv_l: ["รอบ", "loops"], sv_estbar: ["เวลาโดยประมาณ (เทียบกัน ไม่ได้วัดจริง)", "Time, relative (estimate, not measured)"],
+  sv_estnote: ["ไบต์ที่อ่านต่อรอบ (weight ที่ใช้งาน ÷ request พร้อมกัน + KV ของ request นั้น) × จำนวนรอบ ใช้เทียบ stage กันเองเท่านั้น ไม่ใช่วินาที", "Bytes read per step (active weights ÷ concurrency + that request's KV) × steps. For comparing stages only; not seconds."],
+  sv_waits: ["ทุกคนรอ {s}", "Everyone waits on {s}"],
+  sv_detail: ["รายละเอียด", "Details"], sv_click: ["คลิก stage หรือเส้นเชื่อมในแผนภาพเพื่อดูตัวเลขและที่มา", "Click a stage or an edge in the diagram for its numbers and where they come from."],
+  sv_d_params: ["weight ทั้งหมด", "Weights"], sv_d_active: ["weight ที่ใช้ต่อ token", "Active per token"], sv_d_bytes: ["ขนาด weight ที่ {p}", "Weight bytes at {p}"],
+  sv_d_kvtok: ["KV cache ต่อ token", "KV cache per token"], sv_d_kvtot: ["KV ที่ {c} token × {n} request", "KV at {c} tokens × {n} requests"], sv_d_need: ["หน่วยความจำที่ต้องใช้", "Memory needed"],
+  sv_d_tp: ["tensor parallel ที่เล็กที่สุดที่ใส่ลง", "Smallest tensor-parallel size that fits"], sv_d_place: ["วางที่", "Placed on"], sv_d_util: ["gpu_memory_utilization", "gpu_memory_utilization"],
+  sv_d_steps: ["รอบต่อ request", "Steps per request"], sv_d_inner: ["ลูปข้างใน", "Inner loop"], sv_d_engine: ["engine", "Engine"], sv_d_comps: ["ส่วนประกอบ", "Components"],
+  sv_e_kind: ["สิ่งที่ส่ง", "Payload"], sv_e_unit: ["ไบต์ต่อ {u}", "Bytes per {u}"], sv_e_units: ["จำนวน {u} ต่อ request", "{u}s per request"], sv_e_req: ["ไบต์ต่อ request", "Bytes per request"],
+  sv_e_stream: ["ส่งแบบ stream", "Streamed"], sv_e_resend: ["รวม left context ที่ส่งซ้ำทุก chunk", "with the left context re-sent each chunk"], sv_e_tr: ["ช่องทาง", "Transport"], sv_e_formula: ["สูตร", "Formula"],
+  sv_yes: ["ได้", "yes"], sv_no: ["ไม่ได้", "no"], sv_checks: ["ข้อมูลไหลแบบนี้สมเหตุสมผลไหม", "Is this data flow sensible?"], sv_rule: ["กฎ", "rule"], sv_inputs: ["ใช้ค่า", "inputs"],
+  sv_export: ["ร่าง config", "Draft config"], sv_export_lead: ["ร่างจาก AI Model Explorer ตรวจกับ vLLM-Omni {v} และ vLLM {w} ตรวจอีกครั้งก่อนใช้", "Draft from AI Model Explorer, checked against vLLM-Omni {v} and vLLM {w}. Verify before use."],
+  sv_copy: ["คัดลอก", "Copy"], sv_copied: ["คัดลอกแล้ว", "Copied"], sv_share: ["คัดลอกลิงก์แผนนี้", "Copy link to this plan"],
+  sv_ref: ["เทียบกับ deploy ที่ vLLM-Omni ให้มา: {l} ({g}× GPU)", "vLLM-Omni's own deploy: {l} ({g}× GPU)"], sv_src: ["ที่มา", "source"],
+  srct_user: ["ค่าที่ป้อน", "user input"], srct_src: ["vLLM-Omni / เปเปอร์", "vLLM-Omni / paper"],
+  srcd_user: ["ค่าที่คุณตั้ง (หรือค่าเริ่มต้นของเครื่องมือ)", "A value you set (or this tool's default)"], srcd_src: ["อ่านจาก source code, เอกสาร หรือเปเปอร์ของ vLLM-Omni ตามเวอร์ชันที่ระบุ", "Read from vLLM-Omni source, docs or a paper, at the pinned version"],
+  srcd_svest: ["เครื่องมือนี้คำนวณจากตัวเลขที่แสดง ไม่ได้วัดจริง", "Computed by this tool from the numbers shown; not measured"],
   srct_cfg: ["config", "config"], srct_meas: ["วัดจาก weight", "measured"], srct_est: ["ประมาณการ", "estimated"], srct_ok: ["ตรงกัน", "consistent"], srct_bad: ["ไม่ตรงกัน", "mismatch"],
   srcd_cfg: ["อ่านจาก config.json แล้วตรวจกับ shape ของ weight", "Read from config.json and checked against the weight shapes"],
   srcd_meas: ["คำนวณจากชื่อและ shape ของ tensor โดยตรง", "Computed directly from tensor names and shapes"],
@@ -1226,6 +1293,8 @@ function infer(manifest, opts = {}) {
   // lexical cleanup for loose tensors the shapes could not place
   if (lex) for (const [n, t] of Object.entries(out.tensors)) if (t.block == null && (t.kind === "other" || t.kind === "adapter" || t.kind === "head" && t.role === "pool/proj" && /merger|projector|multi_modal|mm_proj|connector/i.test(n))) {
     if (/(^|\.)(lm_head|classifier|score|qa_outputs|proj_out|head|joint)/i.test(n)) t.kind = "head";
+    // a lookup table whose width happens to equal another component's (Qwen3-Omni's codec_embedding.N [2048 × 1024])
+    else if (t.kind === "adapter" && /(^|[._])(embedding|embeddings|embed_tokens|wte)(\.\d+)?\.weight$/i.test(n) && !/merger|projector|proj\b|connector/i.test(n)) Object.assign(t, {kind: "embed", role: "tokens"});
     else if (/merger|projector|multi_modal|mm_proj|adapter|connector|mlp1/i.test(n)) t.kind = "adapter";
     else if (/embed|wte|wpe|position|pos_emb|token_type|cls_token|mask_token/i.test(n) && t.kind === "other") t.kind = "embed";
     else if (/conv|patch|subsampl|feature_extractor/i.test(n) && t.kind === "other") t.kind = "conv";
@@ -1272,7 +1341,10 @@ function infer(manifest, opts = {}) {
     const M2 = ns.filter(n => T[n].shape.length === 2); if (!M2.length) continue;
     const outsW = new Set(M2.map(n => T[n].shape[0])), insW = new Set(M2.map(n => T[n].shape[1]));
     const src = [...insW].find(w => !outsW.has(w)) || T[M2[0]].shape[1], dst = [...outsW].find(w => !insW.has(w)) || T[M2[M2.length - 1]].shape[0];
-    const from = comps.find(c => c.d === src && c.d !== dst) || comps.find(c => c.d !== dst && [4, 9, 16].some(k => c.d * k === src)) || comps.find(c => c.d === src), to = comps.find(c => c.d === dst && c !== from);
+    // several components can share a width (omni: talker.model and code2wav are both 1024 wide): prefer the nearest by path
+    const near = c => { const a = (key || "").split("."), b = (c.path || "").split("."); let k = 0; while (k < a.length && k < b.length && a[k] === b[k]) k++; return k; };
+    const depth = c => c.stacks.reduce((x, y) => x + y.n, 0), pick = f => comps.filter(f).sort((a, b) => near(b) - near(a) || depth(b) - depth(a))[0];
+    const from = pick(c => c.d === src && c.d !== dst) || pick(c => c.d !== dst && [4, 9, 16].some(k => c.d * k === src)) || pick(c => c.d === src), to = pick(c => c.d === dst && c !== from);
     if (!from || !to) continue;
     const merge = src !== from.d ? Math.round(Math.sqrt(src / from.d)) : 1;
     const A = {id: key || "(adapter)", path: key, stacks: [], d: dst, params: 0, bytes: 0, ev: [`maps ${from.id} (${from.d}${merge > 1 ? ` ×${merge}² merged = ${src}` : ""}) → ${to.id} (${dst})`], adapter: true, merge};
@@ -1349,7 +1421,7 @@ function infer(manifest, opts = {}) {
   const byD = d => comps.filter(c => c.d === d);
   for (const [n, t] of Object.entries(out.tensors)) if (t.kind === "adapter" && T[n].shape.length === 2) {
     const [o, i] = T[n].shape, to = byD(o).find(c => c.id !== t.comp) || byD(o)[0], from = comps.find(c => c.id === t.comp);
-    if (to && from && to !== from) addEdge(out, from.id, to.id, `adapter ${i}→${o}`);
+    if (to && from && to !== from && !from.adapter) addEdge(out, from.id, to.id, `adapter ${i}→${o}`);   // adapter components got their edges above
   }
   for (const C of comps) for (const st of C.stacks) for (const ty of st.types) for (const rg of ty.regions) if (rg.kind === "cross") {
     const src = comps.find(c => c !== C && (c.d === rg.kvIn || !rg.kvIn)); if (src) addEdge(out, src.id, C.id, "cross-attention");
@@ -1619,8 +1691,9 @@ const Plan = (() => {
   const layerNo = n => { const m = n.match(/(?:layers?|blocks?|h|block)\.(\d+)\./); return m ? +m[1] : null; };
 
   // ---------------------------------------------------------------- KV cache, layer by layer
-  function kvProfile(I, shapes, cfg, bits = 16) {
-    const c = tcfg(cfg), back = (I.comps || []).find(x => x.role === "backbone"); if (!back) return null;
+  // compId: any component that keeps a KV cache (a serving stage's own LM); default the backbone
+  function kvProfile(I, shapes, cfg, bits = 16, compId = null) {
+    const c = tcfg(cfg), back = (I.comps || []).find(x => compId ? x.id === compId : x.role === "backbone"); if (!back) return null;
     if ((I.hp && I.hp.kv_latent) || c.kv_lora_rank) return null;   // latent attention (MLA) caches a compressed vector, not k/v widths
     const by = {};
     for (const [n, t] of Object.entries(I.tensors || {})) {
@@ -1813,6 +1886,530 @@ const Plan = (() => {
   return {plan, kvProfile, vocabScripts, scriptOf, LANG};
 })();
 if (typeof module !== "undefined") module.exports = Plan;
+</script>
+<script>// Stage graphs that vLLM-Omni actually ships, one entry per model family. Nothing here is guessed: every stage,
+// engine type, payload and streaming rule points at the file it was read from, at the pinned version below.
+// A model that is not listed gets the split read off its weights, labelled "estimated, not a vLLM-Omni pipeline".
+// Shared by the website and the Python package (serve.js reads it), so both give the same answer.
+const SERVE_REGISTRY = (() => {
+  const OMNI = {version: "v0.34.0", commit: "06a28821a7f72bdb436c3df656b10f67fded0846", date: "2026-11-21",
+    repo: "https://github.com/vllm-project/vllm-omni"};
+  const VLLM = {version: "v0.34.0", commit: "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca", date: "2026-11-14",
+    repo: "https://github.com/vllm-project/vllm"};
+  const DYNAMO = {version: "v1.5.0", url: "https://docs.nvidia.com/dynamo/v1.5.0/knowledge-base/modular-components/backends/v-llm/v-llm-omni-disaggregated-serving"};
+  const at = (path, line) => `${OMNI.repo}/blob/${OMNI.version}/${path}${line ? "#L" + line : ""}`;
+  const atV = path => `${VLLM.repo}/blob/${VLLM.version}/${path}`;
+
+  // Papers whose numbers the presets and checks quote
+  const PAPERS = {
+    omni: {id: "arXiv:2602.02204v1", url: "https://arxiv.org/abs/2602.02204", title: "vLLM-Omni: Fully Disaggregated Serving for Any-to-Any Multimodal Models"},
+    report: {id: "arXiv:2610.09307v1", url: "https://arxiv.org/abs/2610.09307", title: "vLLM-Omni Technical Report: A Unified Serving Runtime for Omni-Modality Generation"},
+  };
+
+  // engine: "AR" = autoregressive (vLLM worker + scheduler: paged KV cache, continuous batching);
+  //         "generation" = non-autoregressive (codec, vocoder, DiT, VAE)
+  // weights: which tensors belong to the stage, by name
+  // payload on an edge: what the producer hands over per token (or frame), and the code that builds it
+  const FAMILIES = [
+    {key: "qwen3_omni_moe", label: "Qwen3-Omni (MoE)", model_type: ["qwen3_omni_moe"], arch: ["Qwen3OmniMoeForConditionalGeneration"],
+      source: at("vllm_omni/model_executor/models/qwen3_omni/pipeline.py"), deploy: "qwen3_omni_moe.yaml",
+      deploy_source: at("vllm_omni/deploy/qwen3_omni_moe.yaml"),
+      // the resolver loads the thinker alone when the checkpoint has no audio output (e.g. the Captioner)
+      thinker_only_if: {cfg: "enable_audio_output", equals: false, source: at("vllm_omni/model_executor/models/qwen3_omni/pipeline.py")},
+      stages: [
+        {id: 0, name: "Thinker", model_stage: "thinker", engine: "AR", exec: "llm_ar", hf_config: "thinker_config", text_config: "thinker_config.text_config",
+          weights: "^thinker\\.", output: "text"},
+        {id: 1, name: "Talker", model_stage: "talker", engine: "AR", exec: "llm_ar", hf_config: "talker_config", text_config: "talker_config.text_config",
+          weights: "^talker\\.", output: "codec codes",
+          inner: {what: "code predictor", weights: "^talker\\.code_predictor\\.", steps_cfg: "talker_config.code_predictor_config.num_code_groups", minus: 1,
+            note: "fills the other codebooks of every frame with its own small loop; no KV cache (it re-prefills each step)",
+            note_th: "เติม codebook ที่เหลือของทุก frame ด้วยลูปเล็กของตัวเอง ไม่มี KV cache (prefill ใหม่ทุกรอบ)",
+            source: at("vllm_omni/model_executor/models/common/qwen3_code_predictor.py")}},
+        {id: 2, name: "Code2Wav", model_stage: "code2wav", engine: "generation", exec: "llm_generation", hf_config: "code2wav_config",
+          weights: "^code2wav\\.", output: "audio"},
+      ],
+      edges: [
+        {from: 0, to: 1, kind: "hidden states", streamable: true,
+          per: "token", vectors: 2, width: {cfg: "thinker_config.text_config.hidden_size", stage: 0}, dtype: "activations",
+          what: "word embedding (layer 0) and the hidden state of talker_config.accept_hidden_layer, for every Thinker token",
+          what_th: "embedding ของคำ (layer 0) กับ hidden state ของ layer ที่ talker_config.accept_hidden_layer ระบุ ทุก token ของ Thinker",
+          source: at("vllm_omni/model_executor/stage_input_processors/qwen3_omni.py"),
+          stream_source: at("vllm_omni/model_executor/models/qwen3_omni/pipeline.py")},
+        {from: 1, to: 2, kind: "codec codes", streamable: true,
+          per: "frame", vectors: 1, width: {cfg: "talker_config.code_predictor_config.num_code_groups"}, dtype: "int64",
+          what: "one code per codebook for every audio frame the Talker decodes",
+          what_th: "code หนึ่งตัวต่อ codebook ทุก frame เสียงที่ Talker decode ออกมา",
+          // async_chunk re-sends codec_left_context_frames with every codec_chunk_frames chunk
+          chunk: {frames: 25, left_context: 25, source: at("vllm_omni/deploy/qwen3_omni_moe.yaml")},
+          source: at("vllm_omni/model_executor/stage_input_processors/qwen3_omni.py"),
+          stream_source: at("vllm_omni/model_executor/models/qwen3_omni/pipeline.py")},
+      ],
+      // the deploy vLLM-Omni ships for this model (2x H100): what a plan can be compared with
+      reference: {gpus: 2, layout: "Thinker on GPU 0; Talker and Code2Wav share GPU 1", util: [0.9, 0.6, 0.1], async_chunk: true},
+      presets: [
+        {id: "video_qa", label: ["วิดีโอถามตอบ (เปเปอร์ vLLM-Omni)", "Video Q&A (vLLM-Omni paper)"], tokens: {0: 151, 1: 545},
+          note: "Average output per request on video input: 150.9 text tokens (Thinker), 545.4 audio tokens (Talker); Sec. 4.2.",
+          note_th: "ค่าเฉลี่ยต่อ request เมื่อป้อนวิดีโอ: Thinker สร้างข้อความ 150.9 token, Talker สร้างเสียง 545.4 token (หัวข้อ 4.2)", source: PAPERS.omni},
+        {id: "chat_only", label: ["แชตอย่างเดียว (ปิด Talker)", "Chat only (Talker off)"], tokens: {0: 256, 1: 0}, off: [1, 2],
+          note: "Text answers only: the Talker and Code2Wav never run. Token count is a user input.",
+          note_th: "ตอบเป็นข้อความอย่างเดียว Talker กับ Code2Wav ไม่ทำงานเลย จำนวน token เป็นค่าที่ป้อนเอง"},
+      ]},
+    {key: "qwen2_5_omni", label: "Qwen2.5-Omni", model_type: ["qwen2_5_omni"], arch: ["Qwen2_5OmniModel", "Qwen2_5OmniForConditionalGeneration"],
+      source: at("vllm_omni/model_executor/models/qwen2_5_omni/pipeline.py"), deploy: "qwen2_5_omni.yaml",
+      deploy_source: at("vllm_omni/deploy/qwen2_5_omni.yaml"),
+      stages: [
+        {id: 0, name: "Thinker", model_stage: "thinker", engine: "AR", exec: "llm_ar", hf_config: "thinker_config", text_config: "thinker_config.text_config",
+          weights: "^thinker\\.", output: "text"},
+        {id: 1, name: "Talker", model_stage: "talker", engine: "AR", exec: "llm_ar", hf_config: "talker_config", text_config: "talker_config",
+          weights: "^talker\\.", output: "codec tokens"},
+        {id: 2, name: "Code2Wav", model_stage: "code2wav", engine: "generation", exec: "llm_generation", hf_config: "token2wav_config",
+          weights: "^token2wav\\.", output: "audio"},
+      ],
+      edges: [
+        {from: 0, to: 1, kind: "hidden states", streamable: false,
+          per: "token", vectors: 1, width: {cfg: "thinker_config.text_config.hidden_size", stage: 0}, dtype: "float32",
+          what: "the Thinker's last-layer hidden state for every token, cast to float32",
+          what_th: "hidden state ชั้นสุดท้ายของ Thinker ทุก token แปลงเป็น float32",
+          source: at("vllm_omni/model_executor/stage_input_processors/qwen2_5_omni.py")},
+        {from: 1, to: 2, kind: "codec codes", streamable: false,
+          per: "frame", vectors: 1, width: {fixed: 1}, dtype: "int64",
+          what: "the Talker's codec token ids",
+          what_th: "id ของ codec token ที่ Talker สร้าง",
+          source: at("vllm_omni/model_executor/stage_input_processors/qwen2_5_omni.py")},
+      ],
+      presets: []},
+    {key: "bagel", label: "BAGEL", model_type: ["bagel"], arch: ["BagelForConditionalGeneration", "OmniBagelForConditionalGeneration"],
+      source: at("vllm_omni/model_executor/models/bagel/pipeline.py"), deploy: "bagel.yaml",
+      deploy_source: at("vllm_omni/deploy/bagel.yaml"),
+      weights_note: "The split of BAGEL's shared checkpoint into the two stages is read from tensor names (generation-expert, VAE and timestep weights go to the DiT stage); it has not been checked against a BAGEL manifest.",
+      stages: [
+        {id: 0, name: "Thinker", model_stage: "thinker", engine: "AR", exec: "llm_ar", text_config: "llm_config", weights: "", output: "text"},
+        {id: 1, name: "DiT", model_stage: "dit", engine: "generation", exec: "diffusion",
+          weights: "moe_gen|(^|\\.)vae|time_embedder|latent_pos_embed|vae2llm|llm2vae", output: "image"},
+      ],
+      edges: [
+        {from: 0, to: 1, kind: "KV blocks", streamable: false, per: "token", kv: 0,
+          what: "the Thinker's KV cache for the prompt, read by the DiT's denoising steps",
+          what_th: "KV cache ของ prompt จาก Thinker ที่ DiT อ่านทุกรอบ denoise",
+          source: at("vllm_omni/model_executor/stage_input_processors/bagel.py")},
+      ],
+      presets: []},
+  ];
+
+  // How bytes move between stages (OmniConnector). No size threshold: shm_threshold_bytes was removed from vLLM-Omni.
+  const TRANSPORT = {
+    same_node: {name: "SharedMemoryConnector", note: "Default for stages on one host; auto-configured when an edge names no connector.",
+      source: `${OMNI.repo}/blob/${OMNI.version}/docs/design/feature/disaggregated_inference.md`},
+    cross_node: {name: "MooncakeTransferEngineConnector", protocol: "rdma", note: "RDMA (or TCP) direct transfer; the docs list it as the fastest multi-node choice. MooncakeStoreConnector is the TCP alternative.",
+      source: `${OMNI.repo}/blob/${OMNI.version}/docs/design/feature/omni_connectors/mooncake_transfer_engine_connector.md`},
+    no_threshold: {note: "There is no inline-size threshold to apply: --shm-threshold-bytes was removed, and the serve parser now rejects it.",
+      source: `${OMNI.repo}/blob/${OMNI.version}/tests/entrypoints/test_serve.py`},
+    d2h2d: {note: "Current connectors move data device → host → device.", source: `${OMNI.repo}/blob/${OMNI.version}/docs/design/feature/disaggregated_inference.md`},
+  };
+
+  const FACTS = {
+    async_chunk: {note: "async_chunk forwards each stage's output in chunks so the next stage starts early; on Qwen3-Omni it cut time to first audio from 6.5 s to 0.52 s at concurrency 1 (H800).",
+      source: `${OMNI.repo}/blob/${OMNI.version}/docs/design/feature/async_chunk.md`},
+    dynamo_async: {note: "NVIDIA Dynamo's vLLM-Omni disaggregated mode does not yet support async_chunk=true.", source: DYNAMO.url, version: DYNAMO.version},
+    replicas: {note: "Adding a third H100 for Talker/Code2Wav replicas lowered RTF at 8 concurrent requests (0.236 → 0.190) but raised it at 32 (0.630 → 0.732); Sec. 5.2, Tables 6–7.",
+      source: PAPERS.report},
+    talker_slow: {note: "The Talker accounts for most of Qwen3-Omni's latency because it runs many more decoding iterations than the Thinker; Sec. 4.2.", source: PAPERS.omni},
+    pd_throughput: {note: "Disaggregated prefill does not improve throughput; it lets TTFT and inter-token latency be tuned separately.",
+      source: atV("docs/features/disagg_prefill.md")},
+    gpu_util: {note: "vLLM 0.34 leaves gpu_memory_utilization unset by default (1.0 with the extensible KV cache, else 0.92); vLLM-Omni's Qwen3-Omni deploy sets 0.9 for the Thinker. The plan uses your value.",
+      source: atV("vllm/config/cache.py")},
+    devices_rule: {note: "A stage's devices count must equal tensor_parallel_size (× replicas).", source: `${OMNI.repo}/blob/${OMNI.version}/docs/configuration/stage_configs.md`},
+    multinode: {note: "Across nodes, start each stage with --stage-id (workers with --headless) pointing at one --omni-master-address/--omni-master-port.",
+      source: `${OMNI.repo}/blob/${OMNI.version}/docs/configuration/stage_configs.md`},
+    mla: {note: "Latent attention (MLA) caches one compressed vector per layer: kv_lora_rank + qk_rope_head_dim values per token.",
+      source: atV("vllm/model_executor/layers/attention/mla_attention.py") + "#L490"},
+  };
+
+  return {OMNI, VLLM, DYNAMO, PAPERS, FAMILIES, TRANSPORT, FACTS};
+})();
+if (typeof module !== "undefined") module.exports = SERVE_REGISTRY;
+</script>
+<script>// How to serve a model with vLLM or vLLM-Omni: which stages it splits into, what crosses each edge between stages and
+// how large it is, where each stage sits on the GPUs, and which stage everyone waits on.
+// Size decides placement; loop count decides who waits.
+// Shared by the website (app.js) and the Python package (run in QuickJS), so both give the same numbers.
+// plan(I, shapes, cfg, opt) -> {pipeline, stages[], edges[], checks[], export}. Needs Plan (plan.js) and SERVE_REGISTRY.
+// Every number carries a provenance tag: meas (measured from the weights), cfg (read from config.json), src (vLLM-Omni
+// source, docs or a paper), user (your input), est (estimated by this tool).
+const Serve = (() => {
+  const R = typeof SERVE_REGISTRY !== "undefined" ? SERVE_REGISTRY : require("./serve_registry.js");
+  const P = typeof Plan !== "undefined" ? Plan : require("./plan.js");
+  const prod = s => s.reduce((a, b) => a * b, 1);
+  const get = (o, path) => path.split(".").reduce((a, k) => a && typeof a === "object" ? a[k] : undefined, o);
+  const num = v => typeof v === "number" && isFinite(v) ? v : null;
+  const r2 = x => Math.round(x * 100) / 100;
+  const GB = 1e9, MB = 1e6;
+  const fmtB = b => b >= 1e12 ? (b / 1e12).toFixed(2) + " TB" : b >= 1e9 ? (b / 1e9).toFixed(2) + " GB" : b >= 1e6 ? (b / 1e6).toFixed(1) + " MB" : b >= 1e3 ? (b / 1e3).toFixed(1) + " KB" : Math.round(b) + " B";
+  const fmtP = p => p >= 1e9 ? (p / 1e9).toFixed(2) + "B" : p >= 1e6 ? (p / 1e6).toFixed(1) + "M" : String(Math.round(p));
+
+  // GPU memory as sold (GB = 1e9 bytes; the usable amount is a little lower, so plans err on the safe side)
+  const GPUS = {"H100-80GB": 80, "H200-141GB": 141, "B200-180GB": 180, "A100-80GB": 80, "A100-40GB": 40, "L40S-48GB": 48, "RTX-4090-24GB": 24, "RTX-5090-32GB": 32};
+  const PREC = {bf16: 2, fp16: 2, fp8: 1, int4: 0.5};
+  const DTYPE = {activations: 2, float32: 4, int64: 8};
+  const DEF = {gpu: "H100-80GB", gpus: 2, nodes: 1, ctx: 8192, concurrency: 8, precision: "bf16", util: 0.9, prompt: 1024, out: 256, steps: 50, pd: false};
+
+  const tcfg = c => (c && (c.text_config || c.language_config || c.llm_config)) || c || {};
+  const kOfE = c => {   // routed experts read per token, from config.json
+    const E = num(c.num_experts) || num(c.n_routed_experts) || num(c.num_local_experts) || num(c.moe_num_experts);
+    const k = num(c.num_experts_per_tok) || num(c.moe_top_k) || num(c.top_k);
+    return E && k && k <= E ? {E, k} : null;
+  };
+
+  // ------------------------------------------------------------------ which pipeline
+  function family(cfg) {
+    if (!cfg) return null;
+    const mt = cfg.model_type, ar = cfg.architectures || [];
+    return R.FAMILIES.find(f => f.model_type.includes(mt) || ar.some(a => f.arch.includes(a))) || null;
+  }
+  const top = n => n.split(".")[0];
+
+  // stages read off the weights when vLLM-Omni has no pipeline for the model
+  function estimatedStages(I, shapes) {
+    const groups = {};
+    for (const c of I.comps || []) { const g = c.path ? top(c.path) : "(root)"; (groups[g] = groups[g] || []).push(c); }
+    const keys = Object.keys(groups);
+    const stageLike = keys.filter(g => groups[g].some(c => (c.stacks || []).length));
+    if (stageLike.length < 2 || !stageLike.some(g => /talker|code2wav|token2wav|dit|vocoder|codec|speech_gen/i.test(g))) return null;
+    const order = keys.slice().sort((a, b) => {
+      const ea = (I.edges || []).some(e => top(e.from) === a && top(e.to) === b), eb = (I.edges || []).some(e => top(e.from) === b && top(e.to) === a);
+      return ea ? -1 : eb ? 1 : 0; });
+    return order.map((g, i) => {
+      const cs = groups[g], ar = cs.some(c => c.modality === "text" && (c.stacks || []).length && Object.values(I.tensors || {}).some(t => t.comp === c.id && t.kind === "attn" && (t.role === "k" || t.role === "v")));
+      return {id: i, name: g, model_stage: g, engine: ar ? "AR" : "generation", exec: ar ? "llm_ar" : "llm_generation", weights: "^" + g.replace(/[.()]/g, "\\$&") + "(\\.|$)", output: ar ? "tokens" : "output"};
+    });
+  }
+
+  // ------------------------------------------------------------------ the plan
+  function plan(I, shapes, cfg, opt = {}) {
+    cfg = cfg || {};
+    const o = Object.assign({}, DEF, opt), prov = {};
+    for (const k of Object.keys(DEF)) prov[k] = opt[k] != null ? "user" : "user-default";
+    const gpuMem = num(o.gpu_mem_gb) || GPUS[o.gpu] || 80, perNode = Math.max(1, Math.floor(o.gpus / Math.max(1, o.nodes)));
+    const bpp = PREC[o.precision] || 2, util = Math.min(1, Math.max(0.05, o.util));
+    const budget = gpuMem * GB * util;
+    let fam = family(cfg), kind = fam ? "registry" : null, stagesDef, edgesDef = [], presets = [];
+    if (fam && fam.thinker_only_if && cfg[fam.thinker_only_if.cfg] === fam.thinker_only_if.equals) {
+      stagesDef = fam.stages.slice(0, 1); kind = "registry-thinker-only";
+    } else if (fam) { stagesDef = fam.stages; edgesDef = fam.edges; presets = fam.presets || []; }
+    if (!stagesDef) { const est = estimatedStages(I, shapes); if (est) { stagesDef = est; kind = "estimated";
+      edgesDef = est.slice(1).map(s => ({from: s.id - 1, to: s.id, kind: "hidden states", streamable: false, per: "token", vectors: 1, width: {stage: s.id - 1}, dtype: "activations",
+        what: "the previous stage's output vectors (assumed: one per token)", source: null})); } }
+    const diffusion = !stagesDef && (I.family === "diffusion" || (I.comps || []).some(c => /(^|\.)(vae|unet|transformer)(\.|$)/i.test(c.id || "")) && I.family !== "decoder");
+    if (!stagesDef) {
+      if (diffusion) { kind = "diffusion"; stagesDef = [{id: 0, name: "Diffusion", model_stage: "diffusion", engine: "generation", exec: "diffusion", weights: "", output: "image / video"}]; }
+      else if (o.pd && I.family !== "encoder") { kind = "llm-pd";
+        stagesDef = [{id: 0, name: "Prefill", model_stage: "prefill", engine: "AR", exec: "prefill", weights: "", all: true, output: "KV cache"},
+                     {id: 1, name: "Decode", model_stage: "decode", engine: "AR", exec: "decode", weights: "", all: true, output: "text"}];
+        edgesDef = [{from: 0, to: 1, kind: "KV blocks", streamable: false, per: "token", kv: 0, what: "the prompt's KV cache, handed to the decode instance",
+          source: R.FACTS.pd_throughput.source}]; }
+      else { kind = I.family === "encoder" ? "encoder" : "llm";
+        stagesDef = [{id: 0, name: I.family === "encoder" ? "Encoder" : "LLM", model_stage: "llm", engine: I.family === "encoder" ? "encoder" : "AR", exec: "llm_ar", weights: "", output: "text"}]; }
+    }
+
+    // ---- weights per stage: every tensor goes to exactly one stage
+    const rx = stagesDef.map(s => s.weights ? new RegExp(s.weights) : null), rest = stagesDef.findIndex(s => !s.weights);
+    const st = stagesDef.map(s => ({def: s, params: 0, expert: 0, router: 0, comps: {}, inner: 0, tensors: 0}));
+    let unassigned = 0, total = 0;
+    const T = I.tensors || {};
+    for (const n of Object.keys(shapes)) {
+      const s = shapes[n]; if (!s) continue; const p = prod(s); total += p;
+      let i = stagesDef.findIndex((d, k) => rx[k] && !d.all && rx[k].test(n)); if (i < 0) i = rest;
+      const hits = stagesDef.filter(d => d.all).map(d => d.id);
+      const targets = hits.length ? hits : i >= 0 ? [i] : [];
+      if (!targets.length) { unassigned += p; continue; }
+      for (const j of targets) { const x = st[j]; x.params += p; x.tensors++;
+        const t = T[n]; if (t && t.role === "expert") x.expert += p;
+        if (t && t.comp) x.comps[t.comp] = (x.comps[t.comp] || 0) + p;
+        if (x.def.inner && new RegExp(x.def.inner.weights).test(n)) x.inner += p; }
+    }
+    const sumStages = st.filter(x => !x.def.all).reduce((a, x) => a + x.params, 0) + (st.some(x => x.def.all) ? st[0].params : 0);
+
+    // ---- per-stage numbers
+    const stages = st.map(x => {
+      const d = x.def, sc = d.text_config ? get(cfg, d.text_config) || {} : d.hf_config ? tcfg(get(cfg, d.hf_config)) : stagesDef.length === 1 || d.all ? tcfg(cfg) : {};
+      const pv = {};
+      const ke = kOfE(sc);
+      const active = ke ? x.params - x.expert + x.expert * ke.k / ke.E : x.params;
+      pv.params = "meas"; pv.active = ke && x.expert ? "cfg" : "meas";
+      const comp = pickLM(I, x, d);
+      let kv = null;
+      if (d.engine === "AR" && comp) {
+        const mla = num(sc.kv_lora_rank) && num(sc.qk_rope_head_dim);
+        if (mla) {
+          const L = num(sc.num_hidden_layers) || comp.layers || 0;
+          kv = {per_token: L * (sc.kv_lora_rank + sc.qk_rope_head_dim) * 2, layers: L, basis: "mla", prov: "cfg",
+                note: `latent attention: ${L} layers × (kv_lora_rank ${sc.kv_lora_rank} + qk_rope_head_dim ${sc.qk_rope_head_dim}) × 2 bytes`, source: R.FACTS.mla.source};
+        } else {
+          let K = null; try { K = P.kvProfile(I, shapes, sc, 16, comp.id); } catch (e) { K = null; }
+          if (K) kv = {per_token: K.per_token, sliding_per_token: K.sliding_per_token, window: K.window, layers: K.cached, basis: "kv widths", prov: "meas",
+                       note: `${K.cached} layers keep K and V` + (K.shared ? `, ${K.shared} share an earlier layer's` : "") + (K.sliding ? `, ${K.sliding} slide over ${K.window} tokens` : "") + "; bf16 cache"};
+          else if (comp.role === "backbone" && I.hp && num(I.hp.kv_bytes_per_token_bf16)) kv = {per_token: I.hp.kv_bytes_per_token_bf16, layers: comp.layers, basis: "engine", prov: "meas", note: "bf16 cache"};
+          else kv = {per_token: null, basis: "unknown", prov: "est", note: "cannot be computed: no separate key/value projections found in this stage"};
+        }
+      }
+      return {id: d.id, name: d.name, model_stage: d.model_stage, engine: d.engine, exec: d.exec, output: d.output, lm: comp ? comp.id : null,
+        comps: Object.keys(x.comps).sort((a, b) => x.comps[b] - x.comps[a]), params: x.params, active_params: Math.round(active),
+        active_basis: ke && x.expert ? `routed experts × ${ke.k}/${ke.E} (config.json)` : x.expert ? "all experts counted (no top-k in config.json)" : "dense",
+        inner: d.inner ? {what: d.inner.what, params: x.inner, steps: Math.max(0, (num(get(cfg, d.inner.steps_cfg)) || 0) - (d.inner.minus || 0)), note: d.inner.note, note_th: d.inner.note_th || null, source: d.inner.source} : null,
+        weight_bytes: x.params * bpp, kv, heads: num(sc.num_attention_heads), prov: pv, _cfg: sc};
+    });
+
+    // ---- workload: tokens per stage (user input or preset), context each AR stage holds
+    const pid = opt.preset === undefined ? (presets[0] || {}).id : opt.preset;   // a pipeline with a cited workload opens on it
+    const preset = presets.find(p => p.id === pid) || null;
+    const tok = {}, off = new Set(preset && preset.off || []);
+    stages.forEach(s => { const u = opt.tokens && opt.tokens[s.id] != null ? opt.tokens[s.id] : preset && preset.tokens[s.id] != null ? preset.tokens[s.id] : null;
+      tok[s.id] = u != null ? u : s.engine === "AR" ? (kind === "llm-pd" && s.id === 0 ? 0 : o.out) : null;
+      s.prov.tokens = u != null ? (opt.tokens && opt.tokens[s.id] != null ? "user" : "src") : "user-default"; });
+    if (opt.off) opt.off.forEach(i => off.add(i));
+    const up = id => edgesDef.find(e => e.to === id);
+    stages.forEach(s => {
+      s.off = off.has(s.id) || (up(s.id) && off.has(up(s.id).from));
+      if (s.off) { s.tokens = 0; s.steps = 0; s.ctx_tokens = 0; return; }
+      const e = up(s.id), src = e ? stages[e.from] : null;
+      const inTok = !e ? o.prompt : (src.ctx_tokens || 0);
+      if (s.engine === "AR") { s.tokens = tok[s.id]; s.steps = kind === "llm-pd" && s.id === 0 ? 1 : s.tokens; s.ctx_tokens = inTok + s.tokens; s.prov.steps = s.prov.tokens; }
+      else if (s.engine === "encoder") { s.tokens = 0; s.steps = 1; s.ctx_tokens = inTok; }
+      else {   // non-AR: forward passes. Code2Wav: one per chunk of frames when streaming, else one; DiT: denoising steps
+        const frames = src ? src.tokens || 0 : 0, ch = e && e.chunk;
+        s.frames = frames;
+        s.steps = s.exec === "diffusion" ? (opt.tokens && opt.tokens[s.id] != null ? opt.tokens[s.id] : o.steps) : frames ? (stream(e) && ch ? Math.ceil(frames / ch.frames) : 1) : 1;
+        s.prov.steps = s.exec === "diffusion" ? (opt.tokens && opt.tokens[s.id] != null ? "user" : "user-default") : ch && stream(e) ? "src" : "est";
+        s.tokens = 0; s.ctx_tokens = 0; }
+    });
+    function stream(e) { if (!e || !e.streamable) return false; return o.stream != null ? !!o.stream : kind.startsWith("registry") ? !!(fam.reference ? fam.reference.async_chunk : true) : false; }
+
+    // ---- memory, smallest tensor-parallel size, placement
+    stages.forEach(s => {
+      const kvTok = s.kv && s.kv.per_token != null ? s.kv.per_token : 0;
+      const kvSlide = s.kv && s.kv.sliding_per_token ? s.kv.sliding_per_token * Math.min(o.ctx, s.kv.window || o.ctx) : 0;
+      s.kv_total = s.engine === "AR" ? (kvTok * o.ctx + kvSlide) * o.concurrency : 0;
+      s.mem_need = s.weight_bytes + s.kv_total;
+      const cands = [1, 2, 4, 8, 16].filter(t => t <= perNode && (!s.heads || s.heads % t === 0 || s.engine !== "AR"));
+      s.tp = cands.find(t => s.mem_need / t <= budget) || null;
+      s.tp_note = s.tp ? (s.tp === 1 ? "fits on one GPU" : `${s.tp} GPUs: ${fmtB(s.mem_need)} needs more than one GPU's ${fmtB(budget)}`) :
+        `does not fit: ${fmtB(s.mem_need)} needs more than ${Math.max(...cands, 1)} GPU(s) of ${fmtB(budget)} on one node`;
+      s.prov.mem = "est";
+    });
+    // AR stages get their own GPUs while any are free; small non-AR stages share the GPU of the stage that feeds them
+    const gpus = []; for (let n = 0; n < Math.max(1, o.nodes); n++) for (let g = 0; g < perNode; g++) gpus.push({node: n, idx: g, used: 0, stages: []});
+    const place = (s, list) => { list.forEach(g => { g.used += s.mem_need / list.length; g.stages.push(s.id); }); s.place = {node: list[0].node, gpus: list.map(g => g.idx), shared: list.some(g => g.stages.length > 1)}; };
+    const ordered = stages.filter(s => !s.off).slice().sort((a, b) => (a.engine === "AR" ? 0 : 1) - (b.engine === "AR" ? 0 : 1) || a.id - b.id);
+    for (const s of ordered) {
+      if (!s.tp) { s.place = null; continue; }
+      const free = n => gpus.filter(g => g.node === n && !g.stages.length);
+      const e = up(s.id), feeder = e && stages[e.from].place;
+      if (s.tp === 1 && s.engine !== "AR" && feeder && (opt.pin == null || opt.pin[s.id] == null || +opt.pin[s.id] === feeder.node)) { const g = gpus.find(x => x.node === feeder.node && x.idx === feeder.gpus[feeder.gpus.length - 1]);
+        if (g && g.used + s.mem_need <= budget) { place(s, [g]); continue; } }
+      let done = false;
+      const pin = opt.pin && opt.pin[s.id] != null ? +opt.pin[s.id] : null;
+      const nodes = pin != null ? [pin] : [...new Set(gpus.map(g => g.node))].sort((a, b) => feeder ? (a === feeder.node ? -1 : b === feeder.node ? 1 : a - b) : a - b);
+      for (const n of nodes) { const f = free(n); if (f.length >= s.tp) { place(s, f.slice(0, s.tp)); done = true; break; } }
+      if (done) continue;
+      if (s.tp === 1) { const g = gpus.filter(x => x.used + s.mem_need <= budget && (pin == null || x.node === pin)).sort((a, b) => (feeder && a.node === feeder.node ? -1 : 0) - (feeder && b.node === feeder.node ? -1 : 0) || a.used - b.used)[0];
+        if (g) { place(s, [g]); continue; } }
+      s.place = null;
+    }
+    // gpu_memory_utilization per stage: your value when the stage has its GPUs to itself. On a shared GPU each smaller
+    // stage gets its share rounded up to 0.05 (at least 0.1, as vLLM-Omni's Qwen3-Omni deploy gives Code2Wav), the largest the rest.
+    stages.forEach(s => { if (s.place) s.place.shared = s.place.gpus.some(i => gpus.find(g => g.node === s.place.node && g.idx === i).stages.length > 1); });
+    const share = s => Math.max(0.1, Math.ceil(s.mem_need / s.tp / (gpuMem * GB) / 0.05 - 1e-9) * 0.05);
+    stages.forEach(s => { if (!s.place) return;
+      if (!s.place.shared) { s.util = util; return; }
+      const g = gpus.find(x => x.node === s.place.node && x.idx === s.place.gpus[0]), mates = g.stages.map(id => stages[id]);
+      const lead = mates.slice().sort((a, b) => b.mem_need - a.mem_need)[0];
+      s.util = s === lead ? Math.max(0.05, util - mates.filter(m => m !== lead).reduce((a, m) => a + share(m), 0)) : share(s);
+      s.util = r2(s.util); });
+    const sharedOver = gpus.filter(g => g.stages.length > 1 && (g.stages.reduce((a, id) => a + stages[id].util, 0) > util + 1e-9 || g.stages.some(id => stages[id].mem_need / stages[id].tp > stages[id].util * gpuMem * GB)));
+
+    // ---- edges: what crosses, how big
+    const edges = edgesDef.map(e => {
+      const a = stages[e.from], b = stages[e.to], out = {from: e.from, to: e.to, kind: e.kind, per: e.per, what: e.what, source: e.source, streamable: !!e.streamable,
+        stream_source: e.stream_source || null, inputs: {}, prov: {}};
+      if (e.kv != null) {
+        const kvTok = a.kv && a.kv.per_token;
+        out.bytes_per_unit = kvTok; out.inputs.kv_per_token = kvTok; out.prov.bytes_per_unit = a.kv ? a.kv.prov : "est";
+        out.units = kind === "llm-pd" ? o.prompt : o.prompt; out.inputs.prompt_tokens = o.prompt; out.prov.units = prov.prompt;
+        out.formula = "KV per token × prompt tokens";
+      } else {
+        const wc = e.width.cfg ? num(get(cfg, e.width.cfg)) : null, ws = e.width.stage != null ? (stages[e.width.stage].lm && compD(I, stages[e.width.stage].lm)) : null;
+        const width = e.width.fixed || wc || ws;
+        const db = DTYPE[e.dtype] || 2;
+        out.inputs = {vectors: e.vectors, width, width_from: e.width.fixed ? "vLLM-Omni source" : wc ? e.width.cfg + " (config.json)" : "measured from the weights", dtype: e.dtype, dtype_bytes: db};
+        out.bytes_per_unit = width ? e.vectors * width * db : null;
+        out.prov.bytes_per_unit = "est";
+        out.units = e.per === "frame" ? a.tokens || 0 : (a.ctx_tokens || 0);
+        out.prov.units = e.per === "frame" ? a.prov.tokens : "est";
+        out.inputs[e.per === "frame" ? "frames" : "tokens"] = out.units;
+        out.formula = `${e.vectors} × ${width || "?"} × ${db} bytes (${e.dtype}) per ${e.per} × ${e.per === "frame" ? "frames from the Talker" : "tokens the producer holds (prompt + output)"}`;
+      }
+      out.bytes_per_request = out.bytes_per_unit != null ? out.bytes_per_unit * out.units : null;
+      out.streaming = stream(e);
+      if (e.chunk && out.streaming && out.bytes_per_request != null) {   // each chunk also carries the left context again
+        out.resend = (e.chunk.frames + e.chunk.left_context) / e.chunk.frames; out.inputs.chunk_frames = e.chunk.frames; out.inputs.left_context_frames = e.chunk.left_context;
+        out.bytes_per_request_streamed = out.bytes_per_request * out.resend; out.chunk_source = e.chunk.source; }
+      const pa = a.place, pb = b.place;
+      out.cross_node = !!(pa && pb && pa.node !== pb.node);
+      const tr = out.cross_node ? R.TRANSPORT.cross_node : R.TRANSPORT.same_node;
+      out.transport = {name: tr.name, note: tr.note, source: tr.source, same_gpu: !!(pa && pb && pa.node === pb.node && pa.gpus.some(g => pb.gpus.includes(g)))};
+      if (a.off || b.off) { out.off = true; out.bytes_per_request = 0; }
+      return out;
+    });
+
+    // ---- loops: weight share vs decode-step share, and a rough relative time per stage
+    const live = stages.filter(s => !s.off);
+    const pTot = live.reduce((a, s) => a + (s.engine === "AR" || stagesDef.length > 1 ? s.params : 0), 0) || 1, sTot = live.reduce((a, s) => a + (s.steps || 0), 0) || 1;
+    live.forEach(s => {
+      s.weight_share = s.params / (kind === "llm-pd" ? s.params * 2 : pTot); s.loop_share = (s.steps || 0) / sTot;
+      // bytes read per request: each step reads the active weights once for the whole batch, plus this request's KV
+      const W = s.active_params * bpp, inner = s.inner ? s.inner.params * bpp * s.inner.steps : 0;
+      const kvAvg = s.kv && s.kv.per_token ? s.kv.per_token * ((s.ctx_tokens || 0) - (s.tokens || 0) / 2) : 0;
+      s.read_per_step = (W + inner) / Math.max(1, o.concurrency) + kvAvg;
+      s.est = (s.steps || 0) * s.read_per_step; s.prov.est = "est";
+    });
+    const estMax = Math.max(...live.map(s => s.est || 0), 1e-9);
+    live.forEach(s => s.est_rel = r2((s.est || 0) / estMax));
+    const waiter = live.slice().sort((a, b) => (b.est || 0) - (a.est || 0))[0] || null;
+    const biggest = live.slice().sort((a, b) => b.params - a.params)[0] || null;
+    const mostLoops = live.slice().sort((a, b) => (b.steps || 0) - (a.steps || 0))[0] || null;
+
+    // ---- checks: each says its rule and the numbers it used
+    const checks = [];
+    const add = (id, level, rule, inputs, en, th, source) => checks.push({id, level, rule, inputs, text: en, th, source: source || null});
+    if (kind === "estimated") add("estimated", "warn", "model_type is not in the vLLM-Omni pipeline registry", {model_type: cfg.model_type || null},
+      "Estimated from the weights, not a supported vLLM-Omni pipeline: the split follows the top-level weight names. vLLM-Omni cannot serve it as-is.",
+      "ประมาณจาก weight ไม่ใช่ pipeline ที่ vLLM-Omni รองรับ: แบ่งตามชื่อชั้นบนสุดของ weight ใช้ vLLM-Omni เสิร์ฟตรงๆ ไม่ได้", R.OMNI.repo + "/blob/" + R.OMNI.version + "/vllm_omni/config/pipeline_registry.py");
+    if (fam && fam.weights_note) add("weights_split", "info", "registry note", {}, fam.weights_note, "การแบ่ง checkpoint ของ BAGEL เป็นสอง stage อ่านจากชื่อ tensor ยังไม่ได้เทียบกับ manifest จริงของ BAGEL", fam.source);
+    if (unassigned) add("unassigned", "warn", "every tensor belongs to one stage", {params: unassigned}, `${fmtP(unassigned)} weights match no stage of this pipeline.`, `weight ${fmtP(unassigned)} ไม่ตรงกับ stage ไหนเลย`);
+    stages.filter(s => !s.off && !s.tp).forEach(s => add("no_fit", "warn", "weights + KV at your context and concurrency ≤ GPU memory × gpu_memory_utilization × TP, TP ≤ GPUs per node",
+      {stage: s.name, need: s.mem_need, budget_per_gpu: budget, gpus_per_node: perNode}, `${s.name} ${s.tp_note}. Lower the context or concurrency, use a lower precision, or add GPUs.`,
+      `${s.name} ใส่ไม่ลง: ต้องใช้ ${fmtB(s.mem_need)} เกินที่ GPU บน node เดียวรับได้ ลด context หรือ concurrency ลด precision หรือเพิ่ม GPU`));
+    stages.filter(s => !s.off && s.tp && !s.place).forEach(s => add("no_gpu", "warn", "every stage needs its GPUs", {stage: s.name, tp: s.tp, gpus: o.gpus},
+      `No GPU left for ${s.name} (needs ${s.tp}). Add GPUs or let small stages share.`, `ไม่มี GPU เหลือให้ ${s.name} (ต้องใช้ ${s.tp} ตัว) เพิ่ม GPU`));
+    stages.filter(s => !s.off && s.tp === 1).forEach(s => add("tp1", "ok", "weights + KV ≤ one GPU's budget", {stage: s.name, need: s.mem_need, budget: budget},
+      `${s.name} fits on one GPU (${fmtB(s.mem_need)} of ${fmtB(budget)}): tensor parallelism is not needed for it.`,
+      `${s.name} ใส่ใน GPU ตัวเดียวได้ (${fmtB(s.mem_need)} จาก ${fmtB(budget)}) ไม่ต้องใช้ tensor parallel`));
+    edges.filter(e => e.cross_node && !e.off).forEach(e => add("cross_node", "warn", "an edge between nodes moves its payload over the network every request",
+      {edge: `${stages[e.from].name} → ${stages[e.to].name}`, bytes_per_request: e.bytes_per_request, concurrency: o.concurrency},
+      `${stages[e.from].name} → ${stages[e.to].name} crosses nodes and moves ${fmtB(e.bytes_per_request || 0)} per request (${fmtB((e.bytes_per_request || 0) * o.concurrency)} for ${o.concurrency} requests in flight). Keep these two stages on one node, or use RDMA (MooncakeTransferEngineConnector).`,
+      `${stages[e.from].name} → ${stages[e.to].name} ข้าม node ส่ง ${fmtB(e.bytes_per_request || 0)} ต่อ request วางสอง stage นี้ไว้ node เดียวกัน หรือใช้ RDMA (MooncakeTransferEngineConnector)`, R.TRANSPORT.cross_node.source));
+    sharedOver.forEach(g => { const names = g.stages.map(id => stages[id].name).join(" + "), need = g.stages.reduce((a, id) => a + stages[id].mem_need / stages[id].tp, 0);
+      add("shared_over", "warn", "stages on one GPU: weights + KV of all of them ≤ GPU memory × gpu_memory_utilization, each stage within its own share", {gpu: `node ${g.node} GPU ${g.idx}`, stages: names, need, budget},
+        `${names} share node ${g.node} GPU ${g.idx} and need ${fmtB(need)} of ${fmtB(budget)}: too tight once each gets its own gpu_memory_utilization. Give them separate GPUs, or lower the context or concurrency.`,
+        `${names} ใช้ GPU ${g.idx} (node ${g.node}) ร่วมกัน ต้องใช้ ${fmtB(need)} จาก ${fmtB(budget)} แน่นเกินเมื่อแบ่ง gpu_memory_utilization ให้แต่ละ stage แยก GPU หรือลด context/concurrency`); });
+    const arLive = live.filter(s => s.engine === "AR");
+    if (stagesDef.length > 1 && kind !== "llm-pd" && mostLoops && biggest && mostLoops !== biggest && (mostLoops.steps || 0) >= 2 * Math.max(1, biggest.steps || 0)) {
+      const n = (mostLoops.steps / Math.max(1, biggest.steps)).toFixed(1);
+      add("who_waits", "warn", "flag a stage that runs at least 2× the decode steps of the largest stage (rule of thumb of this tool)",
+        {stage: mostLoops.name, steps: mostLoops.steps, weight_share: r2(mostLoops.weight_share), largest: biggest.name, largest_steps: biggest.steps},
+        `${mostLoops.name} holds ${(mostLoops.weight_share * 100).toFixed(0)}% of the weights but runs ${n}× the decode steps of ${biggest.name}: everyone waits on it. Give it replicas (num_replicas) before adding GPUs elsewhere. Size decides placement; loop count decides who waits.` +
+        (fam && fam.key === "qwen3_omni_moe" ? " vLLM-Omni's paper finds the same: the Talker accounts for most of Qwen3-Omni's latency." : "") +
+        " Replicas are not free: in the vLLM-Omni technical report a third GPU helped at 8 concurrent requests (RTF 0.236 → 0.190) but hurt at 32 (0.630 → 0.732).",
+        `${mostLoops.name} มี weight แค่ ${(mostLoops.weight_share * 100).toFixed(0)}% แต่ต้องวน decode ${n} เท่าของ ${biggest.name} ทุกคนรอมัน ให้เพิ่ม replica (num_replicas) ก่อนเพิ่ม GPU ที่อื่น ขนาดบอกว่าวางที่ไหน จำนวนรอบบอกว่าใครรอใคร` +
+        " แต่ replica ไม่ฟรี: ในรายงาน vLLM-Omni เพิ่ม GPU ตัวที่สามช่วยที่ 8 request พร้อมกัน (RTF 0.236 → 0.190) แต่แย่ลงที่ 32 (0.630 → 0.732)",
+        R.FACTS.replicas.source.url);
+    }
+    edges.filter(e => e.streamable && !e.streaming && !e.off).forEach(e => add("stream_off", "info", "the vLLM-Omni pipeline defines async_chunk for this edge, and it is off",
+      {edge: `${stages[e.from].name} → ${stages[e.to].name}`}, `${stages[e.from].name} → ${stages[e.to].name} can stream: turn on async_chunk. ${R.FACTS.async_chunk.note} Note: ${R.FACTS.dynamo_async.note}`,
+      `${stages[e.from].name} → ${stages[e.to].name} stream ได้ เปิด async_chunk (ลดเวลาถึงเสียงแรกจาก 6.5 วินาทีเหลือ 0.52 วินาทีบน Qwen3-Omni) แต่ Dynamo โหมด disaggregated ยังไม่รองรับ async_chunk`, R.FACTS.async_chunk.source));
+    if (edges.some(e => e.streaming && !e.off && e.cross_node)) add("dynamo", "info", "Dynamo disaggregated mode + async_chunk", {nodes: o.nodes}, R.FACTS.dynamo_async.note + ` (Dynamo docs ${R.DYNAMO.version}; re-check before you deploy.)`,
+      "Dynamo โหมด disaggregated ยังไม่รองรับ async_chunk=true (เอกสาร Dynamo v1.5.0 ตรวจอีกครั้งก่อน deploy)", R.FACTS.dynamo_async.source);
+    if (kind === "llm-pd") add("pd", "info", "disaggregated prefill/decode", {concurrency: o.concurrency}, R.FACTS.pd_throughput.note + " Two instances also hold two copies of the weights. Use it to keep long prompts from stalling decode, not to serve more requests.",
+      "แยก prefill/decode ไม่ได้เพิ่ม throughput ใช้เพื่อจูน TTFT กับ ITL แยกกัน และต้องถือ weight สองชุด", R.FACTS.pd_throughput.source);
+    if (kind === "llm") add("single", "ok", "single-stage text LLM", {concurrency: o.concurrency}, "One vLLM instance serves this model. Splitting prefill and decode does not raise throughput; consider it only to control time to first token or tail latency.",
+      "vLLM instance เดียวพอ การแยก prefill/decode ไม่เพิ่ม throughput ใช้เมื่อต้องคุม TTFT หรือ latency หาง", R.FACTS.pd_throughput.source);
+    stages.filter(s => s.kv && s.kv.per_token == null).forEach(s => add("kv_unknown", "info", "KV per token from k/v projection widths or config.json", {stage: s.name},
+      `${s.name}: KV cache per token ${s.kv.note}.`, `${s.name}: คำนวณ KV cache ต่อ token ไม่ได้ (ไม่พบ k/v projection แยก)`));
+
+    const LV = {warn: 0, info: 1, ok: 2}; checks.sort((a, b) => LV[a.level] - LV[b.level]);
+    const result = {
+      pipeline: {kind, family: fam ? fam.key : null, label: fam ? fam.label : kind === "estimated" ? "estimated from the weights" : kind,
+        supported: !!fam, source: fam ? fam.source : null, deploy: fam ? fam.deploy : null, deploy_source: fam ? fam.deploy_source : null,
+        reference: fam && fam.reference || null, presets: presets.map(p => ({id: p.id, label: p.label, tokens: p.tokens, off: p.off || [], note: p.note, note_th: p.note_th || null, source: p.source ? p.source.url : null}))},
+      versions: {vllm_omni: R.OMNI.version, vllm_omni_commit: R.OMNI.commit, vllm: R.VLLM.version, dynamo_docs: R.DYNAMO.version},
+      inputs: {gpu: o.gpu, gpu_mem_gb: gpuMem, gpus: o.gpus, nodes: o.nodes, gpus_per_node: perNode, ctx: o.ctx, concurrency: o.concurrency, precision: o.precision,
+        bytes_per_param: bpp, util, prompt: o.prompt, preset: preset ? preset.id : null, stream: o.stream != null ? !!o.stream : null, pd: !!o.pd, prov},
+      totals: {params: total, stages_params: sumStages, unassigned, matches: Math.abs(sumStages + unassigned - total) < 1 && !unassigned},
+      stages: stages.map(s => { const c = Object.assign({}, s); delete c._cfg; return c; }),
+      edges, checks,
+      who_waits: waiter ? waiter.id : null, biggest: biggest ? biggest.id : null, most_loops: mostLoops ? mostLoops.id : null,
+    };
+    result.export = exportDraft(result, cfg, o, opt.model || "MODEL");
+    return result;
+  }
+
+  // the stage's own language model: the largest component that keeps a KV cache, outside any inner loop
+  function pickLM(I, x, d) {
+    if (d.engine !== "AR") return null;
+    const inner = d.inner ? new RegExp(d.inner.weights) : null;
+    const kvComps = new Set(Object.entries(I.tensors || {}).filter(([n, t]) => t.kind === "attn" && (t.role === "k" || t.role === "v" || t.role === "kv") && !(inner && inner.test(n))).map(([, t]) => t.comp));
+    const mla = new Set(Object.entries(I.tensors || {}).filter(([, t]) => t.kind === "attn").map(([, t]) => t.comp));
+    // vision / audio towers run once over the input and keep no cache
+    const cand = (I.comps || []).filter(c => x.comps[c.id] && (kvComps.has(c.id) || mla.has(c.id)) && !/^(audio|image|video)$/.test(c.modality || "") && c.role !== "adapter" && !(inner && inner.test(c.id + ".")));
+    const pool = cand.length ? cand : (I.comps || []).filter(c => x.comps[c.id] && c.role === "backbone");
+    return pool.sort((a, b) => (x.comps[b.id] || 0) - (x.comps[a.id] || 0))[0] || null;
+  }
+  const compD = (I, id) => { const c = (I.comps || []).find(x => x.id === id); return c ? c.d : null; };
+
+  // ------------------------------------------------------------------ draft configs
+  function exportDraft(r, cfg, o, model) {
+    const head = `Draft from AI Model Explorer, checked against vLLM-Omni ${R.OMNI.version} and vLLM ${R.VLLM.version}. Verify before use.`;
+    const live = r.stages.filter(s => !s.off);
+    if (r.pipeline.kind === "estimated") return {kind: "none", note: "No export: vLLM-Omni has no pipeline for this model.", yaml: null, commands: []};
+    if (live.some(s => !s.place)) return {kind: "none", note: "No export: at least one stage has no GPU in this plan.", yaml: null, commands: []};
+    const q = o.precision === "fp8" ? " --quantization fp8" : "";
+    const int4 = o.precision === "int4" ? "# int4 needs a pre-quantized checkpoint (AWQ / GPTQ); vLLM reads its method from the checkpoint.\n" : "";
+    if (r.pipeline.kind === "llm" || r.pipeline.kind === "encoder") {
+      const s = live[0];
+      return {kind: "vllm", header: head, yaml: null, commands: [`# ${head}\n${int4}vllm serve ${model} --tensor-parallel-size ${s.tp} --max-model-len ${o.ctx} --gpu-memory-utilization ${s.util} --max-num-seqs ${o.concurrency}${q}`],
+        sources: [R.VLLM.repo + "/blob/" + R.VLLM.version + "/vllm/engine/arg_utils.py"]};
+    }
+    if (r.pipeline.kind === "llm-pd") {
+      const kvc = `'{"kv_connector":"NixlConnector","kv_role":"kv_both"}'`;
+      const cmd = (s, port) => `${s.place.node !== live[0].place.node || o.nodes > 1 ? `# node ${s.place.node}\n` : ""}CUDA_VISIBLE_DEVICES=${s.place.gpus.join(",")} vllm serve ${model} --port ${port} --tensor-parallel-size ${s.tp} --max-model-len ${o.ctx} --gpu-memory-utilization ${s.util} --max-num-seqs ${o.concurrency}${q} --kv-transfer-config ${kvc}`;
+      return {kind: "vllm-pd", header: head, yaml: null, commands: [`# ${head}\n${int4}# prefill instance\n` + cmd(live[0], 8100), `# decode instance\n` + cmd(live[1], 8200),
+        "# a proxy in front routes each request to prefill, then decode: see vLLM's disaggregated-prefill examples"],
+        sources: [R.FACTS.pd_throughput.source]};
+    }
+    if (r.pipeline.kind === "diffusion") return {kind: "none", note: "No export: generic diffusion models run through vLLM-Omni's single-stage diffusion path; check that your model is listed.", yaml: null, commands: []};
+    // vLLM-Omni deploy overlay on top of the bundled YAML
+    const multi = new Set(live.map(s => s.place.node)).size > 1;
+    const L = [`# ${head}`, `# Overlay on vLLM-Omni's bundled deploy: base_config is the path of vllm_omni/deploy/${r.pipeline.deploy} in your install.`,
+      `# Fields not set here keep the bundled values (sampling defaults, backends, platform sections).`, `base_config: ${r.pipeline.deploy}`];
+    if (r.pipeline.kind === "registry-thinker-only") L.push(`pipeline: ${r.pipeline.family}_thinker_only`);
+    const anyStream = r.edges.some(e => e.streamable);
+    if (anyStream) L.push(`async_chunk: ${r.edges.some(e => e.streaming) ? "true" : "false"}`);
+    const needShm = r.edges.some(e => !e.off && !e.cross_node), needRdma = r.edges.some(e => !e.off && e.cross_node);
+    if (needShm || needRdma) { L.push("connectors:");
+      if (needShm) L.push("  connector_of_shared_memory:", "    name: SharedMemoryConnector");
+      if (needRdma) L.push("  rdma_connector:", "    name: MooncakeTransferEngineConnector", "    extra:", '      host: "auto"', "      zmq_port: 50051", '      protocol: "rdma"'); }
+    L.push("stages:");
+    for (const s of live) {
+      L.push(`  - stage_id: ${s.id}`);
+      if (!multi) L.push(`    devices: "${s.place.gpus.join(",")}"`);
+      L.push(`    tensor_parallel_size: ${s.tp}`, `    gpu_memory_utilization: ${s.util}`, `    max_num_seqs: ${o.concurrency}`);
+      if (s.engine === "AR" && s.id === 0) L.push(`    max_model_len: ${o.ctx}`);
+      const e = r.edges.find(x => x.to === s.id && !x.off);
+      if (e) L.push("    input_connectors:", `      from_stage_${e.from}: ${e.cross_node ? "rdma_connector" : "connector_of_shared_memory"}`);
+      const oe = r.edges.find(x => x.from === s.id && !x.off);
+      if (oe && oe.cross_node) L.push("    output_connectors:", `      to_stage_${oe.to}: rdma_connector`);
+    }
+    const yaml = L.join("\n") + "\n";
+    let commands;
+    if (!multi) commands = [`# ${head}\nvllm serve ${model} --omni --deploy-config serve_plan.yaml --port 8091`];
+    else commands = live.map((s, i) => `# node ${s.place.node}: ${s.name}\nCUDA_VISIBLE_DEVICES=${s.place.gpus.join(",")} vllm serve ${model} --omni --deploy-config serve_plan.yaml --stage-id ${s.id}${i ? " --headless" : " --port 8091"} --omni-master-address <node-0-ip> --omni-master-port 26000`);
+    return {kind: "vllm-omni", header: head, yaml, commands, file: "serve_plan.yaml",
+      sources: [r.pipeline.deploy_source, R.FACTS.multinode.source, R.TRANSPORT.same_node.source].concat(needRdma ? [R.TRANSPORT.cross_node.source] : [])};
+  }
+
+  return {plan, family, GPUS, PREC, DEF, fmtB};
+})();
+if (typeof module !== "undefined") module.exports = Serve;
 </script>
 <script>// Trim the vocabulary with your own text, in the browser: a BPE encoder for tokenizer.json, tiktoken and Tekken files,
 // the corpus keep rule with merge closure, and the trim certificate (Good-Turing estimate of how much new text the
@@ -2531,7 +3128,7 @@ function metaFromIR(I, cfg, name) {
   const arch0 = cfg && (cfg.architectures || [])[0] || "";
   const S0 = slotsOfIR(I, /CausalLM|LMHead/.test(arch0) ? "decoder" : /ForConditionalGeneration/.test(arch0) ? "prefix" : null), B = I.comps.find(c => c.role === "backbone") || I.comps[0] || {}, tw = S0.tower || S0.encoder !== B && S0.encoder || null;
   const modOf = c => !c ? "text" : c.modality === "signal" ? (c.inProj && c.inProj.some(k => k % 128 === 0 || k % 80 === 0) ? "audio" : "features") : c.modality === "labels" ? "text" : c.modality;
-  const hp = I.hp || {}, g = (...k) => { const tc = cfg && (cfg.text_config || cfg.llm_config) || {}; for (const x of k) { if (cfg && cfg[x] != null) return cfg[x]; if (tc[x] != null) return tc[x]; } return null; };
+  const hp = I.hp || {}, g = (...k) => { const tc = cfg && (cfg.text_config || cfg.llm_config || cfg.thinker_config && (cfg.thinker_config.text_config || cfg.thinker_config)) || {}; for (const x of k) { if (cfg && cfg[x] != null) return cfg[x]; if (tc[x] != null) return tc[x]; } return null; };
   let fam = S0.fam; const arch = cfg && (cfg.architectures || [])[0] || "";
   if (fam === "encoder" && /CausalLM|LMHead|ForConditionalGeneration/.test(arch) && B.hasEmbed) fam = "decoder";
   const mod = S0.fam === "transducer" ? "audio" : modOf(tw && S0.fam !== "transducer" ? tw : B);
@@ -2542,7 +3139,7 @@ function metaFromIR(I, cfg, name) {
   const src = {heads: fz && fz.heads ? "config" : perHead ? "measured" : hp.heads ? "estimate" : null, topk: fz && fz.topk ? "config" : null};
   return {name, family: fam, src, fused: fz, fusedAll: F, modality: mod === "latent" ? "latent" : mod === "image" ? "image" : mod === "audio" ? "audio" : mod === "video" ? "image" : mod === "features" ? "features" : "text",
     d: B.d || hp.d, encD: tw ? tw.d : null, heads: fz && fz.heads || hp.heads, kv_heads: fz && fz.kv_heads || hp.kv_heads, head_dim: fz && fz.head_dim || hp.head_dim, heads_exact: src.heads !== "estimate",
-    vocab: hp.vocab || g("vocab_size"), tie: hp.tie != null ? hp.tie : g("tie_word_embeddings") !== false, ffn: hp.ffn || g("intermediate_size"), experts: hp.experts || 0, topk: fz && fz.topk || g("num_experts_per_tok", "moe_topk", "top_k") || null,
+    vocab: hp.vocab || g("vocab_size"), tie: hp.tie != null ? hp.tie : g("tie_word_embeddings") !== false, tieCfg: g("tie_word_embeddings"), ffn: hp.ffn || g("intermediate_size"), experts: hp.experts || 0, topk: fz && fz.topk || g("num_experts_per_tok", "moe_topk", "top_k") || null,
     layers: S0.decoder ? {enc: S0.encoder ? S0.encoder.layers : 0, dec: B.layers} : {enc: B.layers}, layer_pattern: runs.length > 1 ? runs.map(([l, n]) => (n > 1 ? n + "×" : "") + l).slice(0, 8).join(" · ") + (runs.length > 8 ? " …" : "") : null,
     nmels: mod === "audio" ? 128 : null, seqEnc: S0.fam === "transducer" ? 375 : mod === "audio" ? 1500 : null, irFamily: I.family, quant: I.quant, joint: I.joint || null, timestep: I.timestep || null, model_type: cfg && cfg.model_type || null};
 }
@@ -2814,6 +3411,8 @@ function renderBig() {
   const cols = layoutCols(pipeline(M)); const y0 = 140, W = 1600, H = 520;
   const nE = E ? E.layers.length : 0, nD = D ? D.layers.length : 0;
   $("#bigH2").textContent = t(M.cat === "embed" && F === "decoder" ? "big_h2_embed" : "big_h2_" + F, {n: cols.length});
+  { const bn = $("#bigNote"), sp = M.svPlan; if (bn) { const ms = sp && /^(registry|estimated)/.test(sp.pipeline.kind) && sp.stages.length > 1;
+    bn.hidden = !ms; if (ms) bn.innerHTML = esc(t("big_stages", {a: sp.stages[0].name, b: sp.stages.slice(1).map(x => x.name).join(" → ")})) + ` <a href="#serve">${esc(t("nav_serve"))} →</a>`; } }
   $$("[data-xl]").forEach(b => { b.classList.toggle("on", b.dataset.xl === S.lens); b.disabled = b.dataset.xl === "fragility" ? !M.hasFrag : b.dataset.xl === "ops" ? M.kind !== "ops" : false; });
   $("#lensSay").textContent = t("say_" + S.lens);
   const top = [E && E.stemTot, E && E.layersTot, E && E.headTot, D && D.stemTot, D && D.layersTot, D && D.headTot].filter(Boolean);
@@ -3033,24 +3632,42 @@ const KIND_T = {attn: ["attention", "attention"], cross: ["cross-attention", "cr
 function renderArch() {
   const box = $("#archBox"); if (!box) return; const M = S.M, I = M.IR;
   if (!I) { box.innerHTML = `<div class="xempty">${t("arch_ops")}</div>`; return; }
-  const comps = I.comps, W = 1600, n = comps.length, gap = 56, bw = Math.min(360, (W - 40 - gap * (n - 1)) / n), bh = 236, y = 34;
+  // Multi-stage models (omni: thinker / talker / code2wav) have a dozen or more parts. Repeated siblings such as
+  // codec_embedding.0..14 become one box (× n), and each top-level group gets its own row, so boxes keep a readable width.
+  const comps = I.comps, W = 1600, gap = 56, bh = 236, minW = 220, maxRow = Math.floor((W - 40 + gap) / (minW + gap));
   const linked = c => I.edges.some(e => e.from === c.id) ? 1 : 0;
   const order = [...comps].sort((a, b) => { const r = c => ({encoder: 0, graph: 1, adapter: 2, backbone: 3, prediction: 4, aux: 5, joint: 6})[c.role] ?? 5; return r(a) - r(b) || linked(a) - linked(b) || a.params - b.params; });
-  const tot = W - 40 - (bw * n + gap * (n - 1)); let x = 20 + tot / 2; const pos = {};
+  const famKey = c => c.id.replace(/\.\d+$/, ".#"), vis = [], byKey = {};
+  order.forEach(c => { const k = famKey(c); if (k.endsWith(".#") && byKey[k]) { const v = byKey[k]; v.members.push(c); v.params += c.params; v.bytes += c.bytes; return; }
+    const v = {id: c.id, c, members: [c], params: c.params, bytes: c.bytes}; vis.push(v); if (k.endsWith(".#")) byKey[k] = v; });
+  const topOf = v => (v.c.path || v.c.id).split(".")[0], groups = [];
+  vis.forEach(v => { const g = groups.find(x => x.key === topOf(v)); if (g) g.items.push(v); else groups.push({key: topOf(v), items: [v]}); });
+  const FLOW = ["thinker", "talker", "code_predictor", "code2wav", "token2wav"], gRank = g => { const f = FLOW.indexOf(g.key); return f >= 0 ? f : g.items.some(v => v.c.role === "backbone") ? 10 : g.items.every(v => v.c.role === "encoder" || v.c.role === "adapter") ? 9 : 11; };
+  groups.sort((a, b) => gRank(a) - gRank(b));
+  const grouped = groups.length > 1 && vis.length > 4 && groups.filter(g => g.items.length > 1 || g.items[0].c.stacks.length).length > 1;
+  const arows = []; (grouped ? groups : [{key: "", items: vis}]).forEach(g => { for (let i = 0; i < g.items.length; i += maxRow) arows.push({key: i ? "" : g.key, items: g.items.slice(i, i + maxRow)}); });
+  const lab = grouped ? 30 : 0, rowH = bh + lab + 40, y0 = 34, H = y0 + arows.length * rowH - 24, pos = {};
+  arows.forEach((r, ri) => { const k = r.items.length, bw = Math.min(360, (W - 40 - gap * (k - 1)) / k), y = y0 + ri * rowH + lab; let x = 20 + (W - 40 - (bw * k + gap * (k - 1))) / 2;
+    r.items.forEach(v => { pos[v.id] = {x, w: bw, y, row: ri}; v.members.forEach(m => pos[m.id] = pos[v.id]); x += bw + gap; }); r.y = y; });
   let svg = `<defs><marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${K.dim}"/></marker></defs>`;
-  order.forEach(c => { pos[c.id] = {x, w: bw}; x += bw + gap; });
-  I.edges.forEach(e => { const a = pos[e.from], b = pos[e.to]; if (!a || !b) return; const x1 = a.x + a.w, x2 = b.x, my = y + bh / 2;
-    const between = Object.values(pos).some(q => q.x > x1 && q.x + q.w < x2);
+  if (grouped) arows.forEach(r => { if (r.key) svg += `<text x="20" y="${r.y - 12}" class="ag">${esc(r.key)}</text><line x1="${30 + r.key.length * 11}" y1="${r.y - 17}" x2="${W - 20}" y2="${r.y - 17}" stroke="${K.line}"/>`; });
+  const drawn = new Set();
+  I.edges.forEach(e => { const a = pos[e.from], b = pos[e.to]; if (!a || !b || a === b) return; const key = a.x + "," + a.y + ">" + b.x + "," + b.y; if (drawn.has(key)) return; drawn.add(key);
+    const x1 = a.x + a.w, x2 = b.x, my = a.y + bh / 2, y = a.y;
+    if (a.row !== b.row) { const up = b.row < a.row, ya = up ? a.y : a.y + bh, yb = up ? b.y + bh + 3 : b.y - 3, xa = a.x + a.w / 2, xb = b.x + b.w / 2, mid = (ya + yb) / 2;
+      svg += `<path d="M${xa} ${ya} C ${xa} ${mid}, ${xb} ${mid}, ${xb} ${yb}" stroke="${K.dim}" stroke-width="1.6" fill="none" marker-end="url(#aa)"/>`; return; }
+    const between = Object.values(pos).some(q => q.row === a.row && q.x > x1 && q.x + q.w < x2);
     svg += x2 > x1 && !between ? `<path d="M${x1 + 2} ${my} H${x2 - 4}" stroke="${K.dim}" stroke-width="1.6" fill="none" marker-end="url(#aa)"/>` : x2 > x1 ? `<path d="M${a.x + a.w * .6} ${y} C ${a.x + a.w * .6} ${y - 30}, ${b.x + b.w * .4} ${y - 30}, ${b.x + b.w * .4} ${y - 3}" stroke="${K.dim}" stroke-width="1.6" fill="none" marker-end="url(#aa)"/>` : `<path d="M${a.x + a.w / 2} ${y} C ${a.x + a.w / 2} ${y - 30}, ${b.x + b.w / 2} ${y - 30}, ${b.x + b.w / 2} ${y - 3}" stroke="${K.dim}" stroke-width="1.6" fill="none" marker-end="url(#aa)"/>`; });
   const sel = S.archSel && comps.find(c => c.id === S.archSel) ? S.archSel : (comps.find(c => c.role === "backbone") || comps[0]).id; S.archSel = sel;
-  order.forEach(c => { const p = pos[c.id], [bg, fg] = ROLE_C[c.role] || ROLE_C.aux, on = c.id === sel, labels = c.stacks.flatMap(st => st.typeOf.map(i => st.types[i].label)), rl = t("role_" + c.role);
+  vis.forEach(v => { const c = v.c, p = pos[c.id], y = p.y, [bg, fg] = ROLE_C[c.role] || ROLE_C.aux, on = v.members.some(m => m.id === sel), labels = c.stacks.flatMap(st => st.typeOf.map(i => st.types[i].label)), rl = t("role_" + c.role);
+    const nm = v.members.length > 1 ? c.id.replace(/\.\d+$/, "") + ` × ${v.members.length}` : c.id, maxC = Math.floor((p.w - 32) / 10.2);
     svg += `<g class="acomp" data-c="${esc(c.id)}" tabindex="0" role="button" aria-label="${esc(rl + " " + c.id)}"><rect x="${p.x}" y="${y}" width="${p.w}" height="${bh}" rx="8" fill="${K.surf}" stroke="${on ? K.ink : K.line}" stroke-width="${on ? 2 : 1}"/>
       <rect x="${p.x + 16}" y="${y + 16}" width="${20 + rl.length * 9}" height="26" rx="13" fill="${bg}"/><text x="${p.x + 26}" y="${y + 34}" class="at" fill="${fg}">${esc(rl)}</text>
-      <text x="${p.x + 16}" y="${y + 70}" class="am">${esc(c.id.length * 10 > p.w - 32 ? "…" + c.id.slice(-Math.floor((p.w - 44) / 10)) : c.id)}</text>
-      <text x="${p.x + 16}" y="${y + 106}" class="ab">${esc(fP(c.params))}</text><text x="${p.x + p.w - 16}" y="${y + 106}" text-anchor="end" class="as">${esc(fB(c.bytes))}</text>
+      <text x="${p.x + 16}" y="${y + 70}" class="am"><title>${esc(nm)}</title>${esc(nm.length > maxC ? "…" + nm.slice(-(maxC - 1)) : nm)}</text>
+      <text x="${p.x + 16}" y="${y + 106}" class="ab">${esc(fP(v.params))}</text><text x="${p.x + p.w - 16}" y="${y + 106}" text-anchor="end" class="as">${esc(fB(v.bytes))}</text>
       <text x="${p.x + 16}" y="${y + 132}" class="as">${esc([c.d ? "d " + c.d : "", c.layers ? c.layers + " " + t("layers_w") : "", c.modality && !/text|features|labels/.test(c.modality) ? t("mod_" + c.modality) : ""].filter(Boolean).join(" · "))}</text>`;
     if (labels.length) { const cw = (p.w - 32) / labels.length; labels.forEach((l, i) => svg += `<rect x="${(p.x + 16 + i * cw).toFixed(2)}" y="${y + 150}" width="${Math.max(.8, cw - (cw > 4 ? 1.5 : 0)).toFixed(2)}" height="24" fill="${BLK[l] || "#a9a9a3"}"/>`);
-      svg += `<text x="${p.x + 16}" y="${y + 206}" class="as">${esc(summLabels(labels))}</text>`; }
+      const sl = summLabels(labels), slMax = Math.floor((p.w - 32) / 8.6); svg += `<text x="${p.x + 16}" y="${y + 206}" class="as"><title>${esc(sl)}</title>${esc(sl.length > slMax ? sl.slice(0, slMax - 1) + "…" : sl)}</text>`; }
     else { const per = Math.floor((p.w - 32) / 8.4), words = String((c.ev || [])[0] || "").split(" ").flatMap(wd => wd.length > per ? wd.match(new RegExp(".{1," + (per - 1) + "}", "g")) : [wd]), lines = [""]; words.forEach(wd => { if ((lines[lines.length - 1] + " " + wd).length > per) lines.push(wd); else lines[lines.length - 1] += (lines[lines.length - 1] ? " " : "") + wd; });
       lines.slice(0, 4).forEach((ln, k) => svg += `<text x="${p.x + 16}" y="${y + 160 + k * 20}" class="as">${esc(k === 3 && lines.length > 4 ? ln + " …" : ln)}</text>`); }
     svg += `</g>`; });
@@ -3069,7 +3686,7 @@ function renderArch() {
   const tag = k => `<span class="src ${k}" title="${esc(t("srcd_" + k))}">${esc(t("srct_" + k))}</span>`;
   const row = (k, v, src) => v == null || v === 0 || v === "" ? "" : `<div class="x3row"><span>${k}</span><b>${esc(String(v))}${src ? tag(src) : ""}</b></div>`;
   const cons = fz && fz.checked ? (fz.consistent ? tag("ok") : tag("bad")) : "";
-  box.innerHTML = `<div class="hscroll"><svg id="archSvg" viewBox="0 0 ${W} ${bh + 52}" style="min-width:${Math.max(900, n * 240)}px" role="img" aria-label="${esc(t("arch_h2"))}">${svg}</svg></div>
+  box.innerHTML = `<div class="hscroll"><svg id="archSvg" viewBox="0 0 ${W} ${H + 18}" style="min-width:${Math.max(900, Math.max(...arows.map(r => r.items.length)) * 240)}px" role="img" aria-label="${esc(t("arch_h2"))}">${svg}</svg></div>
     <div class="alegend">${used.map(l => `<span><i style="background:${GC[l]}"></i>${esc(t("grp_" + l))}</span>`).join("")}</div>
     <div class="agrid"><div><div class="ahead">${esc(t("role_" + C0.role))} <span class="dim mono" style="font-weight:400">${esc(C0.id)}</span></div>${rows || `<p class="dim" style="margin-top:8px">${esc((C0.ev || []).join(" · ") || t("arch_noblocks"))}</p>`}</div>
       <div class="props"><div class="ahead">${t("arch_hp")}</div>
@@ -3080,7 +3697,7 @@ function renderArch() {
         ${fz && fz.checked ? `<div class="x3row"><span>${t("hp_check")}</span><b>${cons}</b></div>` : ""}
         ${isB ? row("FFN", hp.ffn, "meas") : ""}${isB ? row(t("hp_experts"), hp.experts ? hp.experts + (m.topk ? ` · top-${m.topk}` : "") : null, hp.experts ? (m.topk ? "cfg" : "meas") : null) : ""}${isB ? row(t("hp_vocab"), hp.vocab, "meas") : ""}
         ${isB ? row(t("hp_kv"), kvText(M, I, hp), "meas") : ""}${row(t("hp_quant"), Object.keys(I.quant || {}).length ? Object.entries(I.quant).map(([k, v]) => k.toUpperCase() + " ×" + v).join(", ") : null, "meas")}
-        <div class="ahead" style="margin-top:18px">${t("arch_ev")}</div><ul class="aev">${[...new Set([...I.evidence, ...comps.flatMap(c => (c.ev || []).filter(e => !I.evidence.some(x => x.includes(e))).map(e => c.id + ": " + e))])].slice(0, 8).map(e => `<li>${esc(e)}</li>`).join("") || `<li>${t("arch_ev_none")}</li>`}</ul></div></div>`;
+        <div class="ahead" style="margin-top:18px">${t("arch_ev")}</div><ul class="aev">${evDedup([...new Set([...I.evidence, ...comps.flatMap(c => (c.ev || []).filter(e => !I.evidence.some(x => x.includes(e))).map(e => c.id + ": " + e))])]).slice(0, 8).map(e => `<li>${esc(e)}</li>`).join("") || `<li>${t("arch_ev_none")}</li>`}</ul></div></div>`;
   $$("#archSvg .acomp").forEach(g => { g.onclick = () => { S.archSel = g.dataset.c; renderArch(); }; g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); S.archSel = g.dataset.c; renderArch(); } }; });
 }
 // KV cache per token: layer by layer (plan.js) when layers share caches or slide over a window, else the engine's value
@@ -3090,8 +3707,136 @@ function kvText(M, I, hp) {
     if (K && (K.shared || K.sliding)) return fB(K.per_token) + " / token" + (K.sliding ? " + ≤" + fB(K.sliding_cap) : "") + ` (${K.cached}/${K.layers} layers)`; } catch (e) {}
   return fB(hp.kv_bytes_per_token_bf16) + " / token";
 }
+// evidence lines that differ only in an index (codec_embedding.0 … .14) read as one line with a count
+function evDedup(lines) { const out = [], seen = {}; lines.forEach(e => { const k = e.replace(/\.\d+(?=[.:\s]|$)/g, ".N"); if (seen[k]) { seen[k].n++; return; } seen[k] = {e, k, n: 1}; out.push(seen[k]); });
+  return out.map(x => x.n > 1 ? x.k + ` (×${x.n})` : x.e); }
 function summLabels(ls) { const runs = []; ls.forEach(l => { const r = runs[runs.length - 1]; if (r && r[0] === l) r[1]++; else runs.push([l, 1]); }); const cnt = {}; ls.forEach(l => cnt[l] = (cnt[l] || 0) + 1);
   return runs.length > 6 ? Object.entries(cnt).map(([l, n]) => `${n}× ${l}`).join(" · ") : runs.map(([l, n]) => `${n}× ${l}`).join(" → "); }
+
+// ================================================================== serve plan (vLLM / vLLM-Omni)
+function svShapes(M) { if (M._svSh) return M._svSh; const sh = {}; for (const [n, x] of Object.entries(M.T || {})) sh[n] = x.shape; return M._svSh = sh; }
+const svTag = k => { const key = k === "user-default" ? "user" : k; return `<span class="src ${key === "src" || key === "user" ? "cfg" : key}" title="${esc(t(key === "est" ? "srcd_svest" : "srcd_" + key))}">${esc(t("srct_" + key))}</span>`; };
+function renderServe() {
+  const box = $("#serveBox"); if (!box) return; const M = S.M, I = M.IR;
+  if (!I || !M.T) { box.innerHTML = `<p class="dim">${esc(t("sv_none"))}</p>`; return; }
+  const o = M.sv || (M.sv = {opt: {}, sel: null, ptr: true});
+  const repo = /^[\w.-]+\/[\w.-]+$/.test(M.label || "") ? M.label : null;
+  let R; try { R = Serve.plan(I, svShapes(M), M.cfg || {}, Object.assign({model: repo || "MODEL"}, o.opt)); }
+  catch (e) { box.innerHTML = `<p class="dim">${esc(String(e && e.message || e))}</p>`; return; }
+  M.svPlan = R;
+  const P = R.pipeline, inp = R.inputs, live = R.stages.filter(s => !s.off);
+  const kindT = {registry: "sv_reg", "registry-thinker-only": "sv_reg", estimated: "sv_est", llm: "sv_llm", "llm-pd": "sv_pd", diffusion: "sv_diff", encoder: "sv_enc"}[P.kind];
+  const head = `<div class="svhead"><div><span class="tag ${P.supported ? "e" : P.kind === "estimated" ? "d" : ""}">${esc(t(kindT))}</span>
+    ${P.supported ? `<b>${esc(P.label)}</b> <a href="${esc(P.source)}" target="_blank" rel="noopener">${esc(t("sv_checked", {v: R.versions.vllm_omni}))}</a>` : ""}</div>
+    ${P.reference ? `<div class="dim svref">${esc(t("sv_ref", {l: P.reference.layout, g: P.reference.gpus}))} · <a href="${esc(P.deploy_source)}" target="_blank" rel="noopener">${esc(P.deploy)}</a></div>` : ""}</div>`;
+  // ---- knobs
+  const sel = (id, v, list) => `<select id="${id}">${list.map(([k, l]) => `<option value="${esc(k)}"${String(k) === String(v) ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
+  const numIn = (id, v, min, max, step) => `<input type="number" id="${id}" value="${v}" min="${min}" max="${max}" step="${step || 1}">`;
+  const fld = (lab, ctl, k) => `<label class="svf"><span>${esc(lab)}${k ? svTag(k) : ""}</span>${ctl}</label>`;
+  const presets = P.presets.length ? `<div class="chips svpre"><span class="xk">${esc(t("sv_preset"))}</span><button class="chip${!inp.preset ? " on" : ""}" data-svp="">${esc(t("sv_custom"))}</button>${P.presets.map(p => `<button class="chip${inp.preset === p.id ? " on" : ""}" data-svp="${esc(p.id)}" title="${esc(L2(p.note_th || p.note, p.note))}">${esc(L2(...p.label))}</button>`).join("")}
+    ${inp.preset ? (pr => `<span class="dim svpn">${esc(L2(pr.note_th || pr.note, pr.note))}${pr.source ? ` <a href="${esc(pr.source)}" target="_blank" rel="noopener">${esc(t("sv_src"))}</a>` : ""}</span>`)(P.presets.find(p => p.id === inp.preset)) : ""}</div>` : "";
+  const stageKnobs = R.stages.map(s => s.engine === "AR" && !(P.kind === "llm-pd" && s.id === 0) ? fld(t("sv_out", {s: s.name}), numIn("svT" + s.id, s.off ? 0 : s.tokens, 0, 1e6), s.prov.tokens) :
+    s.exec === "diffusion" ? fld(t("sv_steps", {s: s.name}), numIn("svT" + s.id, s.steps, 1, 1000), s.prov.steps) : "").join("");
+  const streamable = R.edges.some(e => e.streamable), multiNode = inp.nodes > 1;
+  const knobs = `${presets}<div class="svknobs">
+    ${fld(t("sv_gpu"), sel("svGpu", inp.gpu, Object.keys(Serve.GPUS).map(k => [k, k])), inp.prov.gpu)}${fld(t("sv_gpus"), numIn("svGpus", inp.gpus, 1, 64), inp.prov.gpus)}${fld(t("sv_nodes"), numIn("svNodes", inp.nodes, 1, 16), inp.prov.nodes)}
+    ${fld(t("sv_ctx"), numIn("svCtx", inp.ctx, 256, 1048576, 256), inp.prov.ctx)}${fld(t("sv_conc"), numIn("svConc", inp.concurrency, 1, 4096), inp.prov.concurrency)}
+    ${fld(t("sv_prec"), sel("svPrec", inp.precision, Object.keys(Serve.PREC).map(k => [k, k])), inp.prov.precision)}${fld(t("sv_util"), numIn("svUtil", inp.util, 0.05, 1, 0.05), inp.prov.util)}
+    ${fld(t("sv_prompt"), numIn("svPrompt", inp.prompt, 0, 1e6), inp.prov.prompt)}${stageKnobs}
+    ${multiNode ? R.stages.filter(s => !s.off).map(s => fld(t("sv_pin", {s: s.name}), sel("svPin" + s.id, o.opt.pin && o.opt.pin[s.id] != null ? o.opt.pin[s.id] : "", [["", t("sv_auto")]].concat(Array.from({length: inp.nodes}, (_, i) => [i, String(i)]))))).join("") : ""}</div>
+    <div class="chips svtog">${streamable ? `<label><input type="checkbox" id="svStream" ${R.edges.some(e => e.streaming) ? "checked" : ""}> ${esc(t("sv_stream"))}</label>` : ""}
+      ${/^llm/.test(P.kind) ? `<label><input type="checkbox" id="svPd" ${inp.pd ? "checked" : ""}> ${esc(t("sv_pdt"))}</label>` : ""}
+      ${live.length > 1 ? `<label><input type="checkbox" id="svPtr" ${o.ptr ? "checked" : ""}> ${esc(t("sv_ptr"))}</label>` : ""}</div>`;
+  // ---- diagram
+  const W = 1600, n = R.stages.length, gap = n > 1 ? 210 : 0, bw = Math.min(400, (W - 120 - gap * (n - 1)) / n), by = 190, bh = 210, ox = W / 2 - 130, oy = 26;
+  const pos = {}; let x = (W - (bw * n + gap * (n - 1))) / 2; R.stages.forEach(s => { pos[s.id] = {x, w: bw}; x += bw + gap; });
+  const maxB = Math.max(1, ...R.edges.map(e => e.bytes_per_request || 0)), thick = b => b ? 2 + 12 * Math.log10(1 + b / 1e3) / Math.log10(1 + maxB / 1e3) : 1.5;
+  const trC = e => e.cross_node ? K.dec : K.enc;
+  let g = `<defs><marker id="sva" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+    <linearGradient id="svg1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${K.enc}" stop-opacity=".16"/><stop offset="1" stop-color="${K.dec}" stop-opacity=".06"/></linearGradient></defs>`;
+  // node frames
+  const byNode = {}; R.stages.forEach(s => { if (s.place) (byNode[s.place.node] = byNode[s.place.node] || []).push(s.id); });
+  Object.entries(byNode).forEach(([nd, ids]) => { if (!multiNode && Object.keys(byNode).length < 2) return; const xs = ids.map(i => pos[i]), x0 = Math.min(...xs.map(p => p.x)) - 22, x1 = Math.max(...xs.map(p => p.x + p.w)) + 22;
+    g += `<rect x="${x0}" y="${by - 40}" width="${x1 - x0}" height="${bh + 66}" rx="16" fill="none" stroke="${K.line}" stroke-dasharray="6 6"/><text x="${x0 + 14}" y="${by - 16}" class="svnl">${esc(t("sv_node", {n: nd}))}</text>`; });
+  // orchestrator
+  g += `<rect x="${ox}" y="${oy}" width="260" height="58" rx="12" fill="${K.raised}" stroke="${K.line}"/><text x="${ox + 130}" y="${oy + 35}" text-anchor="middle" class="svo">${esc(t("sv_orch"))}</text>`;
+  const selE = o.sel && o.sel.type === "edge" ? o.sel.i : -1, selS = o.sel && o.sel.type === "stage" ? o.sel.id : R.who_waits;
+  if (live.length > 1 && o.ptr) R.stages.forEach(s => { const p = pos[s.id]; g += `<path d="M${ox + 130} ${oy + 58} C ${ox + 130} ${oy + 110}, ${p.x + p.w / 2} ${by - 70}, ${p.x + p.w / 2} ${by - 2}" stroke="${K.dim}" stroke-width="1.2" stroke-dasharray="4 5" fill="none" opacity="${s.off ? .3 : .9}"/>`; });
+  if (live.length > 1 && o.ptr) g += `<text x="${ox + 274}" y="${oy + 92}" class="svel">${esc(t("sv_refs"))}</text>`;
+  R.edges.forEach((e, i) => { const a = pos[e.from], b = pos[e.to], w = e.off ? 1.2 : thick(e.bytes_per_request), c = e.off ? K.line : trC(e), y = by + bh / 2;
+    const lab = `${e.kind} · ${e.bytes_per_request != null ? fB(e.bytes_per_request) + " " + t("sv_per_req") : "?"}`, mx = (a.x + a.w + b.x) / 2;
+    const path = o.ptr || live.length < 2 ? `M${a.x + a.w + 4} ${y} H${b.x - 8}` : `M${a.x + a.w / 2} ${by} C ${a.x + a.w / 2} ${oy + 120}, ${ox + 60} ${oy + 110}, ${ox + 60 + i * 20} ${oy + 58} M${ox + 200 - i * 20} ${oy + 58} C ${ox + 200} ${oy + 110}, ${b.x + b.w / 2} ${oy + 120}, ${b.x + b.w / 2} ${by - 4}`;
+    g += `<g class="svedge${selE === i ? " on" : ""}" data-sve="${i}" tabindex="0" role="button"><path d="${path}" stroke="transparent" stroke-width="${Math.max(24, w + 14)}" fill="none"/><path d="${path}" stroke="${c}" stroke-width="${w.toFixed(1)}" fill="none" stroke-linecap="round" marker-end="url(#sva)" ${e.off ? 'stroke-dasharray="3 5"' : ""}/>
+      ${o.ptr || live.length < 2 ? `<text x="${mx}" y="${y - w / 2 - 34}" text-anchor="middle" class="svel">${esc(e.kind)}</text><text x="${mx}" y="${y - w / 2 - 12}" text-anchor="middle" class="svel b">${esc(e.bytes_per_request != null ? fB(e.bytes_per_request) + " " + t("sv_per_req") : "?")}</text><text x="${mx}" y="${y + w / 2 + 24}" text-anchor="middle" class="svel2">${esc(e.off ? t("sv_off") : e.transport.name.replace("Connector", "") + (e.streaming ? " · " + t("sv_stream_on") : ""))}</text>` : `<text x="${(a.x + b.x + b.w) / 2}" y="${by + bh + 34}" text-anchor="middle" class="svel">${esc(lab)} ×2</text>`}</g>`; });
+  R.stages.forEach(s => { const p = pos[s.id], on = selS === s.id, waits = R.who_waits === s.id && live.length > 1;
+    const icon = s.engine === "AR" ? "↻" : s.engine === "encoder" ? "▤" : "≋", where = s.off ? t("sv_off") : !s.place ? t("sv_nofit") : `GPU ${s.place.gpus.join(",")}${s.place.shared ? " · " + t("sv_shared") : ""}${s.tp > 1 ? " · TP " + s.tp : ""}`;
+    g += `<g class="svstage${on ? " on" : ""}" data-svs="${s.id}" tabindex="0" role="button" opacity="${s.off ? .45 : 1}"><rect x="${p.x}" y="${by}" width="${p.w}" height="${bh}" rx="16" fill="url(#svg1)" stroke="${on ? K.ink : waits ? K.dec : K.line}" stroke-width="${on || waits ? 2.4 : 1.2}"/>
+      <text x="${p.x + 20}" y="${by + 44}" class="svi">${icon}</text><text x="${p.x + 58}" y="${by + 42}" class="svn">${esc(s.name)}</text><text x="${p.x + p.w - 18}" y="${by + 42}" text-anchor="end" class="svk">${esc(s.engine)}</text>
+      <text x="${p.x + 20}" y="${by + 90}" class="svb">${esc(fP(s.params))}</text>
+      <text x="${p.x + 20}" y="${by + 120}" class="svk">${esc(fB(s.weight_bytes) + " " + inp.precision + (s.kv && s.kv.per_token ? " + KV " + fB(s.kv_total) : ""))}</text>
+      ${s.active_params < s.params ? `<text x="${p.x + 20}" y="${by + 146}" class="svk">${esc(fP(s.active_params) + " " + t("sv_active_s"))}</text>` : ""}
+      <text x="${p.x + 20}" y="${by + 172}" class="svk">${esc((s.steps || 0) + " " + t("sv_l"))}${s.inner && s.inner.steps ? ` (× ${s.inner.steps + 1} ${esc(s.inner.what)})` : ""}</text>
+      <text x="${p.x + 20}" y="${by + 196}" class="svg ${s.place ? "" : "bad"}">${esc(where)}</text>
+      ${waits ? `<text x="${p.x + p.w / 2}" y="${by + bh + 34}" text-anchor="middle" class="svw">${esc(t("sv_waits", {s: s.name}))}</text>` : ""}</g>`; });
+  const diag = `<div class="hscroll"><svg id="svSvg" viewBox="0 0 ${W} ${by + bh + 56}" style="min-width:${Math.max(760, n * 300)}px" role="img" aria-label="${esc(t("sv_h2"))}">${g}</svg></div>
+    ${live.length > 1 ? `<p class="dim svptr">${esc(t(o.ptr ? "sv_ptr_on" : "sv_ptr_off"))} <span class="svleg"><i style="background:${K.enc}"></i>SharedMemory <i style="background:${K.dec}"></i>Mooncake (RDMA)</span></p>` : ""}`;
+  // ---- weights vs loops
+  const pc = v => (v * 100).toFixed(v < .1 ? 1 : 0) + "%";
+  const bars = live.length ? `<div class="svbars"><h4>${esc(t("sv_bars"))}</h4><p class="dim">${esc(t("sv_bars_lead"))}</p>${live.map(s => `<div class="svbr"><b>${esc(s.name)}</b>
+      <div class="svbw"><div><i style="width:${(s.weight_share * 100).toFixed(1)}%;background:${K.enc}"></i></div><span>${esc(t("sv_w"))} ${pc(s.weight_share)}</span></div>
+      <div class="svbw"><div><i style="width:${(s.loop_share * 100).toFixed(1)}%;background:${K.dec}"></i></div><span>${esc(t("sv_l"))} ${pc(s.loop_share)} · ${s.steps || 0}</span></div></div>`).join("")}
+    ${live.length > 1 ? `<h4 class="sve">${esc(t("sv_estbar"))} ${svTag("est")}</h4>${live.map(s => `<div class="svbr"><b>${esc(s.name)}</b><div class="svbw"><div><i style="width:${((s.est_rel || 0) * 100).toFixed(1)}%;background:${K.dim}"></i></div><span>${(s.est_rel || 0).toFixed(2)}</span></div></div>`).join("")}<p class="dim">${esc(t("sv_estnote"))}</p>` : ""}</div>` : "";
+  // ---- detail
+  const row = (k, v, src) => v == null || v === "" ? "" : `<div class="x3row"><span>${esc(k)}</span><b>${v}${src ? svTag(src) : ""}</b></div>`;
+  let det = "";
+  if (o.sel && o.sel.type === "edge" && R.edges[o.sel.i]) { const e = R.edges[o.sel.i], a = R.stages[e.from], b = R.stages[e.to], u = e.per === "frame" ? "frame" : "token";
+    det = `<h4>${esc(a.name)} → ${esc(b.name)}</h4><p class="dim">${esc(LANG === "th" && e.what_th ? e.what_th : e.what)}</p>
+      ${row(t("sv_e_kind"), esc(e.kind))}${Object.entries(e.inputs).map(([k, v]) => row(k, esc(typeof v === "number" ? v.toLocaleString("en-US") : String(v)), k === "kv_per_token" ? a.kv && a.kv.prov : k === "prompt_tokens" ? inp.prov.prompt : k === "tokens" || k === "frames" ? e.prov.units : null)).join("")}
+      ${row(t("sv_e_formula"), esc(e.formula))}${row(t("sv_e_unit", {u}), e.bytes_per_unit != null ? esc(fB(e.bytes_per_unit)) : "?", e.prov.bytes_per_unit)}
+      ${row(t("sv_e_units", {u}), esc(String(e.units)), e.prov.units)}${row(t("sv_e_req"), e.bytes_per_request != null ? esc(fB(e.bytes_per_request)) : "?", "est")}
+      ${e.bytes_per_request_streamed ? row(t("sv_e_resend"), esc(fB(e.bytes_per_request_streamed)) + ` (×${e.resend})`, "src") : ""}
+      ${row(t("sv_e_stream"), esc(e.streamable ? t("sv_yes") : t("sv_no")), e.streamable || e.stream_source ? "src" : null)}${row(t("sv_e_tr"), `<a href="${esc(e.transport.source)}" target="_blank" rel="noopener">${esc(e.transport.name)}</a>`, "src")}
+      <p class="dim svsrc">${e.source ? `<a href="${esc(e.source)}" target="_blank" rel="noopener">${esc(t("sv_src"))}: ${esc(e.source.split("/").slice(-1)[0])}</a>` : ""}${e.chunk_source ? ` · <a href="${esc(e.chunk_source)}" target="_blank" rel="noopener">codec_chunk_frames</a>` : ""}${e.stream_source ? ` · <a href="${esc(e.stream_source)}" target="_blank" rel="noopener">async_chunk</a>` : ""}</p>`; }
+  else { const s = R.stages.find(x => x.id === selS) || live[0]; if (s) det = `<h4>${esc(s.name)} <span class="dim mono">${esc(s.model_stage)}</span></h4>
+      ${row(t("sv_d_engine"), esc(s.engine + (s.exec ? " · " + s.exec : "")), P.supported ? "src" : "est")}${row(t("sv_d_comps"), `<span class="mono">${esc(s.comps.slice(0, 4).join(", ") + (s.comps.length > 4 ? " …" : ""))}</span>`)}
+      ${row(t("sv_d_params"), esc(fP(s.params)), "meas")}${row(t("sv_d_active"), esc(fP(s.active_params)) + ` <span class="dim">(${esc(s.active_basis)})</span>`, s.prov.active)}
+      ${row(t("sv_d_bytes", {p: inp.precision}), esc(fB(s.weight_bytes)), "est")}
+      ${s.kv ? row(t("sv_d_kvtok"), s.kv.per_token != null ? esc(fB(s.kv.per_token)) + ` <span class="dim">(${esc(s.kv.note)})</span>` : `<span class="dim">${esc(s.kv.note)}</span>`, s.kv.prov) : ""}
+      ${s.kv && s.kv.per_token ? row(t("sv_d_kvtot", {c: inp.ctx.toLocaleString("en-US"), n: inp.concurrency}), esc(fB(s.kv_total)), "est") : ""}
+      ${row(t("sv_d_need"), esc(fB(s.mem_need)), "est")}${row(t("sv_d_tp"), s.tp ? String(s.tp) + ` <span class="dim">(${esc(s.tp_note)})</span>` : `<span class="dim">${esc(s.tp_note)}</span>`, "est")}
+      ${s.place ? row(t("sv_d_place"), esc(`node ${s.place.node} · GPU ${s.place.gpus.join(",")}${s.place.shared ? " · " + t("sv_shared") : ""}`), "est") + row(t("sv_d_util"), String(s.util), "est") : ""}
+      ${row(t("sv_d_steps"), String(s.steps || 0), s.prov.steps || s.prov.tokens)}
+      ${s.inner ? row(t("sv_d_inner"), esc(`${s.inner.what}: ${s.inner.steps} × ${fP(s.inner.params)} per step — ${LANG === "th" && s.inner.note_th ? s.inner.note_th : s.inner.note}`) + ` <a href="${esc(s.inner.source)}" target="_blank" rel="noopener">${esc(t("sv_src"))}</a>`, "src") : ""}`; }
+  // ---- checks
+  const lv = {warn: "!", info: "i", ok: "✓"};
+  const checks = `<h4>${esc(t("sv_checks"))}</h4><ul class="svchk">${R.checks.map(c => `<li class="${c.level}"><i>${lv[c.level]}</i><div><p>${esc(LANG === "th" && c.th ? c.th : c.text)}</p>
+      <p class="dim">${esc(t("sv_rule"))}: ${esc(LANG === "th" && I18N["svr_" + c.id] ? t("svr_" + c.id) : c.rule)} · ${esc(t("sv_inputs"))}: <span class="mono">${esc(Object.entries(c.inputs).map(([k, v]) => k + "=" + (typeof v === "number" && v > 1e5 ? fB(v) : Array.isArray(v) ? v.join(",") : v)).join(", "))}</span>${c.source ? ` · <a href="${esc(c.source)}" target="_blank" rel="noopener">${esc(t("sv_src"))}</a>` : ""}</p></div></li>`).join("")}</ul>`;
+  // ---- export
+  const X = R.export, exText = X.yaml ? `# ${X.file}\n${X.yaml}\n${X.commands.join("\n\n")}` : X.commands.join("\n\n");
+  const exp = `<h4>${esc(t("sv_export"))}</h4><p class="dim">${esc(t("sv_export_lead", {v: R.versions.vllm_omni, w: R.versions.vllm}))}</p>
+    ${exText ? `<pre class="svx" id="svX">${esc(exText)}</pre><div class="chips"><button class="btn sm" id="svCopy">${esc(t("sv_copy"))}</button>${repo ? `<button class="btn sm" id="svShare">${esc(t("sv_share"))}</button>` : ""}
+      ${(X.sources || []).map(u => `<a class="dim" href="${esc(u)}" target="_blank" rel="noopener">${esc(u.split("/").slice(-1)[0])}</a>`).join(" · ")}</div>` : `<p>${esc(X.note || "")}</p>`}`;
+  box.innerHTML = head + knobs + diag + `<div class="svgrid"><div>${bars}</div><div class="svdet"><h4 class="xk">${esc(t("sv_detail"))}</h4>${det || `<p class="dim">${esc(t("sv_click"))}</p>`}</div></div>` + checks + exp;
+  // ---- wiring
+  const set = (k, v) => { o.opt[k] = v; renderServe(); };
+  $$("#serveBox [data-svp]").forEach(b => b.onclick = () => { o.opt.preset = b.dataset.svp || ""; o.opt.tokens = null; o.opt.off = null; renderServe(); });
+  const on = (id, k, f) => { const el = $("#" + id); if (el) el.onchange = () => set(k, f(el)); };
+  on("svGpu", "gpu", el => el.value); on("svGpus", "gpus", el => Math.max(1, +el.value || 1)); on("svNodes", "nodes", el => Math.max(1, +el.value || 1));
+  on("svCtx", "ctx", el => Math.max(1, +el.value || 1)); on("svConc", "concurrency", el => Math.max(1, +el.value || 1)); on("svPrec", "precision", el => el.value);
+  on("svUtil", "util", el => Math.min(1, Math.max(.05, +el.value || .9))); on("svPrompt", "prompt", el => Math.max(0, +el.value || 0));
+  R.stages.forEach(s => { const el = $("#svT" + s.id); if (el) el.onchange = () => { o.opt.tokens = Object.assign({}, o.opt.tokens || {}); R.stages.forEach(x => { if (o.opt.tokens[x.id] == null && x.engine === "AR" && !x.off) o.opt.tokens[x.id] = x.tokens; });
+      o.opt.tokens[s.id] = Math.max(0, +el.value || 0); o.opt.preset = ""; o.opt.off = R.stages.filter(x => x.off).map(x => x.id); if (+el.value > 0) o.opt.off = o.opt.off.filter(i => i !== s.id && !R.edges.some(e => e.to === i && e.from === s.id)); renderServe(); };
+    const pn = $("#svPin" + s.id); if (pn) pn.onchange = () => { o.opt.pin = Object.assign({}, o.opt.pin || {}); if (pn.value === "") delete o.opt.pin[s.id]; else o.opt.pin[s.id] = +pn.value; renderServe(); }; });
+  const cs = $("#svStream"); if (cs) cs.onchange = () => set("stream", cs.checked);
+  const cp = $("#svPd"); if (cp) cp.onchange = () => { o.sel = null; set("pd", cp.checked); };
+  const cr = $("#svPtr"); if (cr) cr.onchange = () => { o.ptr = cr.checked; renderServe(); };
+  $$("#svSvg [data-svs]").forEach(el => { const go = () => { o.sel = {type: "stage", id: +el.dataset.svs}; renderServe(); }; el.onclick = go; el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }; });
+  $$("#svSvg [data-sve]").forEach(el => { const go = () => { o.sel = {type: "edge", i: +el.dataset.sve}; renderServe(); }; el.onclick = go; el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }; });
+  const flash = (b, k) => { const t0 = b.textContent; b.textContent = t(k); setTimeout(() => b.textContent = t0, 1400); };
+  const cb = $("#svCopy"); if (cb) cb.onclick = () => { try { navigator.clipboard.writeText(exText); } catch (e) {} flash(cb, "sv_copied"); };
+  const sb = $("#svShare"); if (sb) sb.onclick = () => { const u = location.href.split("#")[0] + "#hf=" + encodeURIComponent(repo).replace(/%2F/g, "/") + "&serve=1"; try { navigator.clipboard.writeText(u); } catch (e) {} flash(sb, "sv_copied"); };
+  if (S.serveWant && S.serveWant === M.label) { S.serveWant = null; setTimeout(() => $("#serve").scrollIntoView({behavior: "smooth", block: "start"}), 300); }
+}
 
 // ================================================================== layer map
 function renderMap() {
@@ -3339,7 +4084,8 @@ function insights() {
   const L = (E || D).layers[0]; if (L && L.regions.ffn) out.push([C.mag, "i", t("i_ffn", {s: pct(L.regions.ffn._tot.params, L.tot.params)})]);
   const emb = (D || E).stemTot; if (emb.bytes / tot.bytes > .12) out.push([C.amber, "!", t("i_emb", {b: fB(emb.bytes), s: pct(emb.bytes, tot.bytes)})]);
   if (D && D.headTot.shared) out.push([C.ok, "✓", t("i_tied")]);
-  if (D && D.head.logits && D.head.logits.w.length && D.stem.embed && D.stem.embed.w.some(w => D.head.logits.w.some(l => l.shape.join() === w.shape.join()))) out.push([C.red, "!", t("i_split_emb")]);
+  // an untied head has the embedding's shape by design; only a checkpoint that says it is tied yet stores both is "split"
+  if ((M.kind === "ops" || M.meta.tieCfg === true) && D && D.head.logits && D.head.logits.w.length && D.stem.embed && D.stem.embed.w.some(w => D.head.logits.w.some(l => l.shape.join() === w.shape.join()))) out.push([C.red, "!", t("i_split_emb")]);
   if (M.meta.kv_heads && M.meta.heads && M.meta.kv_heads < M.meta.heads) out.push([C.ok, "✓", t("i_gqa", {kv: M.meta.kv_heads, h: M.meta.heads, x: M.meta.heads / M.meta.kv_heads})]);
   if (M.meta.family === "prefix") out.push([C.blueL, "i", t("i_prefix")]);
   if (D) { const lin = D.layers.filter(L => L.regions.linear).length, full = D.layers.filter(L => L.regions.self).length;
@@ -3417,7 +4163,7 @@ function busy(stage, detail) { ownNote(`<span class="spin" aria-hidden="true"></
 function addOwn(r, short) { const id = "own-" + (r.label || "m").replace(/[^\w-]+/g, "-").slice(0, 40); const def = register({id, label: r.label, short: short || r.label.split("/").pop(), group: "own", ...r, note: () => t(r.noteKey, r.noteVars)}); def.M = null; persist(def); ownNote(t("saved_note")); setModel(id); }
 
 // ================================================================== everything
-function renderAll() { applyI18n(); $$('[data-i="tokens_per"]').forEach(e => e.textContent = t(fam(S.M) === "diffusion" ? "steps_per" : "tokens_per")); renderPicker(); renderHero(); renderArch(); renderCut(); renderBig(); buildPlay(); renderIO(); renderDetail(); renderMap(); renderConcepts(); renderReport(); if (window.qRelabel) qRelabel(); $("#tokV").textContent = S.tokens; $("#tokV2").textContent = S.tokens; }
+function renderAll() { applyI18n(); $$('[data-i="tokens_per"]').forEach(e => e.textContent = t(fam(S.M) === "diffusion" ? "steps_per" : "tokens_per")); renderPicker(); renderHero(); renderArch(); renderCut(); renderServe(); renderBig(); buildPlay(); renderIO(); renderDetail(); renderMap(); renderConcepts(); renderReport(); if (window.qRelabel) qRelabel(); $("#tokV").textContent = S.tokens; $("#tokV2").textContent = S.tokens; }
 function wire() {
   { const tb = $("#themeBtn"); if (tb) { const lab = () => { const d = K.ink === PAL.dark.ink; tb.title = LANG === "th" ? (d ? "สลับเป็นธีมสว่าง" : "สลับเป็นธีมมืด") : (d ? "Switch to light theme" : "Switch to dark theme"); tb.setAttribute("aria-label", tb.title); };
     lab(); tb.onclick = () => { const nt = K.ink === PAL.dark.ink ? "light" : "dark"; setTheme(nt); try { localStorage.setItem("mx_theme", nt); } catch (e) {} renderAll(); lab(); }; } }
@@ -3487,7 +4233,7 @@ wire();
 S.lens = pref("lens") || "weights";
 const h0 = location.hash.slice(1), last = pref("last");
 setModel(MODELS.some(m => m.id === h0) ? h0 : MODELS.some(m => m.id === last) ? last : MODELS[0].id, true);
-if (/^hf=/.test(h0)) { const [hr, cl] = h0.slice(3).split("&cut="); const id = decodeURIComponent(hr); if (cl) S.cutWant = {id, lang: decodeURIComponent(cl)}; $("#hf").value = id; setTimeout(() => $("#hfGo").click(), 50); } // shareable link: #hf=owner/repo, optional &cut=<lang> opens Where to cut for that language
+if (/^hf=/.test(h0)) { const parts = h0.slice(3).split("&"), hr = parts[0], kv = Object.fromEntries(parts.slice(1).map(x => x.split("="))), cl = kv.cut; const id = decodeURIComponent(hr); if (cl) S.cutWant = {id, lang: decodeURIComponent(cl)}; if (kv.serve) S.serveWant = id; $("#hf").value = id; setTimeout(() => $("#hfGo").click(), 50); } // shareable link: #hf=owner/repo, optional &cut=<lang> opens Where to cut for that language, &serve=1 the serve plan
 DB.all().then(list => { (list || []).sort((a, b) => b.savedAt - a.savedAt).forEach(o => { if (!MODELS.some(m => m.id === o.id)) register({...o, group: "own", note: () => t(o.noteKey || "n_upload", o.noteVars)}); });
   const want = MODELS.some(m => m.id === h0) ? h0 : last; if (want && S.M.id !== want && MODELS.some(m => m.id === want)) setModel(want, true); else renderPicker(); });
 })();

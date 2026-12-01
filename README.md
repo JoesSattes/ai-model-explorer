@@ -77,6 +77,7 @@ More commands:
 | `ai-model-explorer plot MODEL -o model.png` | the diagram below, as PNG, SVG or PDF |
 | `ai-model-explorer report MODEL -o model.html` | one self-contained HTML report: diagram, insights, tables, memory |
 | `ai-model-explorer fits MODEL rtx-4090 --context 32768` | does it fit, the longest context that fits, and the cheapest setting that would |
+| `ai-model-explorer serve-plan MODEL --gpus 2 --ctx 8192` | how to serve it with vLLM / vLLM-Omni: stages, what crosses each edge and how many bytes, GPU placement, which stage everyone waits on, a draft deploy config |
 | `ai-model-explorer diff BASE FINETUNE` | what differs between two checkpoints |
 | `ai-model-explorer scan --file repos.txt -o table.csv` | many repos into one CSV |
 | `ai-model-explorer ready MODEL [--submit]` | smallest device class at 4-bit weights / 8k context and five metadata checks, as on the [Deploy-Ready board](#deploy-ready-board); `--submit` opens the submission |

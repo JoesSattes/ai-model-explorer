@@ -8,8 +8,9 @@ const Plan = (() => {
   const layerNo = n => { const m = n.match(/(?:layers?|blocks?|h|block)\.(\d+)\./); return m ? +m[1] : null; };
 
   // ---------------------------------------------------------------- KV cache, layer by layer
-  function kvProfile(I, shapes, cfg, bits = 16) {
-    const c = tcfg(cfg), back = (I.comps || []).find(x => x.role === "backbone"); if (!back) return null;
+  // compId: any component that keeps a KV cache (a serving stage's own LM); default the backbone
+  function kvProfile(I, shapes, cfg, bits = 16, compId = null) {
+    const c = tcfg(cfg), back = (I.comps || []).find(x => compId ? x.id === compId : x.role === "backbone"); if (!back) return null;
     if ((I.hp && I.hp.kv_latent) || c.kv_lora_rank) return null;   // latent attention (MLA) caches a compressed vector, not k/v widths
     const by = {};
     for (const [n, t] of Object.entries(I.tensors || {})) {

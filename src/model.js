@@ -319,7 +319,7 @@ function metaFromIR(I, cfg, name) {
   const arch0 = cfg && (cfg.architectures || [])[0] || "";
   const S0 = slotsOfIR(I, /CausalLM|LMHead/.test(arch0) ? "decoder" : /ForConditionalGeneration/.test(arch0) ? "prefix" : null), B = I.comps.find(c => c.role === "backbone") || I.comps[0] || {}, tw = S0.tower || S0.encoder !== B && S0.encoder || null;
   const modOf = c => !c ? "text" : c.modality === "signal" ? (c.inProj && c.inProj.some(k => k % 128 === 0 || k % 80 === 0) ? "audio" : "features") : c.modality === "labels" ? "text" : c.modality;
-  const hp = I.hp || {}, g = (...k) => { const tc = cfg && (cfg.text_config || cfg.llm_config) || {}; for (const x of k) { if (cfg && cfg[x] != null) return cfg[x]; if (tc[x] != null) return tc[x]; } return null; };
+  const hp = I.hp || {}, g = (...k) => { const tc = cfg && (cfg.text_config || cfg.llm_config || cfg.thinker_config && (cfg.thinker_config.text_config || cfg.thinker_config)) || {}; for (const x of k) { if (cfg && cfg[x] != null) return cfg[x]; if (tc[x] != null) return tc[x]; } return null; };
   let fam = S0.fam; const arch = cfg && (cfg.architectures || [])[0] || "";
   if (fam === "encoder" && /CausalLM|LMHead|ForConditionalGeneration/.test(arch) && B.hasEmbed) fam = "decoder";
   const mod = S0.fam === "transducer" ? "audio" : modOf(tw && S0.fam !== "transducer" ? tw : B);
@@ -330,7 +330,7 @@ function metaFromIR(I, cfg, name) {
   const src = {heads: fz && fz.heads ? "config" : perHead ? "measured" : hp.heads ? "estimate" : null, topk: fz && fz.topk ? "config" : null};
   return {name, family: fam, src, fused: fz, fusedAll: F, modality: mod === "latent" ? "latent" : mod === "image" ? "image" : mod === "audio" ? "audio" : mod === "video" ? "image" : mod === "features" ? "features" : "text",
     d: B.d || hp.d, encD: tw ? tw.d : null, heads: fz && fz.heads || hp.heads, kv_heads: fz && fz.kv_heads || hp.kv_heads, head_dim: fz && fz.head_dim || hp.head_dim, heads_exact: src.heads !== "estimate",
-    vocab: hp.vocab || g("vocab_size"), tie: hp.tie != null ? hp.tie : g("tie_word_embeddings") !== false, ffn: hp.ffn || g("intermediate_size"), experts: hp.experts || 0, topk: fz && fz.topk || g("num_experts_per_tok", "moe_topk", "top_k") || null,
+    vocab: hp.vocab || g("vocab_size"), tie: hp.tie != null ? hp.tie : g("tie_word_embeddings") !== false, tieCfg: g("tie_word_embeddings"), ffn: hp.ffn || g("intermediate_size"), experts: hp.experts || 0, topk: fz && fz.topk || g("num_experts_per_tok", "moe_topk", "top_k") || null,
     layers: S0.decoder ? {enc: S0.encoder ? S0.encoder.layers : 0, dec: B.layers} : {enc: B.layers}, layer_pattern: runs.length > 1 ? runs.map(([l, n]) => (n > 1 ? n + "×" : "") + l).slice(0, 8).join(" · ") + (runs.length > 8 ? " …" : "") : null,
     nmels: mod === "audio" ? 128 : null, seqEnc: S0.fam === "transducer" ? 375 : mod === "audio" ? 1500 : null, irFamily: I.family, quant: I.quant, joint: I.joint || null, timestep: I.timestep || null, model_type: cfg && cfg.model_type || null};
 }

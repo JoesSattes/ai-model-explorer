@@ -174,13 +174,15 @@ def _gguf_inspect(path: Path) -> dict:
 
 
 def inspect(model: Union[str, os.PathLike], token: Optional[str] = None, config: Optional[dict] = None,
-            include_tensors: bool = False, cache: bool = True) -> dict:
+            include_tensors: bool = False, cache: bool = True, keep_ir: bool = False) -> dict:
     """Recover a model's anatomy without downloading its weights.
 
     model:  a Hugging Face repo id ("Qwen/Qwen3-8B", or a huggingface.co URL), a .safetensors file, or a folder of them.
     token:  Hugging Face token for gated or private repos (default: $HF_TOKEN).
     config: a config.json dict to fuse instead of the repo's own.
     cache:  keep the headers of each repo commit under ~/.cache/ai-model-explorer (or $AME_CACHE) and reuse them.
+    keep_ir: also return "_serve_input" (engine, anatomy with every tensor's role, logical shapes) for serve plans;
+            not JSON-serializable, so explore() takes it off the result.
     Returns a JSON-serializable dict: family, totals, hyperparameters, components with their layer stacks and block
     types, edges between components, quantization, the config check, and how many bytes were read.
     """
@@ -239,6 +241,8 @@ def inspect(model: Union[str, os.PathLike], token: Optional[str] = None, config:
         out["plan"] = {"error": str(e), "levers": []}
     if include_tensors:
         out["tensors"] = anatomy.get("tensors")
+    if keep_ir:
+        out["_serve_input"] = (eng, anatomy, {n: v[0] for n, v in logical.items()})
     return out
 
 

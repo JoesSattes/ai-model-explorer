@@ -62,6 +62,26 @@ def write_report(model, path: str, theme: str = "light") -> str:
             row.append(fmt_b(m["total_bytes"]) if m["kv_cache_bytes"] is not None else fmt_b(m["weights_bytes"]) + " + KV")
         mem_rows.append(row)
     mem = _table(["Weights", "4k context", "32k context", "128k context"], mem_rows)
+    serve = ""
+    try:   # the serve plan at its defaults (2x H100, 8k context, 8 requests): stages, edges, checks
+        r = model.serve_plan()
+        live = [x for x in r["stages"] if not x.get("off")]
+        st = _table(["Stage", "Engine", "Weights", "Active", "KV / token", "TP", "Placed on", "Steps", "Time (relative, est.)"],
+                    [(x["name"], x["engine"], fmt_n(x["params"]), fmt_n(x["active_params"]),
+                      fmt_b(x["kv"]["per_token"]) if x.get("kv") and x["kv"].get("per_token") is not None else "–", x["tp"] or "–",
+                      f"node {x['place']['node']} GPU {','.join(map(str, x['place']['gpus']))}" if x.get("place") else "–", x.get("steps") or 0,
+                      f"{x.get('est_rel', 0):.2f}") for x in live])
+        ed = _table(["Edge", "Payload", "Bytes per unit", "Bytes per request", "Transport"],
+                    [(f"{r['stages'][e['from']]['name']} → {r['stages'][e['to']]['name']}", e["kind"],
+                      (fmt_b(e["bytes_per_unit"]) + " / " + e["per"]) if e["bytes_per_unit"] is not None else "?",
+                      fmt_b(e["bytes_per_request"]) if e["bytes_per_request"] is not None else "?", e["transport"]["name"]) for e in r["edges"]]) if r["edges"] else ""
+        ck = "".join(f"<li>{html.escape(c['text'])}</li>" for c in r["checks"] if c["level"] != "ok")
+        i = r["inputs"]
+        serve = (f"<h2>Serve plan (vLLM / vLLM-Omni)</h2><p class='note'>{html.escape(r['pipeline']['label'])} · {i['gpus']}× {i['gpu']}, context {i['ctx']:,}, "
+                 f"{i['concurrency']} requests at once, {i['precision']}{', preset ' + i['preset'] if i['preset'] else ''}. Checked against vLLM-Omni {r['versions']['vllm_omni']}. "
+                 f"Times are relative estimates, not measurements.</p>{st}{ed}" + (f"<ul class='ins'>{ck}</ul>" if ck else ""))
+    except Exception:
+        serve = ""
     ins = "".join(f"<li>{html.escape(x)}</li>" for x in model.insights())
     title = html.escape(model.name)
     doc = f"""<!DOCTYPE html>
@@ -86,6 +106,7 @@ table{{border-collapse:collapse;width:100%;font-size:14px}}th,td{{text-align:lef
 <h2>Where the parameters sit</h2>{kinds}
 <h2>Components</h2>{comps}
 <h2>Memory to run it</h2>{mem}
+{serve}
 <p class="note">Weights plus KV cache for one sequence at 16-bit cache precision. Activations and runtime overhead are not included.</p>
 <footer>Made with <a href="https://github.com/JoesSattes/ai-model-explorer">AI Model Explorer</a> (<code>pip install ai-model-explorer</code>).
 Method: Sattaya Singkul, <i>Reading the Architecture off the Weights: Manifest-Only Model Anatomy and a Census of 12,974 Hugging Face Repositories</i>, 2026.</footer>

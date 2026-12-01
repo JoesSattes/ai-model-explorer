@@ -155,6 +155,14 @@ class Engine:
     def plan(self, anatomy: dict, shapes: dict, config: Optional[dict], opt: dict) -> dict:
         return self._await(f'Plan.plan({self._put("pa", anatomy)}, {self._put("ps", shapes)}, {self._put("pc", config or {})}, {self._put("po", opt)})')
 
+    def serve(self, anatomy: dict, shapes: dict, config: Optional[dict], opt: dict) -> dict:
+        """Serve plan for vLLM / vLLM-Omni (serve.js): stages, edge payloads, placement, checks and a draft config."""
+        if not getattr(self, "_serve_loaded", False):
+            self.ctx.eval(_js("serve_registry.js"))
+            self.ctx.eval(_js("serve.js"))
+            self._serve_loaded = True
+        return self._await(f'Serve.plan({self._put("sa", anatomy)}, {self._put("ss", shapes)}, {self._put("sc", config or {})}, {self._put("so", opt)})')
+
     def vocab_scripts(self, pieces: list, byte_level: bool, langs: Optional[list]) -> dict:
         return self._await(f'(function (r, L) {{ return {{total: r.total, counts: r.counts, keep: L ? r.keep(L) : null}}; }})'
                            f'(Plan.vocabScripts({self._put("vp", pieces)}, {{byte_level: {"true" if byte_level else "false"}}}), {self._put("vl", langs)})')
