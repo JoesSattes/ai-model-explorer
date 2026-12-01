@@ -265,6 +265,16 @@ class Model:
                            f"({act / max(self.params, 1):.1%}) do the work for each token, while all {fmt_n(self.params)} must sit in memory.")
             else:
                 out.append(f"Mixture of experts with {hp['experts']} experts per layer; the number used per token is not in the manifest (add config.json).")
+        c = self.config or {}
+        tc = c.get("text_config") or c
+        if tc.get("n_recurrent_layers") or tc.get("n_layers_in_recurrent_block"):
+            i = tc.get("n_input_layers", tc.get("n_layers_in_prelude", 0)) or 0
+            r = tc.get("n_recurrent_layers") or tc.get("n_layers_in_recurrent_block")
+            o = tc.get("n_output_layers", tc.get("n_layers_in_coda", 0)) or 0
+            k = tc.get("n_recurrent_loops") or tc.get("mean_recurrence") or 1
+            out.append(f"Looped model: {i} input layers run once, a shared block of {r} layers runs k times, {o} output layers run once. "
+                       f"Depth {i + r * k + o} at k = {k} ({i + 2 * r + o} at k = 2, {i + 4 * r + o} at k = 4): the same weights, more compute per token. "
+                       f"See serve_plan(loops=...) for the KV cache per loop.")
         if bd:
             top = ", ".join(f"{r['name']} {r['share']:.0%}" for r in bd[:3] if r["share"] >= 0.01)
             out.append(f"Where the parameters sit: {top}.")
@@ -663,22 +673,24 @@ class Model:
         return lev
 
     def serve_plan(self, gpu: str = "H100-80GB", gpus: int = 2, nodes: int = 1, ctx: int = 8192, concurrency: int = 8,
-                   precision: str = "bf16", util: float = 0.9, prompt: Optional[int] = None, tokens: Optional[dict] = None,
+                   precision: str = "stored", util: float = 0.9, prompt: Optional[int] = None, tokens: Optional[dict] = None,
                    preset: Optional[str] = None, stream: Optional[bool] = None, pd: bool = False, pin: Optional[dict] = None,
-                   gpu_mem_gb: Optional[float] = None) -> dict:
+                   gpu_mem_gb: Optional[float] = None, loops: Optional[int] = None, loop_cache: Optional[str] = None) -> dict:
         """How to serve the model with vLLM or vLLM-Omni: stages (with weights, active weights, KV cache, smallest
         tensor-parallel size and GPU placement), what crosses each edge and how many bytes, decode steps per stage
         ("who waits"), checks with their rules, and a draft deploy config. The same JavaScript as the website's
         Serve plan, so the numbers match for the same inputs.
         tokens: {stage_id: tokens it generates}; preset: a cited workload such as "video_qa" for Qwen3-Omni
         (None = the pipeline's first preset, "" = none); pd: split prefill and decode for a single-stage LLM;
-        pin: {stage_id: node}. Every value in the result carries a provenance tag."""
+        pin: {stage_id: node}. loops / loop_cache: for looped models such as NVIDIA Dory, how many times the shared
+        block runs (k) and whether its KV cache is kept per loop ("per_loop") or overwritten ("last_loop").
+        Every value in the result carries a provenance tag."""
         if not self._serve_in:
             raise ValueError("serve_plan needs a model loaded with explore() (the anatomy is not kept in saved JSON)")
         eng, anatomy, shapes = self._serve_in
         opt = {"gpu": gpu, "gpus": gpus, "nodes": nodes, "ctx": ctx, "concurrency": concurrency, "precision": precision, "util": util,
                "model": self.data["source"].get("repo") or "MODEL"}
-        for k, v in (("prompt", prompt), ("stream", stream), ("pin", pin), ("gpu_mem_gb", gpu_mem_gb)):
+        for k, v in (("prompt", prompt), ("stream", stream), ("pin", pin), ("gpu_mem_gb", gpu_mem_gb), ("loops", loops), ("loop_cache", loop_cache)):
             if v is not None:
                 opt[k] = v
         if preset is not None:
@@ -696,8 +708,11 @@ class Model:
         lab = {"registry": "vLLM-Omni pipeline", "registry-thinker-only": "vLLM-Omni pipeline (thinker only)", "estimated": "estimated from the weights, not a supported vLLM-Omni pipeline",
                "llm": "single-stage LLM (vLLM)", "llm-pd": "prefill / decode split (vLLM)", "diffusion": "single diffusion stage (estimated)", "encoder": "single encoder stage"}[p["kind"]]
         L = [f"{self.name}: {lab}" + (f" {p['label']}, checked against vLLM-Omni {r['versions']['vllm_omni']}" if p["supported"] else ""),
-             f"  {i['gpus']}x {i['gpu']} on {i['nodes']} node(s), context {i['ctx']:,}, {i['concurrency']} requests at once, weights {i['precision']}, gpu_memory_utilization {i['util']}"
+             f"  {i['gpus']}x {i['gpu']} on {i['nodes']} node(s), context {i['ctx']:,}, {i['concurrency']} requests at once, weights {'as stored' if i['precision'] == 'stored' else i['precision']}, gpu_memory_utilization {i['util']}"
              + (f", workload preset {i['preset']}" if i["preset"] else "")]
+        lp = next((s.get("loop") for s in r["stages"] if s.get("loop")), None)
+        if lp:
+            L.append(f"  looped: {lp['note']}")
         L.append("stages:")
         for s in r["stages"]:
             if s.get("off"):

@@ -154,6 +154,9 @@ which edges can stream (`async_chunk`); and which stage everyone waits on. Size 
   bytes per request, transport (SharedMemoryConnector on one node, MooncakeTransferEngineConnector across nodes) and whether it streams.
 - **Who waits**: share of weights next to share of decode steps, and a relative time estimate (bytes read per step × steps). The
   estimate is for comparing stages only; it is not a benchmark.
+- **Looped models** (NVIDIA Nemotron Labs Dory, Huginn-style `n_layers_in_recurrent_block`): `--loops k` runs the shared block k times
+  per token and `--loop-cache per_loop|last_loop` decides whether its KV cache grows with k. Dory is not in vLLM v0.34.0; the plan
+  says so and points at the open PR #60149 (tensor_parallel_size 1 only), and the draft command sets the loops with `--hf-overrides`.
 - **Checks** each state their rule and inputs; **export** writes a draft deploy overlay (`base_config:` the bundled YAML) or a
   `vllm serve` command line. Verify before use.
 
@@ -162,10 +165,11 @@ which edges can stream (`async_chunk`); and which stage everyone waits on. Size 
 | `--gpu`, `--gpu-mem` | `H100-80GB` | GPU model, or its memory in GB |
 | `--gpus`, `--nodes` | 2, 1 | GPUs in total and the nodes they are spread over |
 | `--ctx`, `--concurrency` | 8192, 8 | `max_model_len` and requests at once (KV is sized for both) |
-| `--precision`, `--util` | `bf16`, 0.9 | weight precision; `gpu_memory_utilization` |
+| `--precision`, `--util` | `stored`, 0.9 | weight precision (`stored` = as the checkpoint stores it, or bf16/fp16/fp8/int4); `gpu_memory_utilization` |
 | `--prompt`, `--tokens 0=151,1=545` | 1024, 256 | prompt tokens; tokens each stage generates |
 | `--preset` | the pipeline's first | cited workload (`video_qa`, `chat_only` for Qwen3-Omni); `none` for no preset |
 | `--stream` / `--no-stream`, `--pd`, `--pin 1=1` | | async_chunk; prefill/decode split; put a stage on a node |
+| `--loops k`, `--loop-cache` | config.json | looped models: times the shared block runs; KV cache per loop or last loop only |
 | `--json`, `--yaml-out FILE` | | full plan as JSON; write the draft YAML |
 
 ### `ready`, `census`: the Deploy-Ready board and the Hub census, from the terminal

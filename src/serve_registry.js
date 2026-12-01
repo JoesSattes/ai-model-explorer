@@ -136,6 +136,19 @@ const SERVE_REGISTRY = (() => {
       source: atV("vllm/model_executor/layers/attention/mla_attention.py") + "#L490"},
   };
 
-  return {OMNI, VLLM, DYNAMO, PAPERS, FAMILIES, TRANSPORT, FACTS};
+  // Models a single vLLM engine serves, with what vLLM itself says about them (only where it matters for the plan)
+  const DORY_PR = {pr: 60149, url: "https://github.com/vllm-project/vllm/pull/60149", head: "876edc971507f602b18d1ec523c174a068cc02d7", checked: "2026-12-01"};
+  const LLM_NOTES = {
+    dory: {label: "NVIDIA Nemotron Labs Dory (looped)", upstream: false, tp1_only: true, pr: DORY_PR,
+      note: "vLLM v0.34.0 has no Dory model; support is the open draft PR #60149, so build vLLM from that branch.",
+      note_th: "vLLM v0.34.0 ยังไม่มี Dory ต้อง build vLLM จาก PR #60149 ที่ยังเป็น draft",
+      tp_note: "The PR's DoryForCausalLM raises an error unless tensor_parallel_size is 1.",
+      loops_note: "n_recurrent_loops and recurrent_kv_cache_mode (per_loop | last_loop) are config fields; the PR's tests set them with --hf-overrides.",
+      source: `${DORY_PR.url}/files`,
+      paper: {id: "arXiv:2611.03998", url: "https://arxiv.org/abs/2611.03998",
+        last_loop: "The paper caches keys and values from the last loop only, which keeps the KV cache the size of a non-looped model's."}},
+  };
+
+  return {OMNI, VLLM, DYNAMO, PAPERS, FAMILIES, TRANSPORT, FACTS, LLM_NOTES};
 })();
 if (typeof module !== "undefined") module.exports = SERVE_REGISTRY;

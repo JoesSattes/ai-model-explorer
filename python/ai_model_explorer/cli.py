@@ -94,7 +94,7 @@ def main(argv=None) -> int:
     sv.add_argument("--nodes", type=int, default=1, help="nodes the GPUs are spread over (default 1)")
     sv.add_argument("--ctx", type=int, default=8192, help="context length, max_model_len (default 8192)")
     sv.add_argument("--concurrency", type=int, default=8, help="requests at once (default 8)")
-    sv.add_argument("--precision", choices=["bf16", "fp16", "fp8", "int4"], default="bf16", help="weight precision (default bf16)")
+    sv.add_argument("--precision", choices=["stored", "bf16", "fp16", "fp8", "int4"], default="stored", help="weight precision (default: as the checkpoint stores it)")
     sv.add_argument("--util", type=float, default=0.9, help="gpu_memory_utilization (default 0.9)")
     sv.add_argument("--prompt", type=int, help="prompt tokens per request (default 1024)")
     sv.add_argument("--tokens", help="tokens each stage generates, e.g. 0=151,1=545")
@@ -103,6 +103,8 @@ def main(argv=None) -> int:
     sv.add_argument("--no-stream", dest="stream", action="store_false", help="no streaming between stages")
     sv.add_argument("--pd", action="store_true", help="split prefill and decode (single-stage LLM)")
     sv.add_argument("--pin", help="put stages on nodes, e.g. 1=1,2=1")
+    sv.add_argument("--loops", type=int, help="looped models (NVIDIA Dory): times the shared block runs per token (k)")
+    sv.add_argument("--loop-cache", choices=["per_loop", "last_loop"], help="looped models: one KV cache per loop, or one overwritten by every loop")
     sv.add_argument("--json", action="store_true", help="print the full plan as JSON")
     sv.add_argument("--yaml-out", help="write the draft vLLM-Omni deploy YAML to this file")
 
@@ -292,7 +294,7 @@ def main(argv=None) -> int:
             kv = lambda x: {int(k): int(v) for k, v in (p.split("=") for p in x.split(",") if p.strip())} if x else None
             kw = dict(gpu=a.gpu, gpus=a.gpus, nodes=a.nodes, ctx=a.ctx, concurrency=a.concurrency, precision=a.precision, util=a.util,
                       prompt=a.prompt, tokens=kv(a.tokens), preset=("" if a.preset == "none" else a.preset), stream=a.stream, pd=a.pd,
-                      pin=kv(a.pin), gpu_mem_gb=a.gpu_mem)
+                      pin=kv(a.pin), gpu_mem_gb=a.gpu_mem, loops=a.loops, loop_cache=a.loop_cache)
             if a.json or a.yaml_out:
                 r = mdl.serve_plan(**kw)
                 if a.yaml_out:

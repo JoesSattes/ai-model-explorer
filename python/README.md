@@ -176,7 +176,7 @@ t.plot("export.png")               # bytes per layer, coloured by stored type
 
 ## Why it is useful
 - **Before downloading**: the anatomy of a 689 GB checkpoint from 12 MB of headers.
-- **Quantization and edge planning**: where the parameters sit, which layers keep a KV cache, how each tensor is stored (FP8, NVFP4, GPTQ, AWQ, MXFP4, MLX, bitsandbytes).
+- **Quantization and edge planning**: where the parameters sit, which layers keep a KV cache, how each tensor is stored (FP8, MXFP8, NVFP4, GPTQ, AWQ, MXFP4, MLX, bitsandbytes).
 - **New architectures**: hybrid attention / state-space / mixture-of-experts stacks, multi-token-prediction layers, encoders feeding an LLM, each labeled with the evidence.
 - **Comparisons and reports**: a table across many models, diagrams for slides and papers, an HTML report to share.
 - **Batch analysis**: plain dicts or JSON from a single function call.

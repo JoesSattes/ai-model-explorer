@@ -7,9 +7,26 @@ const Plan = (() => {
   const tcfg = c => (c && (c.text_config || c.language_config || c.llm_config || c.thinker_config && c.thinker_config.text_config)) || c || {};
   const layerNo = n => { const m = n.match(/(?:layers?|blocks?|h|block)\.(\d+)\./); return m ? +m[1] : null; };
 
+  // ---------------------------------------------------------------- looped (recurrent-depth) models
+  // Dory (NVIDIA): n_input_layers / n_recurrent_layers / n_output_layers, n_recurrent_loops, recurrent_kv_cache_mode.
+  // Huginn: n_layers_in_prelude / n_layers_in_recurrent_block / n_layers_in_coda, mean_recurrence.
+  function loopOf(cfg, k) {
+    const c = tcfg(cfg), n = v => typeof v === "number" ? v : null;
+    let r = null;
+    if (n(c.n_recurrent_layers) || n(c.n_recurrent_loops) && n(c.n_input_layers) != null)
+      r = {in: n(c.n_input_layers) || 0, rec: n(c.n_recurrent_layers) || (c.num_hidden_layers || 0) - (c.n_input_layers || 0) - (c.n_output_layers || 0), out: n(c.n_output_layers) || 0,
+           k: n(c.n_recurrent_loops) || 1, mode: c.recurrent_kv_cache_mode || "per_loop", keys: "dory"};
+    else if (n(c.n_layers_in_recurrent_block))
+      r = {in: n(c.n_layers_in_prelude) || 0, rec: c.n_layers_in_recurrent_block, out: n(c.n_layers_in_coda) || 0, k: n(c.mean_recurrence) || 1, mode: c.recurrent_kv_cache_mode || "per_loop", keys: "huginn"};
+    if (!r || !(r.rec > 0)) return null;
+    if (k) r.k = k;
+    r.depth = r.in + r.rec * r.k + r.out;
+    return r;
+  }
+
   // ---------------------------------------------------------------- KV cache, layer by layer
   // compId: any component that keeps a KV cache (a serving stage's own LM); default the backbone
-  function kvProfile(I, shapes, cfg, bits = 16, compId = null) {
+  function kvProfile(I, shapes, cfg, bits = 16, compId = null, loops = null) {
     const c = tcfg(cfg), back = (I.comps || []).find(x => compId ? x.id === compId : x.role === "backbone"); if (!back) return null;
     if ((I.hp && I.hp.kv_latent) || c.kv_lora_rank) return null;   // latent attention (MLA) caches a compressed vector, not k/v widths
     const by = {};
@@ -24,8 +41,10 @@ const Plan = (() => {
     const nL = c.num_hidden_layers || Ls[Ls.length - 1] + 1, shared = c.num_kv_shared_layers || 0;
     const win = c.sliding_window || c.attention_window_size || null, B = bits / 8;
     // linear-attention / state-space layers keep a fixed-size state, not a cache that grows with the context
+    // looped models: a recurrent layer keeps one cache per loop ("per_loop") or one overwritten by every loop ("last_loop")
+    const lp = loopOf(cfg, loops), times = L => lp && lp.mode !== "last_loop" && L >= lp.in && L < lp.in + lp.rec ? lp.k : 1;
     const rows = Ls.filter(L => L < nL && !/linear|mamba|ssm|recurrent|conv/.test(types[L] || "")).map(L => {
-      const w = (by[L].k || 0) + (by[L].v || by[L].k || 0), sliding = /sliding|local|chunk/.test(types[L] || "") && win;
+      const w = ((by[L].k || 0) + (by[L].v || by[L].k || 0)) * times(L), sliding = /sliding|local|chunk/.test(types[L] || "") && win;
       return {layer: L, kv_width: w, cached: L < nL - shared, sliding: !!sliding, window: sliding ? win : null};
     });
     if (!rows.length) return null;
@@ -34,7 +53,8 @@ const Plan = (() => {
     const naive = rows.reduce((a, r) => a + r.kv_width * B, 0);
     return {layers: rows.length, cached: cached.length, shared: rows.length - cached.length, full: grow.length, sliding: slide.length, window: win,
             per_token: perTok, sliding_per_token: slidePerTok, sliding_cap: slidePerTok * (win || 0), naive_per_token: naive,
-            unused_kv_params: rows.filter(r => !r.cached).reduce((a, r) => a + r.kv_width * (back.d || 0), 0)};
+            unused_kv_params: rows.filter(r => !r.cached).reduce((a, r) => a + r.kv_width * (back.d || 0), 0),
+            loop: lp ? {k: lp.k, mode: lp.mode, recurrent_layers: lp.rec} : null};
   }
 
   // ---------------------------------------------------------------- the plan
@@ -139,7 +159,8 @@ const Plan = (() => {
       detail: `${fmtB(ffn)} feed-forward weights (${ffnParts}); 8-bit halves them versus 16-bit, 4-bit quarters them.`,
       how: "Weight-only int8/int4 on the FFN with per-channel or group scales; keep norms, router and the embedding row lookups at higher precision until measured."});
     // 6. mixture of experts: all experts sit in memory, a token reads only top-k of them
-    const E = hp.experts, k = hp.experts_per_token || c.num_experts_per_tok || c.moe_topk || c.top_k_experts;
+    const one = v => Array.isArray(v) ? (v.filter(x => typeof x === "number").length ? Math.max(...v.filter(x => typeof x === "number")) : null) : v;   // Hunyuan lists top-k per layer
+    const E = hp.experts, k = hp.experts_per_token || one(c.num_experts_per_tok) || one(c.moe_topk) || one(c.top_k_experts);
     const moe = opt.moe_params != null ? opt.moe_params : T.filter(([n, t]) => t.comp === (back && back.id) && t.kind === "moe").reduce((a, [n]) => a + prod(shapes[n]), 0);
     if (E && moe && moe / total >= 0.2) levers.push({id: "moe", title: "Experts: keep the inactive ones off the fast memory", params: moe, share: pct(moe), saves: null,
       detail: `${E} experts per layer hold ${(moe / 1e9).toFixed(2)}B weights (${(100 * pct(moe)).toFixed(0)}%)` + (k ? `; each token uses ${k}, about ${(100 * k / E).toFixed(1)}% of them.` : "."),
@@ -200,6 +221,6 @@ const Plan = (() => {
     };
     return {total: pieces.length, counts, keep, keep_for: langs => keep(langs), mask};
   }
-  return {plan, kvProfile, vocabScripts, scriptOf, LANG};
+  return {plan, kvProfile, loopOf, vocabScripts, scriptOf, LANG};
 })();
 if (typeof module !== "undefined") module.exports = Plan;

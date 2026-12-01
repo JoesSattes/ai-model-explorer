@@ -37,7 +37,7 @@ command-line tool and a Python library.
 
 ## Why use it
 - **Know a model before you download it.** DeepSeek-V3 is 689 GB of weights. Its anatomy takes 12 MB of headers and a few seconds.
-- **Plan quantization and edge deployment.** See which parts hold the parameters, which layers carry a KV cache, and how each tensor is already stored (FP8, NVFP4, GPTQ, AWQ, MXFP4, MLX, bitsandbytes).
+- **Plan quantization and edge deployment.** See which parts hold the parameters, which layers carry a KV cache, and how each tensor is already stored (FP8, MXFP8, NVFP4, GPTQ, AWQ, MXFP4, MLX, bitsandbytes).
 - **Understand new architectures quickly.** Hybrid attention / state-space / mixture-of-experts stacks, multi-token-prediction layers, vision and audio encoders feeding an LLM: each is labeled, with the evidence behind the label.
 - **Stop paying for languages you do not use.** Every model ships token tables for every language its vocabulary covers. The vocabulary tax shows how many rows and bytes your languages never use (up to half of Gemma 4 E2B), and the trimmer removes them safely, with a certificate of how much of your text would be split differently.
 - **Check what a model card or config claims.** Parameter totals come from the weights, and `config.json` is checked against them.

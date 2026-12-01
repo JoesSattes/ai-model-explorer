@@ -181,7 +181,7 @@ function tensorsFromConfig(cfg) {
       if (gated) { add(p + ".mlp.gate_proj.weight", experts ? [E, fe, d] : [fe, d]); add(p + ".mlp.up_proj.weight", experts ? [E, fe, d] : [fe, d]); add(p + ".mlp.down_proj.weight", experts ? [E, d, fe] : [d, fe]); }
       else { add(p + ".mlp.fc1.weight", [ff, d]); add(p + ".mlp.fc2.weight", [d, ff]); } }
     add("model.norm.weight", [d]); if (!tie) add("lm_head.weight", [V, d]);
-    Object.assign(meta, {family: "decoder", ffn: ff, layers: {dec: L}, gated, experts: experts || 0, experts_active: g("num_experts_per_tok") || 0});
+    Object.assign(meta, {family: "decoder", ffn: ff, layers: {dec: L}, gated, experts: experts || 0, experts_active: (v => Array.isArray(v) ? Math.max(...v) : v)(g("num_experts_per_tok")) || 0});
     return {tensors: T, meta};
   }
   // encoder-only (BERT-style text, ViT-style image, wav2vec-style audio)
@@ -330,7 +330,7 @@ function metaFromIR(I, cfg, name) {
   const src = {heads: fz && fz.heads ? "config" : perHead ? "measured" : hp.heads ? "estimate" : null, topk: fz && fz.topk ? "config" : null};
   return {name, family: fam, src, fused: fz, fusedAll: F, modality: mod === "latent" ? "latent" : mod === "image" ? "image" : mod === "audio" ? "audio" : mod === "video" ? "image" : mod === "features" ? "features" : "text",
     d: B.d || hp.d, encD: tw ? tw.d : null, heads: fz && fz.heads || hp.heads, kv_heads: fz && fz.kv_heads || hp.kv_heads, head_dim: fz && fz.head_dim || hp.head_dim, heads_exact: src.heads !== "estimate",
-    vocab: hp.vocab || g("vocab_size"), tie: hp.tie != null ? hp.tie : g("tie_word_embeddings") !== false, tieCfg: g("tie_word_embeddings"), ffn: hp.ffn || g("intermediate_size"), experts: hp.experts || 0, topk: fz && fz.topk || g("num_experts_per_tok", "moe_topk", "top_k") || null,
+    vocab: hp.vocab || g("vocab_size"), tie: hp.tie != null ? hp.tie : g("tie_word_embeddings") !== false, tieCfg: g("tie_word_embeddings"), ffn: hp.ffn || g("intermediate_size"), experts: hp.experts || 0, topk: fz && fz.topk || (v => Array.isArray(v) ? Math.max(...v.filter(x => typeof x === "number")) || null : v)(g("num_experts_per_tok", "moe_topk", "top_k")) || null,
     layers: S0.decoder ? {enc: S0.encoder ? S0.encoder.layers : 0, dec: B.layers} : {enc: B.layers}, layer_pattern: runs.length > 1 ? runs.map(([l, n]) => (n > 1 ? n + "×" : "") + l).slice(0, 8).join(" · ") + (runs.length > 8 ? " …" : "") : null,
     nmels: mod === "audio" ? 128 : null, seqEnc: S0.fam === "transducer" ? 375 : mod === "audio" ? 1500 : null, irFamily: I.family, quant: I.quant, joint: I.joint || null, timestep: I.timestep || null, model_type: cfg && cfg.model_type || null};
 }

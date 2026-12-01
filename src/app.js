@@ -113,7 +113,7 @@ function renderHero() {
   const f = fam(M), mod = M.meta.modality, params = M.IR ? M.IR.totals.params : tot.params + ex, bytes = M.IR ? M.IR.totals.bytes : tot.bytes;
   $("#cur").innerHTML = `<div><div class="xk">${t("now_showing")}</div><h3>${esc(M.label)}</h3>
     <div class="tags"><span class="tag e">${t("fam_" + f)}</span><span class="tag d">${t("mod_" + mod)}</span><span class="tag">${t("src_" + M.kind)}</span></div></div>
-    <div class="kpis">${[[fP(params), t("kpi_weights")], [fB(bytes), t("kpi_size")], [String(nL), t("kpi_layers")], ops != null ? [String(ops), t("kpi_ops")] : [M.meta.vocab ? M.meta.vocab.toLocaleString() : "–", t("kpi_vocab")]].map(([b, s]) => `<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("")}</div>
+    <div class="kpis">${[[fP(params), t("kpi_weights")], [fB(bytes), t("kpi_size")], (M.IR && M.IR.hp && M.IR.hp.layers && /^(decoder|prefix)$/.test(M.meta.family) && M.IR.hp.layers !== nL ? [String(M.IR.hp.layers), t("kpi_layers_llm")] : [String(nL), t("kpi_layers")]), ops != null ? [String(ops), t("kpi_ops")] : [M.meta.vocab ? M.meta.vocab.toLocaleString() : "–", t("kpi_vocab")]].map(([b, s]) => `<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("")}</div>
     ${M.note ? `<p class="note">${esc(typeof M.note === "function" ? M.note() : M.note)}</p>` : ""}
     ${M.group === "own" && /^[\w.-]+\/[\w.-]+$/.test(M.label || "") ? `<p class="note"><a href="${/\/(en|th)\/(index\.html)?$/.test(location.pathname) ? "../" : ""}census/?m=${encodeURIComponent(M.label)}">${t("census_cmp")}</a></p>` : ""}`;
   $("#navModel").textContent = M.short || M.label;
@@ -217,7 +217,8 @@ function ctxLen(M, D, encdec) {
   return pw ? pw.shape[0] : 0;
 }
 function moeActive(M) { // fraction of routed-expert weights one token actually reads
-  const c = M.cfg || {}, g = k => [c, c.text_config || {}, c.llm_config || {}].map(o => o[k]).find(v => typeof v === "number");
+  const c = M.cfg || {}, th = c.thinker_config || {}, one = v => Array.isArray(v) && v.length && v.every(x => typeof x === "number") ? Math.max(...v) : v;
+  const g = k => [c, c.text_config || {}, c.llm_config || {}, th.text_config || {}, th].map(o => one(o[k])).find(v => typeof v === "number");
   const E = g("num_experts") || g("n_routed_experts") || g("num_local_experts") || g("moe_num_experts"), k = g("num_experts_per_tok") || g("moe_top_k") || g("top_k");
   return E && k && k < E ? k / E : 0;
 }
@@ -514,8 +515,12 @@ function renderArch() {
       <text x="${p.x + 16}" y="${y + 106}" class="ab">${esc(fP(v.params))}</text><text x="${p.x + p.w - 16}" y="${y + 106}" text-anchor="end" class="as">${esc(fB(v.bytes))}</text>
       <text x="${p.x + 16}" y="${y + 132}" class="as">${esc([c.d ? "d " + c.d : "", c.layers ? c.layers + " " + t("layers_w") : "", c.modality && !/text|features|labels/.test(c.modality) ? t("mod_" + c.modality) : ""].filter(Boolean).join(" · "))}</text>`;
     if (labels.length) { const cw = (p.w - 32) / labels.length; labels.forEach((l, i) => svg += `<rect x="${(p.x + 16 + i * cw).toFixed(2)}" y="${y + 150}" width="${Math.max(.8, cw - (cw > 4 ? 1.5 : 0)).toFixed(2)}" height="24" fill="${BLK[l] || "#a9a9a3"}"/>`);
-      const sl = summLabels(labels), slMax = Math.floor((p.w - 32) / 8.6); svg += `<text x="${p.x + 16}" y="${y + 206}" class="as"><title>${esc(sl)}</title>${esc(sl.length > slMax ? sl.slice(0, slMax - 1) + "…" : sl)}</text>`; }
-    else { const per = Math.floor((p.w - 32) / 8.4), words = String((c.ev || [])[0] || "").split(" ").flatMap(wd => wd.length > per ? wd.match(new RegExp(".{1," + (per - 1) + "}", "g")) : [wd]), lines = [""]; words.forEach(wd => { if ((lines[lines.length - 1] + " " + wd).length > per) lines.push(wd); else lines[lines.length - 1] += (lines[lines.length - 1] ? " " : "") + wd; });
+      // looped models: bracket the shared block that runs k times
+      const lp = c.role === "backbone" && M.cfg ? Plan.loopOf(M.cfg) : null;
+      if (lp && lp.in + lp.rec <= labels.length) { const x0 = p.x + 16 + lp.in * cw, x1 = p.x + 16 + (lp.in + lp.rec) * cw - 1.5;
+        svg += `<path d="M${x0.toFixed(1)} ${y + 178} v6 H${x1.toFixed(1)} v-6" stroke="${K.dec}" stroke-width="2" fill="none"/><text x="${((x0 + x1) / 2).toFixed(1)}" y="${y + 196}" text-anchor="middle" class="as" style="fill:${K.dec}">↻ × k</text>`; }
+      const sl = summLabels(labels), slMax = Math.floor((p.w - 32) / 8.6); svg += `<text x="${p.x + 16}" y="${y + (lp ? 222 : 206)}" class="as"><title>${esc(sl)}</title>${esc(sl.length > slMax ? sl.slice(0, slMax - 1) + "…" : sl)}</text>`; }
+    else { const per = Math.floor((p.w - 32) / 9.2), words = String((c.ev || [])[0] || "").split(" ").flatMap(wd => wd.length > per ? wd.match(new RegExp(".{1," + (per - 1) + "}", "g")) : [wd]), lines = [""]; words.forEach(wd => { if ((lines[lines.length - 1] + " " + wd).length > per) lines.push(wd); else lines[lines.length - 1] += (lines[lines.length - 1] ? " " : "") + wd; });
       lines.slice(0, 4).forEach((ln, k) => svg += `<text x="${p.x + 16}" y="${y + 160 + k * 20}" class="as">${esc(k === 3 && lines.length > 4 ? ln + " …" : ln)}</text>`); }
     svg += `</g>`; });
   const GRP = l => /SSM/.test(l) ? "SSM" : /MoE/.test(l) ? "MoE" : /Conformer/.test(l) ? "Conformer" : /Attention|Transformer|DiT|Cross/.test(l) ? "Attention" : "Other", GC = {Attention: K.enc, SSM: K.ssm, MoE: K.dec, Conformer: K.conf, Other: "#a9a9a3"};
@@ -539,7 +544,7 @@ function renderArch() {
       <div class="props"><div class="ahead">${t("arch_hp")}</div>
         ${row(t("hp_family"), t("fam_" + fam(M)) + (I.family === "encoder" && fam(M) === "encoder" && !M.cfg && hp.vocab ? " " + t("hp_tiedq") : ""), M.cfg && /encoder|decoder/.test(fam(M)) ? "cfg" : null)}
         ${row(t("hp_params"), fP(isB ? I.totals.params : C0.params), "meas")}${row(t("hp_stored"), fB(isB ? I.totals.bytes : C0.bytes), "meas")}
-        ${row("d_model", C0.d, "meas")}${row(t("hp_layers"), C0.layers, "meas")}
+        ${row("d_model", C0.d, "meas")}${row(t("hp_layers"), C0.layers, "meas")}${isB ? (lp => lp ? row(t("hp_loop"), t("hp_loop_v", {i: lp.in, r: lp.rec, k: lp.k, o: lp.out, d: lp.depth, d4: lp.in + lp.rec * 4 + lp.out}), "cfg") : "")(Plan.loopOf(M.cfg || {})) : ""}
         ${row(t("hp_heads"), heads && kvh ? heads + " / " + kvh + " kv" : null, heads ? hsrc : null)}${row("head_dim", hd, hd ? hsrc : null)}
         ${fz && fz.checked ? `<div class="x3row"><span>${t("hp_check")}</span><b>${cons}</b></div>` : ""}
         ${isB ? row("FFN", hp.ffn, "meas") : ""}${isB ? row(t("hp_experts"), hp.experts ? hp.experts + (m.topk ? ` · top-${m.topk}` : "") : null, hp.experts ? (m.topk ? "cfg" : "meas") : null) : ""}${isB ? row(t("hp_vocab"), hp.vocab, "meas") : ""}
@@ -588,14 +593,16 @@ function renderServe() {
   const knobs = `${presets}<div class="svknobs">
     ${fld(t("sv_gpu"), sel("svGpu", inp.gpu, Object.keys(Serve.GPUS).map(k => [k, k])), inp.prov.gpu)}${fld(t("sv_gpus"), numIn("svGpus", inp.gpus, 1, 64), inp.prov.gpus)}${fld(t("sv_nodes"), numIn("svNodes", inp.nodes, 1, 16), inp.prov.nodes)}
     ${fld(t("sv_ctx"), numIn("svCtx", inp.ctx, 256, 1048576, 256), inp.prov.ctx)}${fld(t("sv_conc"), numIn("svConc", inp.concurrency, 1, 4096), inp.prov.concurrency)}
-    ${fld(t("sv_prec"), sel("svPrec", inp.precision, Object.keys(Serve.PREC).map(k => [k, k])), inp.prov.precision)}${fld(t("sv_util"), numIn("svUtil", inp.util, 0.05, 1, 0.05), inp.prov.util)}
+    ${fld(t("sv_prec"), sel("svPrec", inp.precision, Object.keys(Serve.PREC).map(k => [k, k === "stored" ? t("sv_stored", {b: inp.stored_bytes_per_param}) : k])), inp.prov.precision)}${fld(t("sv_util"), numIn("svUtil", inp.util, 0.05, 1, 0.05), inp.prov.util)}
     ${fld(t("sv_prompt"), numIn("svPrompt", inp.prompt, 0, 1e6), inp.prov.prompt)}${stageKnobs}
+    ${(lp => lp ? fld(t("sv_loops"), numIn("svLoops", lp.k, 1, 64), lp.k_from === "user" ? "user" : "cfg") + fld(t("sv_lcache"), sel("svLcache", lp.cache, [["per_loop", "per_loop"], ["last_loop", "last_loop"]]), o.opt.loop_cache ? "user" : "cfg") : "")((R.stages.find(x => x.loop) || {}).loop)}
     ${multiNode ? R.stages.filter(s => !s.off).map(s => fld(t("sv_pin", {s: s.name}), sel("svPin" + s.id, o.opt.pin && o.opt.pin[s.id] != null ? o.opt.pin[s.id] : "", [["", t("sv_auto")]].concat(Array.from({length: inp.nodes}, (_, i) => [i, String(i)]))))).join("") : ""}</div>
     <div class="chips svtog">${streamable ? `<label><input type="checkbox" id="svStream" ${R.edges.some(e => e.streaming) ? "checked" : ""}> ${esc(t("sv_stream"))}</label>` : ""}
       ${/^llm/.test(P.kind) ? `<label><input type="checkbox" id="svPd" ${inp.pd ? "checked" : ""}> ${esc(t("sv_pdt"))}</label>` : ""}
       ${live.length > 1 ? `<label><input type="checkbox" id="svPtr" ${o.ptr ? "checked" : ""}> ${esc(t("sv_ptr"))}</label>` : ""}</div>`;
   // ---- diagram
-  const W = 1600, n = R.stages.length, gap = n > 1 ? 210 : 0, bw = Math.min(400, (W - 120 - gap * (n - 1)) / n), by = 190, bh = 210, ox = W / 2 - 130, oy = 26;
+  // boxes keep a readable width: more stages make the drawing wider (it scrolls) instead of squeezing them
+  const n = R.stages.length, gap = n > 1 ? (n > 3 ? 170 : 210) : 0, W = Math.max(1600, 120 + n * 290 + gap * (n - 1)), bw = Math.min(400, (W - 120 - gap * (n - 1)) / n), by = n > 1 ? 190 : 40, bh = 210, ox = W / 2 - 130, oy = 26;
   const pos = {}; let x = (W - (bw * n + gap * (n - 1))) / 2; R.stages.forEach(s => { pos[s.id] = {x, w: bw}; x += bw + gap; });
   const maxB = Math.max(1, ...R.edges.map(e => e.bytes_per_request || 0)), thick = b => b ? 2 + 12 * Math.log10(1 + b / 1e3) / Math.log10(1 + maxB / 1e3) : 1.5;
   const trC = e => e.cross_node ? K.dec : K.enc;
@@ -606,7 +613,7 @@ function renderServe() {
   Object.entries(byNode).forEach(([nd, ids]) => { if (!multiNode && Object.keys(byNode).length < 2) return; const xs = ids.map(i => pos[i]), x0 = Math.min(...xs.map(p => p.x)) - 22, x1 = Math.max(...xs.map(p => p.x + p.w)) + 22;
     g += `<rect x="${x0}" y="${by - 40}" width="${x1 - x0}" height="${bh + 66}" rx="16" fill="none" stroke="${K.line}" stroke-dasharray="6 6"/><text x="${x0 + 14}" y="${by - 16}" class="svnl">${esc(t("sv_node", {n: nd}))}</text>`; });
   // orchestrator
-  g += `<rect x="${ox}" y="${oy}" width="260" height="58" rx="12" fill="${K.raised}" stroke="${K.line}"/><text x="${ox + 130}" y="${oy + 35}" text-anchor="middle" class="svo">${esc(t("sv_orch"))}</text>`;
+  if (n > 1) g += `<rect x="${ox}" y="${oy}" width="260" height="58" rx="12" fill="${K.raised}" stroke="${K.line}"/><text x="${ox + 130}" y="${oy + 35}" text-anchor="middle" class="svo">${esc(t("sv_orch"))}</text>`;
   const selE = o.sel && o.sel.type === "edge" ? o.sel.i : -1, selS = o.sel && o.sel.type === "stage" ? o.sel.id : R.who_waits;
   if (live.length > 1 && o.ptr) R.stages.forEach(s => { const p = pos[s.id]; g += `<path d="M${ox + 130} ${oy + 58} C ${ox + 130} ${oy + 110}, ${p.x + p.w / 2} ${by - 70}, ${p.x + p.w / 2} ${by - 2}" stroke="${K.dim}" stroke-width="1.2" stroke-dasharray="4 5" fill="none" opacity="${s.off ? .3 : .9}"/>`; });
   if (live.length > 1 && o.ptr) g += `<text x="${ox + 274}" y="${oy + 92}" class="svel">${esc(t("sv_refs"))}</text>`;
@@ -616,16 +623,17 @@ function renderServe() {
     g += `<g class="svedge${selE === i ? " on" : ""}" data-sve="${i}" tabindex="0" role="button"><path d="${path}" stroke="transparent" stroke-width="${Math.max(24, w + 14)}" fill="none"/><path d="${path}" stroke="${c}" stroke-width="${w.toFixed(1)}" fill="none" stroke-linecap="round" marker-end="url(#sva)" ${e.off ? 'stroke-dasharray="3 5"' : ""}/>
       ${o.ptr || live.length < 2 ? `<text x="${mx}" y="${y - w / 2 - 34}" text-anchor="middle" class="svel">${esc(e.kind)}</text><text x="${mx}" y="${y - w / 2 - 12}" text-anchor="middle" class="svel b">${esc(e.bytes_per_request != null ? fB(e.bytes_per_request) + " " + t("sv_per_req") : "?")}</text><text x="${mx}" y="${y + w / 2 + 24}" text-anchor="middle" class="svel2">${esc(e.off ? t("sv_off") : e.transport.name.replace("Connector", "") + (e.streaming ? " · " + t("sv_stream_on") : ""))}</text>` : `<text x="${(a.x + b.x + b.w) / 2}" y="${by + bh + 34}" text-anchor="middle" class="svel">${esc(lab)} ×2</text>`}</g>`; });
   R.stages.forEach(s => { const p = pos[s.id], on = selS === s.id, waits = R.who_waits === s.id && live.length > 1;
+    const clip = (str, px, cw) => { str = String(str); const n = Math.max(4, Math.floor(px / cw)); return str.length > n ? str.slice(0, n - 1) + "…" : str; }, iw = p.w - 40;
     const icon = s.engine === "AR" ? "↻" : s.engine === "encoder" ? "▤" : "≋", where = s.off ? t("sv_off") : !s.place ? t("sv_nofit") : `GPU ${s.place.gpus.join(",")}${s.place.shared ? " · " + t("sv_shared") : ""}${s.tp > 1 ? " · TP " + s.tp : ""}`;
     g += `<g class="svstage${on ? " on" : ""}" data-svs="${s.id}" tabindex="0" role="button" opacity="${s.off ? .45 : 1}"><rect x="${p.x}" y="${by}" width="${p.w}" height="${bh}" rx="16" fill="url(#svg1)" stroke="${on ? K.ink : waits ? K.dec : K.line}" stroke-width="${on || waits ? 2.4 : 1.2}"/>
-      <text x="${p.x + 20}" y="${by + 44}" class="svi">${icon}</text><text x="${p.x + 58}" y="${by + 42}" class="svn">${esc(s.name)}</text><text x="${p.x + p.w - 18}" y="${by + 42}" text-anchor="end" class="svk">${esc(s.engine)}</text>
+      <text x="${p.x + 20}" y="${by + 44}" class="svi">${icon}</text><text x="${p.x + 58}" y="${by + 42}" class="svn"><title>${esc(s.name)}</title>${esc(clip(s.name, iw - 40 - (s.engine.length * 9 + 14), 14.5))}</text><text x="${p.x + p.w - 18}" y="${by + 42}" text-anchor="end" class="svk">${esc(s.engine)}</text>
       <text x="${p.x + 20}" y="${by + 90}" class="svb">${esc(fP(s.params))}</text>
-      <text x="${p.x + 20}" y="${by + 120}" class="svk">${esc(fB(s.weight_bytes) + " " + inp.precision + (s.kv && s.kv.per_token ? " + KV " + fB(s.kv_total) : ""))}</text>
-      ${s.active_params < s.params ? `<text x="${p.x + 20}" y="${by + 146}" class="svk">${esc(fP(s.active_params) + " " + t("sv_active_s"))}</text>` : ""}
-      <text x="${p.x + 20}" y="${by + 172}" class="svk">${esc((s.steps || 0) + " " + t("sv_l"))}${s.inner && s.inner.steps ? ` (× ${s.inner.steps + 1} ${esc(s.inner.what)})` : ""}</text>
-      <text x="${p.x + 20}" y="${by + 196}" class="svg ${s.place ? "" : "bad"}">${esc(where)}</text>
+      <text x="${p.x + 20}" y="${by + 120}" class="svk">${esc(clip(fB(s.weight_bytes) + " " + (inp.precision === "stored" ? t("sv_stored_s") : inp.precision) + (s.kv && s.kv.per_token ? " + KV " + fB(s.kv_total) : ""), iw, 8.8))}</text>
+      ${s.active_params < s.params ? `<text x="${p.x + 20}" y="${by + 146}" class="svk">${esc(clip(fP(s.active_params) + " " + t("sv_active_s"), iw, 8.8))}</text>` : ""}
+      <text x="${p.x + 20}" y="${by + 172}" class="svk">${esc(clip((s.steps || 0) + " " + t("sv_l") + (s.inner && s.inner.steps ? ` (× ${s.inner.steps + 1} ${s.inner.what})` : ""), iw, 8.8))}</text>
+      <text x="${p.x + 20}" y="${by + 196}" class="svg ${s.place ? "" : "bad"}">${esc(clip(where, iw, 10.4))}</text>
       ${waits ? `<text x="${p.x + p.w / 2}" y="${by + bh + 34}" text-anchor="middle" class="svw">${esc(t("sv_waits", {s: s.name}))}</text>` : ""}</g>`; });
-  const diag = `<div class="hscroll"><svg id="svSvg" viewBox="0 0 ${W} ${by + bh + 56}" style="min-width:${Math.max(760, n * 300)}px" role="img" aria-label="${esc(t("sv_h2"))}">${g}</svg></div>
+  const diag = `<div class="hscroll"><svg id="svSvg" viewBox="0 0 ${W} ${by + bh + 56}" style="min-width:${Math.max(760, W * 0.62)}px" role="img" aria-label="${esc(t("sv_h2"))}">${g}</svg></div>
     ${live.length > 1 ? `<p class="dim svptr">${esc(t(o.ptr ? "sv_ptr_on" : "sv_ptr_off"))} <span class="svleg"><i style="background:${K.enc}"></i>SharedMemory <i style="background:${K.dec}"></i>Mooncake (RDMA)</span></p>` : ""}`;
   // ---- weights vs loops
   const pc = v => (v * 100).toFixed(v < .1 ? 1 : 0) + "%";
@@ -647,12 +655,12 @@ function renderServe() {
   else { const s = R.stages.find(x => x.id === selS) || live[0]; if (s) det = `<h4>${esc(s.name)} <span class="dim mono">${esc(s.model_stage)}</span></h4>
       ${row(t("sv_d_engine"), esc(s.engine + (s.exec ? " · " + s.exec : "")), P.supported ? "src" : "est")}${row(t("sv_d_comps"), `<span class="mono">${esc(s.comps.slice(0, 4).join(", ") + (s.comps.length > 4 ? " …" : ""))}</span>`)}
       ${row(t("sv_d_params"), esc(fP(s.params)), "meas")}${row(t("sv_d_active"), esc(fP(s.active_params)) + ` <span class="dim">(${esc(s.active_basis)})</span>`, s.prov.active)}
-      ${row(t("sv_d_bytes", {p: inp.precision}), esc(fB(s.weight_bytes)), "est")}
+      ${row(t("sv_d_bytes", {p: inp.precision === "stored" ? t("sv_stored_s") : inp.precision}), esc(fB(s.weight_bytes)), "est")}
       ${s.kv ? row(t("sv_d_kvtok"), s.kv.per_token != null ? esc(fB(s.kv.per_token)) + ` <span class="dim">(${esc(s.kv.note)})</span>` : `<span class="dim">${esc(s.kv.note)}</span>`, s.kv.prov) : ""}
       ${s.kv && s.kv.per_token ? row(t("sv_d_kvtot", {c: inp.ctx.toLocaleString("en-US"), n: inp.concurrency}), esc(fB(s.kv_total)), "est") : ""}
       ${row(t("sv_d_need"), esc(fB(s.mem_need)), "est")}${row(t("sv_d_tp"), s.tp ? String(s.tp) + ` <span class="dim">(${esc(s.tp_note)})</span>` : `<span class="dim">${esc(s.tp_note)}</span>`, "est")}
       ${s.place ? row(t("sv_d_place"), esc(`node ${s.place.node} · GPU ${s.place.gpus.join(",")}${s.place.shared ? " · " + t("sv_shared") : ""}`), "est") + row(t("sv_d_util"), String(s.util), "est") : ""}
-      ${row(t("sv_d_steps"), String(s.steps || 0), s.prov.steps || s.prov.tokens)}
+      ${row(t("sv_d_steps"), String(s.steps || 0), s.prov.steps || s.prov.tokens)}${s.loop ? row(t("hp_loop"), esc(s.loop.note), s.loop.k_from) : ""}
       ${s.inner ? row(t("sv_d_inner"), esc(`${s.inner.what}: ${s.inner.steps} × ${fP(s.inner.params)} per step — ${LANG === "th" && s.inner.note_th ? s.inner.note_th : s.inner.note}`) + ` <a href="${esc(s.inner.source)}" target="_blank" rel="noopener">${esc(t("sv_src"))}</a>`, "src") : ""}`; }
   // ---- checks
   const lv = {warn: "!", info: "i", ok: "✓"};
@@ -674,6 +682,7 @@ function renderServe() {
   R.stages.forEach(s => { const el = $("#svT" + s.id); if (el) el.onchange = () => { o.opt.tokens = Object.assign({}, o.opt.tokens || {}); R.stages.forEach(x => { if (o.opt.tokens[x.id] == null && x.engine === "AR" && !x.off) o.opt.tokens[x.id] = x.tokens; });
       o.opt.tokens[s.id] = Math.max(0, +el.value || 0); o.opt.preset = ""; o.opt.off = R.stages.filter(x => x.off).map(x => x.id); if (+el.value > 0) o.opt.off = o.opt.off.filter(i => i !== s.id && !R.edges.some(e => e.to === i && e.from === s.id)); renderServe(); };
     const pn = $("#svPin" + s.id); if (pn) pn.onchange = () => { o.opt.pin = Object.assign({}, o.opt.pin || {}); if (pn.value === "") delete o.opt.pin[s.id]; else o.opt.pin[s.id] = +pn.value; renderServe(); }; });
+  on("svLoops", "loops", el => Math.max(1, Math.round(+el.value || 1))); on("svLcache", "loop_cache", el => el.value);
   const cs = $("#svStream"); if (cs) cs.onchange = () => set("stream", cs.checked);
   const cp = $("#svPd"); if (cp) cp.onchange = () => { o.sel = null; set("pd", cp.checked); };
   const cr = $("#svPtr"); if (cr) cr.onchange = () => { o.ptr = cr.checked; renderServe(); };
@@ -918,6 +927,9 @@ function shareRows() {
     REG_ORDER.forEach(r => add(`${dn} · ${regTitle(r).toLowerCase()} ×${nl(D, r)}`, sumR(D, r), "tok", "d", r));
     if (emb1 && D.headTot.bytes < 1e6) add(`${dn} · final norm`, Object.assign({}, D.headTot, {flops: 0}), "in", "d"); else add(`${dn} · norm + logits${D.head.mtp ? " + MTP" : ""}`, D.headTot, "tok", "d"); }
   const ac = moeActive(S.M); rows.forEach(r => r.read = r.p.bytes * (r.per === "tok" || r.per === "step" ? tk : 1) * (ac && /moe|expert/i.test(r.reg || "") ? ac : 1));
+  // a token reads one row of the embedding table, not the whole table (tied or not)
+  if (D && !D.headTot.shared) { const emb = rows.find(r => / · token embedding/.test(r.name) && r.c === "d"), tw = D.stemTot.w.find(w => w.shape.length === 2 && w.shape[0] > 1000);
+    if (emb && tw && emb.p.params) { const tb = emb.p.bytes * (prod(tw.shape) / emb.p.params); emb.read = (emb.p.bytes - tb + tb / tw.shape[0]) * tk; } }
   if (D && D.headTot.shared) { const emb = rows.find(r => / · token embedding/.test(r.name) && r.c === "d"), lg = rows.find(r => / · norm \+ logits/.test(r.name)); const tw = D.stemTot.w.find(w => w.shape.length === 2 && w.shape[0] > 1000);
     if (emb && lg && tw) { const tb = emb.p.bytes * (prod(tw.shape) / Math.max(1, emb.p.params)); emb.read = (emb.p.bytes - tb + tb / tw.shape[0]) * tk; lg.read = tb * tk; } }
   return rows;
@@ -933,6 +945,7 @@ function insights() {
   if (D && D.headTot.shared) out.push([C.ok, "✓", t("i_tied")]);
   // an untied head has the embedding's shape by design; only a checkpoint that says it is tied yet stores both is "split"
   if ((M.kind === "ops" || M.meta.tieCfg === true) && D && D.head.logits && D.head.logits.w.length && D.stem.embed && D.stem.embed.w.some(w => D.head.logits.w.some(l => l.shape.join() === w.shape.join()))) out.push([C.red, "!", t("i_split_emb")]);
+  { const lp = M.cfg && Plan.loopOf(M.cfg); if (lp) out.push([C.blue, "↻", t("i_loop", {i: lp.in, r: lp.rec, o: lp.out, k: lp.k, d: lp.depth, d2: lp.in + 2 * lp.rec + lp.out, d4: lp.in + 4 * lp.rec + lp.out})]); }
   if (M.meta.kv_heads && M.meta.heads && M.meta.kv_heads < M.meta.heads) out.push([C.ok, "✓", t("i_gqa", {kv: M.meta.kv_heads, h: M.meta.heads, x: M.meta.heads / M.meta.kv_heads})]);
   if (M.meta.family === "prefix") out.push([C.blueL, "i", t("i_prefix")]);
   if (D) { const lin = D.layers.filter(L => L.regions.linear).length, full = D.layers.filter(L => L.regions.self).length;

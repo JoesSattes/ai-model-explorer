@@ -78,7 +78,7 @@ def write_report(model, path: str, theme: str = "light") -> str:
         ck = "".join(f"<li>{html.escape(c['text'])}</li>" for c in r["checks"] if c["level"] != "ok")
         i = r["inputs"]
         serve = (f"<h2>Serve plan (vLLM / vLLM-Omni)</h2><p class='note'>{html.escape(r['pipeline']['label'])} · {i['gpus']}× {i['gpu']}, context {i['ctx']:,}, "
-                 f"{i['concurrency']} requests at once, {i['precision']}{', preset ' + i['preset'] if i['preset'] else ''}. Checked against vLLM-Omni {r['versions']['vllm_omni']}. "
+                 f"{i['concurrency']} requests at once, weights {'as stored' if i['precision'] == 'stored' else i['precision']}{', preset ' + i['preset'] if i['preset'] else ''}. Checked against vLLM-Omni {r['versions']['vllm_omni']}. "
                  f"Times are relative estimates, not measurements.</p>{st}{ed}" + (f"<ul class='ins'>{ck}</ul>" if ck else ""))
     except Exception:
         serve = ""

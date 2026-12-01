@@ -463,7 +463,7 @@ window.I18N = {
   upload: ["อัปโหลด .tflite / .safetensors", "Upload .tflite / .safetensors"], paste_cfg: ["วาง config.json", "Paste config.json"],
   hf_ph: ["repo บน Hugging Face เช่น nvidia/parakeet-tdt-0.6b-v3", "Hugging Face repo, e.g. nvidia/parakeet-tdt-0.6b-v3"], load: ["โหลด", "Load"],
   now_showing: ["กำลังดู", "Now showing"],
-  kpi_weights: ["จำนวน weight", "weights"], kpi_size: ["ขนาดไฟล์", "on disk"], kpi_layers: ["จำนวน layer", "layers"], kpi_ops: ["TFLite ops", "TFLite ops"], kpi_vocab: ["ขนาด vocabulary", "vocab"],
+  kpi_weights: ["จำนวน weight", "weights"], kpi_size: ["ขนาดไฟล์", "on disk"], kpi_layers: ["จำนวน layer", "layers"], kpi_layers_llm: ["layer ของ LLM", "LLM layers"], kpi_ops: ["TFLite ops", "TFLite ops"], kpi_vocab: ["ขนาด vocabulary", "vocab"],
   fam_encdec: ["encoder–decoder", "encoder–decoder"], fam_decoder: ["decoder-only", "decoder-only"], fam_encoder: ["encoder-only", "encoder-only"],
   mod_audio: ["เสียง", "audio"], mod_text: ["ข้อความ", "text"], mod_image: ["ภาพ", "image"],
   src_ops: ["กราฟ .tflite จริง (มี op)", "real .tflite graph (ops)"], src_tensors: ["โครงสร้างจาก weight (ไม่มี op)", "structure from weights (no ops)"], src_config: ["โครงสร้างจาก config (ประมาณ)", "structure from config (estimated)"],
@@ -646,6 +646,10 @@ window.I18N = {
   svr_who_waits: ["เตือนเมื่อ stage หนึ่งวน decode อย่างน้อย 2 เท่าของ stage ที่ใหญ่ที่สุด (กฎง่ายๆ ของเครื่องมือนี้)", "-"], svr_stream_off: ["pipeline ของ vLLM-Omni กำหนด async_chunk ให้เส้นนี้ แต่ปิดอยู่", "-"],
   svr_dynamo: ["Dynamo โหมด disaggregated กับ async_chunk", "-"], svr_pd: ["แยก prefill/decode", "-"], svr_single: ["LLM ข้อความ stage เดียว", "-"], svr_kv_unknown: ["KV ต่อ token จากความกว้าง k/v projection หรือ config.json", "-"],
   big_stages: ["ภาพนี้ตามเส้นทางของ {a} (เข้า → ข้อความ) ส่วน {b} ที่ทำงานต่อจากนั้นดูได้ในแผนเสิร์ฟ", "This view follows {a} (input → text). {b}, which run after it, are laid out in the serve plan."],
+  sv_stored: ["ตามที่เก็บในไฟล์ ({b} B/weight)", "as stored ({b} B/weight)"], sv_stored_s: ["ตามที่เก็บ", "as stored"],
+  hp_loop: ["ความลึกแบบวนลูป", "looped depth"], hp_loop_v: ["{i} + {r} × {k} + {o} = {d} (k = 4: {d4})", "{i} + {r} × {k} + {o} = {d} (k = 4: {d4})"],
+  i_loop: ["โมเดลวนลูป: input {i} layer รันครั้งเดียว, block กลาง {r} layer ใช้ weight ชุดเดียวกันวน k รอบ, output {o} layer ความลึกจริง {d} ที่ k = {k} ({d2} ที่ k = 2, {d4} ที่ k = 4) weight เท่าเดิมแต่ compute ต่อ token เพิ่มตาม k", "Looped model: {i} input layers run once, a shared block of {r} layers runs k times, {o} output layers run once. Depth {d} at k = {k} ({d2} at k = 2, {d4} at k = 4): same weights, compute per token grows with k."],
+  sv_loops: ["จำนวนรอบวน (k)", "Loops (k)"], sv_lcache: ["KV cache ของลูป", "Loop KV cache"],
   nav_serve: ["แผนเสิร์ฟ", "Serve plan"],
   sv_h2: ["แผนเสิร์ฟด้วย vLLM / vLLM-Omni", "Serve plan for vLLM / vLLM-Omni"],
   sv_lead: ["โมเดลนี้แบ่งเป็นกี่ stage อะไรวิ่งข้ามแต่ละเส้นและหนักแค่ไหน แต่ละ stage ควรอยู่ GPU ไหน และ stage ไหนที่ทุกคนต้องรอ ขนาดบอกว่าวางที่ไหน จำนวนรอบ decode บอกว่าใครรอใคร", "How the model splits into serving stages, what crosses each edge and how large it is, where each stage sits on your GPUs, and which stage everyone waits on. Size decides placement; loop count decides who waits."],
@@ -668,7 +672,7 @@ window.I18N = {
   sv_estnote: ["ไบต์ที่อ่านต่อรอบ (weight ที่ใช้งาน ÷ request พร้อมกัน + KV ของ request นั้น) × จำนวนรอบ ใช้เทียบ stage กันเองเท่านั้น ไม่ใช่วินาที", "Bytes read per step (active weights ÷ concurrency + that request's KV) × steps. For comparing stages only; not seconds."],
   sv_waits: ["ทุกคนรอ {s}", "Everyone waits on {s}"],
   sv_detail: ["รายละเอียด", "Details"], sv_click: ["คลิก stage หรือเส้นเชื่อมในแผนภาพเพื่อดูตัวเลขและที่มา", "Click a stage or an edge in the diagram for its numbers and where they come from."],
-  sv_d_params: ["weight ทั้งหมด", "Weights"], sv_d_active: ["weight ที่ใช้ต่อ token", "Active per token"], sv_d_bytes: ["ขนาด weight ที่ {p}", "Weight bytes at {p}"],
+  sv_d_params: ["weight ทั้งหมด", "Weights"], sv_d_active: ["weight ที่ใช้ต่อ token", "Active per token"], sv_d_bytes: ["ขนาด weight ({p})", "Weight bytes ({p})"],
   sv_d_kvtok: ["KV cache ต่อ token", "KV cache per token"], sv_d_kvtot: ["KV ที่ {c} token × {n} request", "KV at {c} tokens × {n} requests"], sv_d_need: ["หน่วยความจำที่ต้องใช้", "Memory needed"],
   sv_d_tp: ["tensor parallel ที่เล็กที่สุดที่ใส่ลง", "Smallest tensor-parallel size that fits"], sv_d_place: ["วางที่", "Placed on"], sv_d_util: ["gpu_memory_utilization", "gpu_memory_utilization"],
   sv_d_steps: ["รอบต่อ request", "Steps per request"], sv_d_inner: ["ลูปข้างใน", "Inner loop"], sv_d_engine: ["engine", "Engine"], sv_d_comps: ["ส่วนประกอบ", "Components"],
@@ -1017,6 +1021,8 @@ function normalize(manifest, hint = {}) { // hint: {bits, group} from config.jso
       if ((w.dtype === "I8" || w.dtype === "U8") && sc && /E8M0/.test(sc.dtype) && sc.shape.length === w.shape.length && w.shape[w.shape.length - 1] % sc.shape[sc.shape.length - 1] === 0) { // MXFP4 (DeepSeek-V4 experts): two 4-bit values per byte, one power-of-two scale per 32
         shape = [...w.shape.slice(0, -1), w.shape[w.shape.length - 1] * 2]; qq = q("mxfp4", 4, {group: Math.round(shape[shape.length - 1] / sc.shape[sc.shape.length - 1])}); }
       else if (w.dtype === "U8" && sc && /F8/.test(sc.dtype) && sc.shape.length === w.shape.length) { shape = [...w.shape.slice(0, -1), w.shape[w.shape.length - 1] * 2]; qq = q("nvfp4", 4, {group: Math.round(shape[shape.length - 1] / sc.shape[sc.shape.length - 1])}); }
+      else if (/F8/.test(w.dtype) && sc && /E8M0/.test(sc.dtype) && sc.shape.length === w.shape.length && w.shape[w.shape.length - 1] % sc.shape[sc.shape.length - 1] === 0) // MXFP8 (Dory MXFP8): power-of-two scale per 32 values
+        qq = q("mxfp8", 8, {group: Math.round(w.shape[w.shape.length - 1] / sc.shape[sc.shape.length - 1])});
       else if (/F8/.test(w.dtype)) { const n = sc ? prod(sc.shape) : 0; qq = q("fp8", 8, {scale: !sc ? "none" : n === 1 ? "per-tensor" : sc.shape.length === 2 && sc.shape[1] > 1 ? "block" : "per-channel"}); }
       else if (w.dtype === "U32" && g.scales && g.biases) { const pc = w.shape[w.shape.length - 1], sc = g.scales.shape[g.scales.shape.length - 1], OK = [1, 2, 3, 4, 5, 6, 8]; // MLX: cols = in·bits/32, scales = in/group; bits and group trade off, so the config decides when present
         const Gs = [...new Set([hint.group, 64, 32, 128].filter(Boolean))], fit = Gs.map(G => 32 * pc / (sc * G)).filter(b => OK.includes(b));
@@ -1114,7 +1120,9 @@ function classify0(names, T, d, ctx) {
   // recurrent / linear-attention mixers without a conv: per-head gate projections [<=64, d] or decay/mix vectors on the mixer itself
   const gates = M.filter(n => T[n].shape[1] === d && T[n].shape[0] <= 64);
   const decay = direct.filter(n => { const s = T[n].shape; return s.length === 1 && s[0] === d || s.length === 3 && s[0] === 1 && s[1] === 1; });
-  if (outs.length && ins.length >= 2 && (gates.length >= 2 && !ctx.expertList || decay.length >= 2)) { ev.push(gates.length ? `per-head gates [${T[gates[0]].shape.join("×")}]` : `${decay.length} decay/mix vectors`); return {kind: "ssm", ev}; }
+  // per-channel scale vectors next to q/k/v projections are nGPT-style scales (Dory's sqk, s_gate), not a state decay
+  const qkvNamed = ctx.lex && ["q_proj", "k_proj", "v_proj"].every(k => M.some(n => n.includes(k)));
+  if (outs.length && ins.length >= 2 && (gates.length >= 2 && !ctx.expertList || decay.length >= 2 && !qkvNamed)) { ev.push(gates.length ? `per-head gates [${T[gates[0]].shape.join("×")}]` : `${decay.length} decay/mix vectors`); return {kind: "ssm", ev}; }
   // feed-forward: d -> f (one or two parallel) -> d
   if (M.length <= 3 && outs.length === 1 && ins.length === M.length - 1 && ins.length >= 1) {
     const f = T[outs[0]].shape[1], ups = ins.map(n => T[n].shape[0]);
@@ -1193,6 +1201,8 @@ function infer(manifest, opts = {}) {
     const multiRoot = [...R.kids.values()].filter(k => k.all.length >= 3).length > 1; // several top-level components (diffusers folders, VAE + transformer)
     while (h.parent && !inner.some(O => !under(O, h) && under(O, h.parent)) && !(h.parent === R && multiRoot)) h = h.parent;
     if (!homes.has(h)) homes.set(h, []); homes.get(h).push(L); }
+  // no repeated stack at all (ALBERT shares one layer; a VQ model is all convolutions): the whole model is one component
+  if (!homes.size && Object.keys(T).length) homes.set(R, []);
   // nested homes (e.g. a vision tower inside the model home): keep both; a tensor belongs to the deepest home that prefixes it
   const homeList = [...homes.keys()].sort((a, b) => b.path.length - a.path.length);
   const ownerHome = name => homeList.find(h => !h.path || name.startsWith(h.path + ".")) || null;
@@ -1690,9 +1700,26 @@ const Plan = (() => {
   const tcfg = c => (c && (c.text_config || c.language_config || c.llm_config || c.thinker_config && c.thinker_config.text_config)) || c || {};
   const layerNo = n => { const m = n.match(/(?:layers?|blocks?|h|block)\.(\d+)\./); return m ? +m[1] : null; };
 
+  // ---------------------------------------------------------------- looped (recurrent-depth) models
+  // Dory (NVIDIA): n_input_layers / n_recurrent_layers / n_output_layers, n_recurrent_loops, recurrent_kv_cache_mode.
+  // Huginn: n_layers_in_prelude / n_layers_in_recurrent_block / n_layers_in_coda, mean_recurrence.
+  function loopOf(cfg, k) {
+    const c = tcfg(cfg), n = v => typeof v === "number" ? v : null;
+    let r = null;
+    if (n(c.n_recurrent_layers) || n(c.n_recurrent_loops) && n(c.n_input_layers) != null)
+      r = {in: n(c.n_input_layers) || 0, rec: n(c.n_recurrent_layers) || (c.num_hidden_layers || 0) - (c.n_input_layers || 0) - (c.n_output_layers || 0), out: n(c.n_output_layers) || 0,
+           k: n(c.n_recurrent_loops) || 1, mode: c.recurrent_kv_cache_mode || "per_loop", keys: "dory"};
+    else if (n(c.n_layers_in_recurrent_block))
+      r = {in: n(c.n_layers_in_prelude) || 0, rec: c.n_layers_in_recurrent_block, out: n(c.n_layers_in_coda) || 0, k: n(c.mean_recurrence) || 1, mode: c.recurrent_kv_cache_mode || "per_loop", keys: "huginn"};
+    if (!r || !(r.rec > 0)) return null;
+    if (k) r.k = k;
+    r.depth = r.in + r.rec * r.k + r.out;
+    return r;
+  }
+
   // ---------------------------------------------------------------- KV cache, layer by layer
   // compId: any component that keeps a KV cache (a serving stage's own LM); default the backbone
-  function kvProfile(I, shapes, cfg, bits = 16, compId = null) {
+  function kvProfile(I, shapes, cfg, bits = 16, compId = null, loops = null) {
     const c = tcfg(cfg), back = (I.comps || []).find(x => compId ? x.id === compId : x.role === "backbone"); if (!back) return null;
     if ((I.hp && I.hp.kv_latent) || c.kv_lora_rank) return null;   // latent attention (MLA) caches a compressed vector, not k/v widths
     const by = {};
@@ -1707,8 +1734,10 @@ const Plan = (() => {
     const nL = c.num_hidden_layers || Ls[Ls.length - 1] + 1, shared = c.num_kv_shared_layers || 0;
     const win = c.sliding_window || c.attention_window_size || null, B = bits / 8;
     // linear-attention / state-space layers keep a fixed-size state, not a cache that grows with the context
+    // looped models: a recurrent layer keeps one cache per loop ("per_loop") or one overwritten by every loop ("last_loop")
+    const lp = loopOf(cfg, loops), times = L => lp && lp.mode !== "last_loop" && L >= lp.in && L < lp.in + lp.rec ? lp.k : 1;
     const rows = Ls.filter(L => L < nL && !/linear|mamba|ssm|recurrent|conv/.test(types[L] || "")).map(L => {
-      const w = (by[L].k || 0) + (by[L].v || by[L].k || 0), sliding = /sliding|local|chunk/.test(types[L] || "") && win;
+      const w = ((by[L].k || 0) + (by[L].v || by[L].k || 0)) * times(L), sliding = /sliding|local|chunk/.test(types[L] || "") && win;
       return {layer: L, kv_width: w, cached: L < nL - shared, sliding: !!sliding, window: sliding ? win : null};
     });
     if (!rows.length) return null;
@@ -1717,7 +1746,8 @@ const Plan = (() => {
     const naive = rows.reduce((a, r) => a + r.kv_width * B, 0);
     return {layers: rows.length, cached: cached.length, shared: rows.length - cached.length, full: grow.length, sliding: slide.length, window: win,
             per_token: perTok, sliding_per_token: slidePerTok, sliding_cap: slidePerTok * (win || 0), naive_per_token: naive,
-            unused_kv_params: rows.filter(r => !r.cached).reduce((a, r) => a + r.kv_width * (back.d || 0), 0)};
+            unused_kv_params: rows.filter(r => !r.cached).reduce((a, r) => a + r.kv_width * (back.d || 0), 0),
+            loop: lp ? {k: lp.k, mode: lp.mode, recurrent_layers: lp.rec} : null};
   }
 
   // ---------------------------------------------------------------- the plan
@@ -1822,7 +1852,8 @@ const Plan = (() => {
       detail: `${fmtB(ffn)} feed-forward weights (${ffnParts}); 8-bit halves them versus 16-bit, 4-bit quarters them.`,
       how: "Weight-only int8/int4 on the FFN with per-channel or group scales; keep norms, router and the embedding row lookups at higher precision until measured."});
     // 6. mixture of experts: all experts sit in memory, a token reads only top-k of them
-    const E = hp.experts, k = hp.experts_per_token || c.num_experts_per_tok || c.moe_topk || c.top_k_experts;
+    const one = v => Array.isArray(v) ? (v.filter(x => typeof x === "number").length ? Math.max(...v.filter(x => typeof x === "number")) : null) : v;   // Hunyuan lists top-k per layer
+    const E = hp.experts, k = hp.experts_per_token || one(c.num_experts_per_tok) || one(c.moe_topk) || one(c.top_k_experts);
     const moe = opt.moe_params != null ? opt.moe_params : T.filter(([n, t]) => t.comp === (back && back.id) && t.kind === "moe").reduce((a, [n]) => a + prod(shapes[n]), 0);
     if (E && moe && moe / total >= 0.2) levers.push({id: "moe", title: "Experts: keep the inactive ones off the fast memory", params: moe, share: pct(moe), saves: null,
       detail: `${E} experts per layer hold ${(moe / 1e9).toFixed(2)}B weights (${(100 * pct(moe)).toFixed(0)}%)` + (k ? `; each token uses ${k}, about ${(100 * k / E).toFixed(1)}% of them.` : "."),
@@ -1883,7 +1914,7 @@ const Plan = (() => {
     };
     return {total: pieces.length, counts, keep, keep_for: langs => keep(langs), mask};
   }
-  return {plan, kvProfile, vocabScripts, scriptOf, LANG};
+  return {plan, kvProfile, loopOf, vocabScripts, scriptOf, LANG};
 })();
 if (typeof module !== "undefined") module.exports = Plan;
 </script>
@@ -2025,7 +2056,20 @@ const SERVE_REGISTRY = (() => {
       source: atV("vllm/model_executor/layers/attention/mla_attention.py") + "#L490"},
   };
 
-  return {OMNI, VLLM, DYNAMO, PAPERS, FAMILIES, TRANSPORT, FACTS};
+  // Models a single vLLM engine serves, with what vLLM itself says about them (only where it matters for the plan)
+  const DORY_PR = {pr: 60149, url: "https://github.com/vllm-project/vllm/pull/60149", head: "876edc971507f602b18d1ec523c174a068cc02d7", checked: "2026-12-01"};
+  const LLM_NOTES = {
+    dory: {label: "NVIDIA Nemotron Labs Dory (looped)", upstream: false, tp1_only: true, pr: DORY_PR,
+      note: "vLLM v0.34.0 has no Dory model; support is the open draft PR #60149, so build vLLM from that branch.",
+      note_th: "vLLM v0.34.0 ยังไม่มี Dory ต้อง build vLLM จาก PR #60149 ที่ยังเป็น draft",
+      tp_note: "The PR's DoryForCausalLM raises an error unless tensor_parallel_size is 1.",
+      loops_note: "n_recurrent_loops and recurrent_kv_cache_mode (per_loop | last_loop) are config fields; the PR's tests set them with --hf-overrides.",
+      source: `${DORY_PR.url}/files`,
+      paper: {id: "arXiv:2611.03998", url: "https://arxiv.org/abs/2611.03998",
+        last_loop: "The paper caches keys and values from the last loop only, which keeps the KV cache the size of a non-looped model's."}},
+  };
+
+  return {OMNI, VLLM, DYNAMO, PAPERS, FAMILIES, TRANSPORT, FACTS, LLM_NOTES};
 })();
 if (typeof module !== "undefined") module.exports = SERVE_REGISTRY;
 </script>
@@ -2041,7 +2085,7 @@ const Serve = (() => {
   const P = typeof Plan !== "undefined" ? Plan : require("./plan.js");
   const prod = s => s.reduce((a, b) => a * b, 1);
   const get = (o, path) => path.split(".").reduce((a, k) => a && typeof a === "object" ? a[k] : undefined, o);
-  const num = v => typeof v === "number" && isFinite(v) ? v : null;
+  const num = v => Array.isArray(v) ? (v.length && v.every(x => typeof x === "number") ? Math.max(...v) : null) : typeof v === "number" && isFinite(v) ? v : null;   // per-layer lists (Hunyuan's top-k) → the largest
   const r2 = x => Math.round(x * 100) / 100;
   const GB = 1e9, MB = 1e6;
   const fmtB = b => b >= 1e12 ? (b / 1e12).toFixed(2) + " TB" : b >= 1e9 ? (b / 1e9).toFixed(2) + " GB" : b >= 1e6 ? (b / 1e6).toFixed(1) + " MB" : b >= 1e3 ? (b / 1e3).toFixed(1) + " KB" : Math.round(b) + " B";
@@ -2051,12 +2095,12 @@ const Serve = (() => {
   const GPUS = {"H100-80GB": 80, "H200-141GB": 141, "B200-180GB": 180, "A100-80GB": 80, "A100-40GB": 40, "L40S-48GB": 48, "RTX-4090-24GB": 24, "RTX-5090-32GB": 32};
   const PREC = {bf16: 2, fp16: 2, fp8: 1, int4: 0.5};
   const DTYPE = {activations: 2, float32: 4, int64: 8};
-  const DEF = {gpu: "H100-80GB", gpus: 2, nodes: 1, ctx: 8192, concurrency: 8, precision: "bf16", util: 0.9, prompt: 1024, out: 256, steps: 50, pd: false};
+  const DEF = {gpu: "H100-80GB", gpus: 2, nodes: 1, ctx: 8192, concurrency: 8, precision: "stored", util: 0.9, prompt: 1024, out: 256, steps: 50, pd: false};
 
   const tcfg = c => (c && (c.text_config || c.language_config || c.llm_config)) || c || {};
   const kOfE = c => {   // routed experts read per token, from config.json
     const E = num(c.num_experts) || num(c.n_routed_experts) || num(c.num_local_experts) || num(c.moe_num_experts);
-    const k = num(c.num_experts_per_tok) || num(c.moe_top_k) || num(c.top_k);
+    const k = num(c.num_experts_per_tok) || num(c.moe_topk) || num(c.moe_top_k) || num(c.num_selected_experts) || num(c.moe_k) || num(c.top_k);
     return E && k && k <= E ? {E, k} : null;
   };
 
@@ -2075,13 +2119,27 @@ const Serve = (() => {
     const keys = Object.keys(groups);
     const stageLike = keys.filter(g => groups[g].some(c => (c.stacks || []).length));
     if (stageLike.length < 2 || !stageLike.some(g => /talker|code2wav|token2wav|dit|vocoder|codec|speech_gen/i.test(g))) return null;
+    // what each group does: a token loop (attention + an output head over a vocabulary), an encoder that runs once
+    // over its input, or a non-autoregressive generator (codec, vocoder, DiT)
+    const T = I.tensors || {}, kindOf = g => {
+      const ids = new Set(groups[g].map(c => c.id)), ts = Object.values(T).filter(t => ids.has(t.comp));
+      const kv = ts.some(t => t.kind === "attn"), head = ts.some(t => t.kind === "head" && t.role === "logits");
+      const gen = /vocoder|code2wav|token2wav|codec|dac|wav|dit|vae|unet/i.test(g), cross = ts.some(t => t.kind === "cross");
+      if (kv && !gen && (head || cross || /decoder|semantic|coarse|fine|language|lm|talker|thinker/i.test(g)) && !/encoder|tower|vision|visual/i.test(g)) return "AR";
+      if (!gen && (/encoder|tower|vision|visual|audio/i.test(g) || groups[g].every(c => c.role === "encoder" || c.role === "adapter"))) return "encoder";
+      return "generation"; };
+    const kinds = {}; keys.forEach(g => kinds[g] = kindOf(g));
+    // usual order of speech / omni pipelines when the weights show no edge: encoders, the main token loop, finer loops, units, codec
+    const hint = g => { const w = ["encoder", "thinker", "semantic", "decoder", "talker", "coarse", "fine", "t2u", "code_predictor", "codec", "vocoder", "wav"]; const i = w.findIndex(x => g.toLowerCase().includes(x)); return i < 0 ? 5 : i; };
+    const rank = g => (kinds[g] === "encoder" ? 0 : kinds[g] === "AR" ? 100 : 200) + hint(g);
+    // data-flow order: follow edges between groups where the weights show them, else encoders → token loops → generators
     const order = keys.slice().sort((a, b) => {
       const ea = (I.edges || []).some(e => top(e.from) === a && top(e.to) === b), eb = (I.edges || []).some(e => top(e.from) === b && top(e.to) === a);
-      return ea ? -1 : eb ? 1 : 0; });
-    return order.map((g, i) => {
-      const cs = groups[g], ar = cs.some(c => c.modality === "text" && (c.stacks || []).length && Object.values(I.tensors || {}).some(t => t.comp === c.id && t.kind === "attn" && (t.role === "k" || t.role === "v")));
-      return {id: i, name: g, model_stage: g, engine: ar ? "AR" : "generation", exec: ar ? "llm_ar" : "llm_generation", weights: "^" + g.replace(/[.()]/g, "\\$&") + "(\\.|$)", output: ar ? "tokens" : "output"};
-    });
+      return ea ? -1 : eb ? 1 : rank(a) - rank(b) || a.localeCompare(b); });
+    // tensors outside every group (a root-level lm_head, a shared embedding) go to the largest token loop
+    const size = g => groups[g].reduce((a, c) => a + (c.params || 0), 0), main = order.filter(g => kinds[g] === "AR").sort((a, b) => size(b) - size(a))[0] || order.slice().sort((a, b) => size(b) - size(a))[0];
+    return order.map((g, i) => ({id: i, catchall: g === main, name: g, model_stage: g, engine: kinds[g], exec: kinds[g] === "AR" ? "llm_ar" : kinds[g] === "encoder" ? "encoder" : "llm_generation",
+      weights: "^" + g.replace(/[.()]/g, "\\$&") + "(\\.|$)", output: kinds[g] === "AR" ? "tokens" : "output"}));
   }
 
   // ------------------------------------------------------------------ the plan
@@ -2090,7 +2148,9 @@ const Serve = (() => {
     const o = Object.assign({}, DEF, opt), prov = {};
     for (const k of Object.keys(DEF)) prov[k] = opt[k] != null ? "user" : "user-default";
     const gpuMem = num(o.gpu_mem_gb) || GPUS[o.gpu] || 80, perNode = Math.max(1, Math.floor(o.gpus / Math.max(1, o.nodes)));
-    const bpp = PREC[o.precision] || 2, util = Math.min(1, Math.max(0.05, o.util));
+    // "stored": as the checkpoint stores its weights (FP8 DeepSeek-V3 reads 1 byte per weight, not 2)
+    const storedBpp = I.totals && I.totals.params ? I.totals.bytes / I.totals.params : 2;
+    const bpp = o.precision === "stored" ? storedBpp : PREC[o.precision] || 2, util = Math.min(1, Math.max(0.05, o.util));
     const budget = gpuMem * GB * util;
     let fam = family(cfg), kind = fam ? "registry" : null, stagesDef, edgesDef = [], presets = [];
     if (fam && fam.thinker_only_if && cfg[fam.thinker_only_if.cfg] === fam.thinker_only_if.equals) {
@@ -2112,7 +2172,7 @@ const Serve = (() => {
     }
 
     // ---- weights per stage: every tensor goes to exactly one stage
-    const rx = stagesDef.map(s => s.weights ? new RegExp(s.weights) : null), rest = stagesDef.findIndex(s => !s.weights);
+    const rx = stagesDef.map(s => s.weights ? new RegExp(s.weights) : null), rest = stagesDef.findIndex(s => !s.weights || s.catchall);
     const st = stagesDef.map(s => ({def: s, params: 0, expert: 0, router: 0, comps: {}, inner: 0, tensors: 0}));
     let unassigned = 0, total = 0;
     const T = I.tensors || {};
@@ -2134,6 +2194,13 @@ const Serve = (() => {
       const d = x.def, sc = d.text_config ? get(cfg, d.text_config) || {} : d.hf_config ? tcfg(get(cfg, d.hf_config)) : stagesDef.length === 1 || d.all ? tcfg(cfg) : {};
       const pv = {};
       const ke = kOfE(sc);
+      // looped models: the recurrent block runs k times per token on the same weights
+      const scL = opt.loop_cache ? Object.assign({}, sc, {recurrent_kv_cache_mode: opt.loop_cache}) : sc, loopsOpt = num(opt.loops);
+      const lp = d.engine === "AR" ? P.loopOf(scL, loopsOpt) : null;
+      let loop = null;
+      if (lp) { let recP = 0; for (const n of Object.keys(shapes)) { const m = n.match(/(?:layers?|blocks?|h)\.(\d+)\./); if (m && +m[1] >= lp.in && +m[1] < lp.in + lp.rec && (!x.comps || (T[n] && x.comps[T[n].comp]))) recP += prod(shapes[n]); }
+        loop = {k: lp.k, in: lp.in, rec: lp.rec, out: lp.out, depth: lp.depth, cache: lp.mode, keys: lp.keys, rec_params: recP, k_from: loopsOpt ? "user" : "cfg",
+          note: `${lp.in} input layers once, ${lp.rec} recurrent layers × ${lp.k}, ${lp.out} output layers once = depth ${lp.depth}; ${lp.mode === "last_loop" ? "one KV cache per recurrent layer, overwritten each loop" : "a KV cache per loop for each recurrent attention layer"}`}; }
       const active = ke ? x.params - x.expert + x.expert * ke.k / ke.E : x.params;
       pv.params = "meas"; pv.active = ke && x.expert ? "cfg" : "meas";
       const comp = pickLM(I, x, d);
@@ -2145,14 +2212,20 @@ const Serve = (() => {
           kv = {per_token: L * (sc.kv_lora_rank + sc.qk_rope_head_dim) * 2, layers: L, basis: "mla", prov: "cfg",
                 note: `latent attention: ${L} layers × (kv_lora_rank ${sc.kv_lora_rank} + qk_rope_head_dim ${sc.qk_rope_head_dim}) × 2 bytes`, source: R.FACTS.mla.source};
         } else {
-          let K = null; try { K = P.kvProfile(I, shapes, sc, 16, comp.id); } catch (e) { K = null; }
+          let K = null; try { K = P.kvProfile(I, shapes, scL, 16, comp.id, loopsOpt); } catch (e) { K = null; }
           if (K) kv = {per_token: K.per_token, sliding_per_token: K.sliding_per_token, window: K.window, layers: K.cached, basis: "kv widths", prov: "meas",
                        note: `${K.cached} layers keep K and V` + (K.shared ? `, ${K.shared} share an earlier layer's` : "") + (K.sliding ? `, ${K.sliding} slide over ${K.window} tokens` : "") + "; bf16 cache"};
           else if (comp.role === "backbone" && I.hp && num(I.hp.kv_bytes_per_token_bf16)) kv = {per_token: I.hp.kv_bytes_per_token_bf16, layers: comp.layers, basis: "engine", prov: "meas", note: "bf16 cache"};
-          else kv = {per_token: null, basis: "unknown", prov: "est", note: "cannot be computed: no separate key/value projections found in this stage"};
+          else {   // projections all square (q, k, v alike) or fused: K and V of d each per self-attention layer, or config's kv heads × head_dim
+            const blocks = new Set(Object.values(I.tensors || {}).filter(t => t.comp === comp.id && t.kind === "attn" && !/cross|encoder_attn/i.test(t.region || "")).map(t => t.stack + "#" + t.block));
+            const kvw = num(sc.num_key_value_heads) && num(sc.head_dim) ? sc.num_key_value_heads * sc.head_dim : comp.d;
+            kv = blocks.size && kvw ? {per_token: blocks.size * 2 * kvw * 2, layers: blocks.size, basis: "estimate", prov: "est",
+                   note: `${blocks.size} self-attention layers × K and V of ${kvw} (${num(sc.num_key_value_heads) ? "kv heads × head_dim from config.json" : "full width: the projections do not show shared heads"}) × 2 bytes`}
+              : {per_token: null, basis: "unknown", prov: "est", note: "cannot be computed: no attention layers found in this stage"};
+          }
         }
       }
-      return {id: d.id, name: d.name, model_stage: d.model_stage, engine: d.engine, exec: d.exec, output: d.output, lm: comp ? comp.id : null,
+      return {id: d.id, name: d.name, model_stage: d.model_stage, engine: d.engine, exec: d.exec, output: d.output, lm: comp ? comp.id : null, loop,
         comps: Object.keys(x.comps).sort((a, b) => x.comps[b] - x.comps[a]), params: x.params, active_params: Math.round(active),
         active_basis: ke && x.expert ? `routed experts × ${ke.k}/${ke.E} (config.json)` : x.expert ? "all experts counted (no top-k in config.json)" : "dense",
         inner: d.inner ? {what: d.inner.what, params: x.inner, steps: Math.max(0, (num(get(cfg, d.inner.steps_cfg)) || 0) - (d.inner.minus || 0)), note: d.inner.note, note_th: d.inner.note_th || null, source: d.inner.source} : null,
@@ -2191,9 +2264,12 @@ const Serve = (() => {
       s.kv_total = s.engine === "AR" ? (kvTok * o.ctx + kvSlide) * o.concurrency : 0;
       s.mem_need = s.weight_bytes + s.kv_total;
       const cands = [1, 2, 4, 8, 16].filter(t => t <= perNode && (!s.heads || s.heads % t === 0 || s.engine !== "AR"));
-      s.tp = cands.find(t => s.mem_need / t <= budget) || null;
-      s.tp_note = s.tp ? (s.tp === 1 ? "fits on one GPU" : `${s.tp} GPUs: ${fmtB(s.mem_need)} needs more than one GPU's ${fmtB(budget)}`) :
-        `does not fit: ${fmtB(s.mem_need)} needs more than ${Math.max(...cands, 1)} GPU(s) of ${fmtB(budget)} on one node`;
+      s.tp = cands.find(t => s.mem_need / t <= budget) || null; s.pp = 1;
+      // too big for one node: a single vLLM engine can add pipeline-parallel stages across nodes (TP inside a node)
+      if (!s.tp && /^(llm|encoder)$/.test(kind) && o.nodes > 1 && cands.length) { const tpN = Math.max(...cands), pp = Math.ceil(s.mem_need / (tpN * budget));
+        if (pp <= o.nodes) { s.tp = tpN; s.pp = pp; } }
+      s.tp_note = s.tp ? (s.pp > 1 ? `TP ${s.tp} × PP ${s.pp}: ${fmtB(s.mem_need)} needs ${s.pp} nodes of ${s.tp} GPUs` : s.tp === 1 ? "fits on one GPU" : `${s.tp} GPUs: ${fmtB(s.mem_need)} needs more than one GPU's ${fmtB(budget)}`) :
+        `does not fit: ${fmtB(s.mem_need)} needs more than ${Math.max(...cands, 1)} GPU(s) of ${fmtB(budget)} on one node` + (/^(llm|encoder)$/.test(kind) ? ` (about ${Math.ceil(s.mem_need / (Math.max(...cands, 1) * budget))} such nodes with pipeline parallelism)` : "");
       s.prov.mem = "est";
     });
     // AR stages get their own GPUs while any are free; small non-AR stages share the GPU of the stage that feeds them
@@ -2202,6 +2278,9 @@ const Serve = (() => {
     const ordered = stages.filter(s => !s.off).slice().sort((a, b) => (a.engine === "AR" ? 0 : 1) - (b.engine === "AR" ? 0 : 1) || a.id - b.id);
     for (const s of ordered) {
       if (!s.tp) { s.place = null; continue; }
+      if (s.pp > 1) { const ns = [...new Set(gpus.map(g => g.node))].slice(0, s.pp), list = gpus.filter(g => ns.includes(g.node) && !g.stages.length).slice(0, s.tp * s.pp);
+        if (list.length === s.tp * s.pp) { list.forEach(g => { g.used += s.mem_need / list.length; g.stages.push(s.id); }); s.place = {node: list[0].node, nodes: ns, gpus: list.filter(g => g.node === list[0].node).map(g => g.idx), shared: false}; } else s.place = null;
+        continue; }
       const free = n => gpus.filter(g => g.node === n && !g.stages.length);
       const e = up(s.id), feeder = e && stages[e.from].place;
       if (s.tp === 1 && s.engine !== "AR" && feeder && (opt.pin == null || opt.pin[s.id] == null || +opt.pin[s.id] === feeder.node)) { const g = gpus.find(x => x.node === feeder.node && x.idx === feeder.gpus[feeder.gpus.length - 1]);
@@ -2237,7 +2316,7 @@ const Serve = (() => {
         out.units = kind === "llm-pd" ? o.prompt : o.prompt; out.inputs.prompt_tokens = o.prompt; out.prov.units = prov.prompt;
         out.formula = "KV per token × prompt tokens";
       } else {
-        const wc = e.width.cfg ? num(get(cfg, e.width.cfg)) : null, ws = e.width.stage != null ? (stages[e.width.stage].lm && compD(I, stages[e.width.stage].lm)) : null;
+        const wc = e.width.cfg ? num(get(cfg, e.width.cfg)) : null, ws = e.width.stage != null ? (stages[e.width.stage].lm && compD(I, stages[e.width.stage].lm) || compD(I, stages[e.width.stage].comps[0])) : null;
         const width = e.width.fixed || wc || ws;
         const db = DTYPE[e.dtype] || 2;
         out.inputs = {vectors: e.vectors, width, width_from: e.width.fixed ? "vLLM-Omni source" : wc ? e.width.cfg + " (config.json)" : "measured from the weights", dtype: e.dtype, dtype_bytes: db};
@@ -2267,7 +2346,7 @@ const Serve = (() => {
     live.forEach(s => {
       s.weight_share = s.params / (kind === "llm-pd" ? s.params * 2 : pTot); s.loop_share = (s.steps || 0) / sTot;
       // bytes read per request: each step reads the active weights once for the whole batch, plus this request's KV
-      const W = s.active_params * bpp, inner = s.inner ? s.inner.params * bpp * s.inner.steps : 0;
+      const W = (s.active_params + (s.loop ? s.loop.rec_params * (s.loop.k - 1) : 0)) * bpp, inner = s.inner ? s.inner.params * bpp * s.inner.steps : 0;
       const kvAvg = s.kv && s.kv.per_token ? s.kv.per_token * ((s.ctx_tokens || 0) - (s.tokens || 0) / 2) : 0;
       s.read_per_step = (W + inner) / Math.max(1, o.concurrency) + kvAvg;
       s.est = (s.steps || 0) * s.read_per_step; s.prov.est = "est";
@@ -2326,6 +2405,21 @@ const Serve = (() => {
     stages.filter(s => s.kv && s.kv.per_token == null).forEach(s => add("kv_unknown", "info", "KV per token from k/v projection widths or config.json", {stage: s.name},
       `${s.name}: KV cache per token ${s.kv.note}.`, `${s.name}: คำนวณ KV cache ต่อ token ไม่ได้ (ไม่พบ k/v projection แยก)`));
 
+    const note = R.LLM_NOTES[cfg.model_type];
+    if (note && (kind === "llm" || kind === "llm-pd")) {
+      add("vllm_support", note.upstream ? "info" : "warn", "the model's architecture is in vLLM's model registry at the pinned version", {model_type: cfg.model_type, vllm: R.VLLM.version, pr: note.pr ? note.pr.pr : null},
+        note.note, note.note_th, note.source);
+      if (note.tp1_only) stages.filter(s => !s.off && s.tp && s.tp > 1).forEach(s => add("tp1_only", "warn", "tensor_parallel_size must be 1 for this model in vLLM", {stage: s.name, tp: s.tp},
+        `${s.name} needs TP ${s.tp} to fit, but ${note.tp_note} Lower the context or concurrency, or use a lower precision so it fits one GPU.`,
+        `${s.name} ต้องใช้ TP ${s.tp} ถึงจะใส่ลง แต่ vLLM รองรับโมเดลนี้แค่ TP 1 ลด context/concurrency หรือลด precision ให้ใส่ GPU เดียวได้`, note.source));
+    }
+    stages.filter(s => !s.off && s.loop).forEach(s => {
+      const L = s.loop, per = s.kv && s.kv.per_token;
+      add("loops", "info", "a looped model's compute per token grows with k; its KV cache grows with k only in per_loop mode",
+        {stage: s.name, k: L.k, depth: L.depth, cache: L.cache, recurrent_layers: L.rec},
+        `${s.name} is looped: ${L.note}. Each token reads the recurrent block's ${fmtP(L.rec_params)} weights ${L.k}× per step.` + (L.cache === "last_loop" ? " KV stays the size of a non-looped model at any k." : L.k > 1 ? ` Switch recurrent_kv_cache_mode to last_loop to keep KV flat as k grows${per ? " (now " + fmtB(per) + "/token)" : ""}.` : "") + (note && note.paper ? " " + note.paper.last_loop : ""),
+        `${s.name} เป็นโมเดลวนลูป: input ${L.in} layer รันครั้งเดียว, recurrent ${L.rec} layer × ${L.k} รอบ, output ${L.out} layer = ความลึก ${L.depth}` + (L.cache === "last_loop" ? " KV เท่าโมเดลปกติทุก k" : L.k > 1 ? " เปลี่ยน recurrent_kv_cache_mode เป็น last_loop เพื่อให้ KV ไม่โตตาม k" : ""),
+        note && note.paper ? note.paper.url : null); });
     const LV = {warn: 0, info: 1, ok: 2}; checks.sort((a, b) => LV[a.level] - LV[b.level]);
     const result = {
       pipeline: {kind, family: fam ? fam.key : null, label: fam ? fam.label : kind === "estimated" ? "estimated from the weights" : kind,
@@ -2333,7 +2427,7 @@ const Serve = (() => {
         reference: fam && fam.reference || null, presets: presets.map(p => ({id: p.id, label: p.label, tokens: p.tokens, off: p.off || [], note: p.note, note_th: p.note_th || null, source: p.source ? p.source.url : null}))},
       versions: {vllm_omni: R.OMNI.version, vllm_omni_commit: R.OMNI.commit, vllm: R.VLLM.version, dynamo_docs: R.DYNAMO.version},
       inputs: {gpu: o.gpu, gpu_mem_gb: gpuMem, gpus: o.gpus, nodes: o.nodes, gpus_per_node: perNode, ctx: o.ctx, concurrency: o.concurrency, precision: o.precision,
-        bytes_per_param: bpp, util, prompt: o.prompt, preset: preset ? preset.id : null, stream: o.stream != null ? !!o.stream : null, pd: !!o.pd, prov},
+        bytes_per_param: r2(bpp), stored_bytes_per_param: r2(storedBpp), util, prompt: o.prompt, preset: preset ? preset.id : null, stream: o.stream != null ? !!o.stream : null, pd: !!o.pd, prov},
       totals: {params: total, stages_params: sumStages, unassigned, matches: Math.abs(sumStages + unassigned - total) < 1 && !unassigned},
       stages: stages.map(s => { const c = Object.assign({}, s); delete c._cfg; return c; }),
       edges, checks,
@@ -2357,22 +2451,26 @@ const Serve = (() => {
   const compD = (I, id) => { const c = (I.comps || []).find(x => x.id === id); return c ? c.d : null; };
 
   // ------------------------------------------------------------------ draft configs
+  const storedBppOf = r => r.inputs.stored_bytes_per_param;
   function exportDraft(r, cfg, o, model) {
     const head = `Draft from AI Model Explorer, checked against vLLM-Omni ${R.OMNI.version} and vLLM ${R.VLLM.version}. Verify before use.`;
     const live = r.stages.filter(s => !s.off);
     if (r.pipeline.kind === "estimated") return {kind: "none", note: "No export: vLLM-Omni has no pipeline for this model.", yaml: null, commands: []};
     if (live.some(s => !s.place)) return {kind: "none", note: "No export: at least one stage has no GPU in this plan.", yaml: null, commands: []};
-    const q = o.precision === "fp8" ? " --quantization fp8" : "";
+    const q = o.precision === "fp8" && storedBppOf(r) > 1.5 ? " --quantization fp8" : "";
     const int4 = o.precision === "int4" ? "# int4 needs a pre-quantized checkpoint (AWQ / GPTQ); vLLM reads its method from the checkpoint.\n" : "";
+    const note = R.LLM_NOTES[cfg.model_type], lp = live[0] && live[0].loop;
+    const ov = lp ? ` --hf-overrides '${JSON.stringify(lp.keys === "huginn" ? {mean_recurrence: lp.k} : {n_recurrent_loops: lp.k, recurrent_kv_cache_mode: lp.cache})}'` : "";
+    const pre = note && !note.upstream ? `# ${note.note}\n` + (note.tp1_only ? `# ${note.tp_note}\n` : "") : "";
     if (r.pipeline.kind === "llm" || r.pipeline.kind === "encoder") {
       const s = live[0];
-      return {kind: "vllm", header: head, yaml: null, commands: [`# ${head}\n${int4}vllm serve ${model} --tensor-parallel-size ${s.tp} --max-model-len ${o.ctx} --gpu-memory-utilization ${s.util} --max-num-seqs ${o.concurrency}${q}`],
-        sources: [R.VLLM.repo + "/blob/" + R.VLLM.version + "/vllm/engine/arg_utils.py"]};
+      return {kind: "vllm", header: head, yaml: null, commands: [`# ${head}\n${pre}${int4}${s.pp > 1 ? `# ${s.pp} nodes: start a Ray cluster across them first (pipeline parallelism)\n` : ""}vllm serve ${model} --tensor-parallel-size ${s.tp}${s.pp > 1 ? " --pipeline-parallel-size " + s.pp : ""} --max-model-len ${o.ctx} --gpu-memory-utilization ${s.util} --max-num-seqs ${o.concurrency}${q}${ov}`],
+        sources: [R.VLLM.repo + "/blob/" + R.VLLM.version + "/vllm/engine/arg_utils.py"].concat(note ? [note.source] : [])};
     }
     if (r.pipeline.kind === "llm-pd") {
       const kvc = `'{"kv_connector":"NixlConnector","kv_role":"kv_both"}'`;
-      const cmd = (s, port) => `${s.place.node !== live[0].place.node || o.nodes > 1 ? `# node ${s.place.node}\n` : ""}CUDA_VISIBLE_DEVICES=${s.place.gpus.join(",")} vllm serve ${model} --port ${port} --tensor-parallel-size ${s.tp} --max-model-len ${o.ctx} --gpu-memory-utilization ${s.util} --max-num-seqs ${o.concurrency}${q} --kv-transfer-config ${kvc}`;
-      return {kind: "vllm-pd", header: head, yaml: null, commands: [`# ${head}\n${int4}# prefill instance\n` + cmd(live[0], 8100), `# decode instance\n` + cmd(live[1], 8200),
+      const cmd = (s, port) => `${s.place.node !== live[0].place.node || o.nodes > 1 ? `# node ${s.place.node}\n` : ""}CUDA_VISIBLE_DEVICES=${s.place.gpus.join(",")} vllm serve ${model} --port ${port} --tensor-parallel-size ${s.tp} --max-model-len ${o.ctx} --gpu-memory-utilization ${s.util} --max-num-seqs ${o.concurrency}${q}${ov} --kv-transfer-config ${kvc}`;
+      return {kind: "vllm-pd", header: head, yaml: null, commands: [`# ${head}\n${pre}${int4}# prefill instance\n` + cmd(live[0], 8100), `# decode instance\n` + cmd(live[1], 8200),
         "# a proxy in front routes each request to prefill, then decode: see vLLM's disaggregated-prefill examples"],
         sources: [R.FACTS.pd_throughput.source]};
     }
@@ -2407,7 +2505,7 @@ const Serve = (() => {
       sources: [r.pipeline.deploy_source, R.FACTS.multinode.source, R.TRANSPORT.same_node.source].concat(needRdma ? [R.TRANSPORT.cross_node.source] : [])};
   }
 
-  return {plan, family, GPUS, PREC, DEF, fmtB};
+  return {plan, family, GPUS, PREC: Object.assign({stored: null}, PREC), DEF, fmtB};
 })();
 if (typeof module !== "undefined") module.exports = Serve;
 </script>
@@ -2990,7 +3088,7 @@ function tensorsFromConfig(cfg) {
       if (gated) { add(p + ".mlp.gate_proj.weight", experts ? [E, fe, d] : [fe, d]); add(p + ".mlp.up_proj.weight", experts ? [E, fe, d] : [fe, d]); add(p + ".mlp.down_proj.weight", experts ? [E, d, fe] : [d, fe]); }
       else { add(p + ".mlp.fc1.weight", [ff, d]); add(p + ".mlp.fc2.weight", [d, ff]); } }
     add("model.norm.weight", [d]); if (!tie) add("lm_head.weight", [V, d]);
-    Object.assign(meta, {family: "decoder", ffn: ff, layers: {dec: L}, gated, experts: experts || 0, experts_active: g("num_experts_per_tok") || 0});
+    Object.assign(meta, {family: "decoder", ffn: ff, layers: {dec: L}, gated, experts: experts || 0, experts_active: (v => Array.isArray(v) ? Math.max(...v) : v)(g("num_experts_per_tok")) || 0});
     return {tensors: T, meta};
   }
   // encoder-only (BERT-style text, ViT-style image, wav2vec-style audio)
@@ -3139,7 +3237,7 @@ function metaFromIR(I, cfg, name) {
   const src = {heads: fz && fz.heads ? "config" : perHead ? "measured" : hp.heads ? "estimate" : null, topk: fz && fz.topk ? "config" : null};
   return {name, family: fam, src, fused: fz, fusedAll: F, modality: mod === "latent" ? "latent" : mod === "image" ? "image" : mod === "audio" ? "audio" : mod === "video" ? "image" : mod === "features" ? "features" : "text",
     d: B.d || hp.d, encD: tw ? tw.d : null, heads: fz && fz.heads || hp.heads, kv_heads: fz && fz.kv_heads || hp.kv_heads, head_dim: fz && fz.head_dim || hp.head_dim, heads_exact: src.heads !== "estimate",
-    vocab: hp.vocab || g("vocab_size"), tie: hp.tie != null ? hp.tie : g("tie_word_embeddings") !== false, tieCfg: g("tie_word_embeddings"), ffn: hp.ffn || g("intermediate_size"), experts: hp.experts || 0, topk: fz && fz.topk || g("num_experts_per_tok", "moe_topk", "top_k") || null,
+    vocab: hp.vocab || g("vocab_size"), tie: hp.tie != null ? hp.tie : g("tie_word_embeddings") !== false, tieCfg: g("tie_word_embeddings"), ffn: hp.ffn || g("intermediate_size"), experts: hp.experts || 0, topk: fz && fz.topk || (v => Array.isArray(v) ? Math.max(...v.filter(x => typeof x === "number")) || null : v)(g("num_experts_per_tok", "moe_topk", "top_k")) || null,
     layers: S0.decoder ? {enc: S0.encoder ? S0.encoder.layers : 0, dec: B.layers} : {enc: B.layers}, layer_pattern: runs.length > 1 ? runs.map(([l, n]) => (n > 1 ? n + "×" : "") + l).slice(0, 8).join(" · ") + (runs.length > 8 ? " …" : "") : null,
     nmels: mod === "audio" ? 128 : null, seqEnc: S0.fam === "transducer" ? 375 : mod === "audio" ? 1500 : null, irFamily: I.family, quant: I.quant, joint: I.joint || null, timestep: I.timestep || null, model_type: cfg && cfg.model_type || null};
 }
@@ -3266,7 +3364,7 @@ function renderHero() {
   const f = fam(M), mod = M.meta.modality, params = M.IR ? M.IR.totals.params : tot.params + ex, bytes = M.IR ? M.IR.totals.bytes : tot.bytes;
   $("#cur").innerHTML = `<div><div class="xk">${t("now_showing")}</div><h3>${esc(M.label)}</h3>
     <div class="tags"><span class="tag e">${t("fam_" + f)}</span><span class="tag d">${t("mod_" + mod)}</span><span class="tag">${t("src_" + M.kind)}</span></div></div>
-    <div class="kpis">${[[fP(params), t("kpi_weights")], [fB(bytes), t("kpi_size")], [String(nL), t("kpi_layers")], ops != null ? [String(ops), t("kpi_ops")] : [M.meta.vocab ? M.meta.vocab.toLocaleString() : "–", t("kpi_vocab")]].map(([b, s]) => `<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("")}</div>
+    <div class="kpis">${[[fP(params), t("kpi_weights")], [fB(bytes), t("kpi_size")], (M.IR && M.IR.hp && M.IR.hp.layers && /^(decoder|prefix)$/.test(M.meta.family) && M.IR.hp.layers !== nL ? [String(M.IR.hp.layers), t("kpi_layers_llm")] : [String(nL), t("kpi_layers")]), ops != null ? [String(ops), t("kpi_ops")] : [M.meta.vocab ? M.meta.vocab.toLocaleString() : "–", t("kpi_vocab")]].map(([b, s]) => `<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("")}</div>
     ${M.note ? `<p class="note">${esc(typeof M.note === "function" ? M.note() : M.note)}</p>` : ""}
     ${M.group === "own" && /^[\w.-]+\/[\w.-]+$/.test(M.label || "") ? `<p class="note"><a href="${/\/(en|th)\/(index\.html)?$/.test(location.pathname) ? "../" : ""}census/?m=${encodeURIComponent(M.label)}">${t("census_cmp")}</a></p>` : ""}`;
   $("#navModel").textContent = M.short || M.label;
@@ -3370,7 +3468,8 @@ function ctxLen(M, D, encdec) {
   return pw ? pw.shape[0] : 0;
 }
 function moeActive(M) { // fraction of routed-expert weights one token actually reads
-  const c = M.cfg || {}, g = k => [c, c.text_config || {}, c.llm_config || {}].map(o => o[k]).find(v => typeof v === "number");
+  const c = M.cfg || {}, th = c.thinker_config || {}, one = v => Array.isArray(v) && v.length && v.every(x => typeof x === "number") ? Math.max(...v) : v;
+  const g = k => [c, c.text_config || {}, c.llm_config || {}, th.text_config || {}, th].map(o => one(o[k])).find(v => typeof v === "number");
   const E = g("num_experts") || g("n_routed_experts") || g("num_local_experts") || g("moe_num_experts"), k = g("num_experts_per_tok") || g("moe_top_k") || g("top_k");
   return E && k && k < E ? k / E : 0;
 }
@@ -3667,8 +3766,12 @@ function renderArch() {
       <text x="${p.x + 16}" y="${y + 106}" class="ab">${esc(fP(v.params))}</text><text x="${p.x + p.w - 16}" y="${y + 106}" text-anchor="end" class="as">${esc(fB(v.bytes))}</text>
       <text x="${p.x + 16}" y="${y + 132}" class="as">${esc([c.d ? "d " + c.d : "", c.layers ? c.layers + " " + t("layers_w") : "", c.modality && !/text|features|labels/.test(c.modality) ? t("mod_" + c.modality) : ""].filter(Boolean).join(" · "))}</text>`;
     if (labels.length) { const cw = (p.w - 32) / labels.length; labels.forEach((l, i) => svg += `<rect x="${(p.x + 16 + i * cw).toFixed(2)}" y="${y + 150}" width="${Math.max(.8, cw - (cw > 4 ? 1.5 : 0)).toFixed(2)}" height="24" fill="${BLK[l] || "#a9a9a3"}"/>`);
-      const sl = summLabels(labels), slMax = Math.floor((p.w - 32) / 8.6); svg += `<text x="${p.x + 16}" y="${y + 206}" class="as"><title>${esc(sl)}</title>${esc(sl.length > slMax ? sl.slice(0, slMax - 1) + "…" : sl)}</text>`; }
-    else { const per = Math.floor((p.w - 32) / 8.4), words = String((c.ev || [])[0] || "").split(" ").flatMap(wd => wd.length > per ? wd.match(new RegExp(".{1," + (per - 1) + "}", "g")) : [wd]), lines = [""]; words.forEach(wd => { if ((lines[lines.length - 1] + " " + wd).length > per) lines.push(wd); else lines[lines.length - 1] += (lines[lines.length - 1] ? " " : "") + wd; });
+      // looped models: bracket the shared block that runs k times
+      const lp = c.role === "backbone" && M.cfg ? Plan.loopOf(M.cfg) : null;
+      if (lp && lp.in + lp.rec <= labels.length) { const x0 = p.x + 16 + lp.in * cw, x1 = p.x + 16 + (lp.in + lp.rec) * cw - 1.5;
+        svg += `<path d="M${x0.toFixed(1)} ${y + 178} v6 H${x1.toFixed(1)} v-6" stroke="${K.dec}" stroke-width="2" fill="none"/><text x="${((x0 + x1) / 2).toFixed(1)}" y="${y + 196}" text-anchor="middle" class="as" style="fill:${K.dec}">↻ × k</text>`; }
+      const sl = summLabels(labels), slMax = Math.floor((p.w - 32) / 8.6); svg += `<text x="${p.x + 16}" y="${y + (lp ? 222 : 206)}" class="as"><title>${esc(sl)}</title>${esc(sl.length > slMax ? sl.slice(0, slMax - 1) + "…" : sl)}</text>`; }
+    else { const per = Math.floor((p.w - 32) / 9.2), words = String((c.ev || [])[0] || "").split(" ").flatMap(wd => wd.length > per ? wd.match(new RegExp(".{1," + (per - 1) + "}", "g")) : [wd]), lines = [""]; words.forEach(wd => { if ((lines[lines.length - 1] + " " + wd).length > per) lines.push(wd); else lines[lines.length - 1] += (lines[lines.length - 1] ? " " : "") + wd; });
       lines.slice(0, 4).forEach((ln, k) => svg += `<text x="${p.x + 16}" y="${y + 160 + k * 20}" class="as">${esc(k === 3 && lines.length > 4 ? ln + " …" : ln)}</text>`); }
     svg += `</g>`; });
   const GRP = l => /SSM/.test(l) ? "SSM" : /MoE/.test(l) ? "MoE" : /Conformer/.test(l) ? "Conformer" : /Attention|Transformer|DiT|Cross/.test(l) ? "Attention" : "Other", GC = {Attention: K.enc, SSM: K.ssm, MoE: K.dec, Conformer: K.conf, Other: "#a9a9a3"};
@@ -3692,7 +3795,7 @@ function renderArch() {
       <div class="props"><div class="ahead">${t("arch_hp")}</div>
         ${row(t("hp_family"), t("fam_" + fam(M)) + (I.family === "encoder" && fam(M) === "encoder" && !M.cfg && hp.vocab ? " " + t("hp_tiedq") : ""), M.cfg && /encoder|decoder/.test(fam(M)) ? "cfg" : null)}
         ${row(t("hp_params"), fP(isB ? I.totals.params : C0.params), "meas")}${row(t("hp_stored"), fB(isB ? I.totals.bytes : C0.bytes), "meas")}
-        ${row("d_model", C0.d, "meas")}${row(t("hp_layers"), C0.layers, "meas")}
+        ${row("d_model", C0.d, "meas")}${row(t("hp_layers"), C0.layers, "meas")}${isB ? (lp => lp ? row(t("hp_loop"), t("hp_loop_v", {i: lp.in, r: lp.rec, k: lp.k, o: lp.out, d: lp.depth, d4: lp.in + lp.rec * 4 + lp.out}), "cfg") : "")(Plan.loopOf(M.cfg || {})) : ""}
         ${row(t("hp_heads"), heads && kvh ? heads + " / " + kvh + " kv" : null, heads ? hsrc : null)}${row("head_dim", hd, hd ? hsrc : null)}
         ${fz && fz.checked ? `<div class="x3row"><span>${t("hp_check")}</span><b>${cons}</b></div>` : ""}
         ${isB ? row("FFN", hp.ffn, "meas") : ""}${isB ? row(t("hp_experts"), hp.experts ? hp.experts + (m.topk ? ` · top-${m.topk}` : "") : null, hp.experts ? (m.topk ? "cfg" : "meas") : null) : ""}${isB ? row(t("hp_vocab"), hp.vocab, "meas") : ""}
@@ -3741,14 +3844,16 @@ function renderServe() {
   const knobs = `${presets}<div class="svknobs">
     ${fld(t("sv_gpu"), sel("svGpu", inp.gpu, Object.keys(Serve.GPUS).map(k => [k, k])), inp.prov.gpu)}${fld(t("sv_gpus"), numIn("svGpus", inp.gpus, 1, 64), inp.prov.gpus)}${fld(t("sv_nodes"), numIn("svNodes", inp.nodes, 1, 16), inp.prov.nodes)}
     ${fld(t("sv_ctx"), numIn("svCtx", inp.ctx, 256, 1048576, 256), inp.prov.ctx)}${fld(t("sv_conc"), numIn("svConc", inp.concurrency, 1, 4096), inp.prov.concurrency)}
-    ${fld(t("sv_prec"), sel("svPrec", inp.precision, Object.keys(Serve.PREC).map(k => [k, k])), inp.prov.precision)}${fld(t("sv_util"), numIn("svUtil", inp.util, 0.05, 1, 0.05), inp.prov.util)}
+    ${fld(t("sv_prec"), sel("svPrec", inp.precision, Object.keys(Serve.PREC).map(k => [k, k === "stored" ? t("sv_stored", {b: inp.stored_bytes_per_param}) : k])), inp.prov.precision)}${fld(t("sv_util"), numIn("svUtil", inp.util, 0.05, 1, 0.05), inp.prov.util)}
     ${fld(t("sv_prompt"), numIn("svPrompt", inp.prompt, 0, 1e6), inp.prov.prompt)}${stageKnobs}
+    ${(lp => lp ? fld(t("sv_loops"), numIn("svLoops", lp.k, 1, 64), lp.k_from === "user" ? "user" : "cfg") + fld(t("sv_lcache"), sel("svLcache", lp.cache, [["per_loop", "per_loop"], ["last_loop", "last_loop"]]), o.opt.loop_cache ? "user" : "cfg") : "")((R.stages.find(x => x.loop) || {}).loop)}
     ${multiNode ? R.stages.filter(s => !s.off).map(s => fld(t("sv_pin", {s: s.name}), sel("svPin" + s.id, o.opt.pin && o.opt.pin[s.id] != null ? o.opt.pin[s.id] : "", [["", t("sv_auto")]].concat(Array.from({length: inp.nodes}, (_, i) => [i, String(i)]))))).join("") : ""}</div>
     <div class="chips svtog">${streamable ? `<label><input type="checkbox" id="svStream" ${R.edges.some(e => e.streaming) ? "checked" : ""}> ${esc(t("sv_stream"))}</label>` : ""}
       ${/^llm/.test(P.kind) ? `<label><input type="checkbox" id="svPd" ${inp.pd ? "checked" : ""}> ${esc(t("sv_pdt"))}</label>` : ""}
       ${live.length > 1 ? `<label><input type="checkbox" id="svPtr" ${o.ptr ? "checked" : ""}> ${esc(t("sv_ptr"))}</label>` : ""}</div>`;
   // ---- diagram
-  const W = 1600, n = R.stages.length, gap = n > 1 ? 210 : 0, bw = Math.min(400, (W - 120 - gap * (n - 1)) / n), by = 190, bh = 210, ox = W / 2 - 130, oy = 26;
+  // boxes keep a readable width: more stages make the drawing wider (it scrolls) instead of squeezing them
+  const n = R.stages.length, gap = n > 1 ? (n > 3 ? 170 : 210) : 0, W = Math.max(1600, 120 + n * 290 + gap * (n - 1)), bw = Math.min(400, (W - 120 - gap * (n - 1)) / n), by = n > 1 ? 190 : 40, bh = 210, ox = W / 2 - 130, oy = 26;
   const pos = {}; let x = (W - (bw * n + gap * (n - 1))) / 2; R.stages.forEach(s => { pos[s.id] = {x, w: bw}; x += bw + gap; });
   const maxB = Math.max(1, ...R.edges.map(e => e.bytes_per_request || 0)), thick = b => b ? 2 + 12 * Math.log10(1 + b / 1e3) / Math.log10(1 + maxB / 1e3) : 1.5;
   const trC = e => e.cross_node ? K.dec : K.enc;
@@ -3759,7 +3864,7 @@ function renderServe() {
   Object.entries(byNode).forEach(([nd, ids]) => { if (!multiNode && Object.keys(byNode).length < 2) return; const xs = ids.map(i => pos[i]), x0 = Math.min(...xs.map(p => p.x)) - 22, x1 = Math.max(...xs.map(p => p.x + p.w)) + 22;
     g += `<rect x="${x0}" y="${by - 40}" width="${x1 - x0}" height="${bh + 66}" rx="16" fill="none" stroke="${K.line}" stroke-dasharray="6 6"/><text x="${x0 + 14}" y="${by - 16}" class="svnl">${esc(t("sv_node", {n: nd}))}</text>`; });
   // orchestrator
-  g += `<rect x="${ox}" y="${oy}" width="260" height="58" rx="12" fill="${K.raised}" stroke="${K.line}"/><text x="${ox + 130}" y="${oy + 35}" text-anchor="middle" class="svo">${esc(t("sv_orch"))}</text>`;
+  if (n > 1) g += `<rect x="${ox}" y="${oy}" width="260" height="58" rx="12" fill="${K.raised}" stroke="${K.line}"/><text x="${ox + 130}" y="${oy + 35}" text-anchor="middle" class="svo">${esc(t("sv_orch"))}</text>`;
   const selE = o.sel && o.sel.type === "edge" ? o.sel.i : -1, selS = o.sel && o.sel.type === "stage" ? o.sel.id : R.who_waits;
   if (live.length > 1 && o.ptr) R.stages.forEach(s => { const p = pos[s.id]; g += `<path d="M${ox + 130} ${oy + 58} C ${ox + 130} ${oy + 110}, ${p.x + p.w / 2} ${by - 70}, ${p.x + p.w / 2} ${by - 2}" stroke="${K.dim}" stroke-width="1.2" stroke-dasharray="4 5" fill="none" opacity="${s.off ? .3 : .9}"/>`; });
   if (live.length > 1 && o.ptr) g += `<text x="${ox + 274}" y="${oy + 92}" class="svel">${esc(t("sv_refs"))}</text>`;
@@ -3769,16 +3874,17 @@ function renderServe() {
     g += `<g class="svedge${selE === i ? " on" : ""}" data-sve="${i}" tabindex="0" role="button"><path d="${path}" stroke="transparent" stroke-width="${Math.max(24, w + 14)}" fill="none"/><path d="${path}" stroke="${c}" stroke-width="${w.toFixed(1)}" fill="none" stroke-linecap="round" marker-end="url(#sva)" ${e.off ? 'stroke-dasharray="3 5"' : ""}/>
       ${o.ptr || live.length < 2 ? `<text x="${mx}" y="${y - w / 2 - 34}" text-anchor="middle" class="svel">${esc(e.kind)}</text><text x="${mx}" y="${y - w / 2 - 12}" text-anchor="middle" class="svel b">${esc(e.bytes_per_request != null ? fB(e.bytes_per_request) + " " + t("sv_per_req") : "?")}</text><text x="${mx}" y="${y + w / 2 + 24}" text-anchor="middle" class="svel2">${esc(e.off ? t("sv_off") : e.transport.name.replace("Connector", "") + (e.streaming ? " · " + t("sv_stream_on") : ""))}</text>` : `<text x="${(a.x + b.x + b.w) / 2}" y="${by + bh + 34}" text-anchor="middle" class="svel">${esc(lab)} ×2</text>`}</g>`; });
   R.stages.forEach(s => { const p = pos[s.id], on = selS === s.id, waits = R.who_waits === s.id && live.length > 1;
+    const clip = (str, px, cw) => { str = String(str); const n = Math.max(4, Math.floor(px / cw)); return str.length > n ? str.slice(0, n - 1) + "…" : str; }, iw = p.w - 40;
     const icon = s.engine === "AR" ? "↻" : s.engine === "encoder" ? "▤" : "≋", where = s.off ? t("sv_off") : !s.place ? t("sv_nofit") : `GPU ${s.place.gpus.join(",")}${s.place.shared ? " · " + t("sv_shared") : ""}${s.tp > 1 ? " · TP " + s.tp : ""}`;
     g += `<g class="svstage${on ? " on" : ""}" data-svs="${s.id}" tabindex="0" role="button" opacity="${s.off ? .45 : 1}"><rect x="${p.x}" y="${by}" width="${p.w}" height="${bh}" rx="16" fill="url(#svg1)" stroke="${on ? K.ink : waits ? K.dec : K.line}" stroke-width="${on || waits ? 2.4 : 1.2}"/>
-      <text x="${p.x + 20}" y="${by + 44}" class="svi">${icon}</text><text x="${p.x + 58}" y="${by + 42}" class="svn">${esc(s.name)}</text><text x="${p.x + p.w - 18}" y="${by + 42}" text-anchor="end" class="svk">${esc(s.engine)}</text>
+      <text x="${p.x + 20}" y="${by + 44}" class="svi">${icon}</text><text x="${p.x + 58}" y="${by + 42}" class="svn"><title>${esc(s.name)}</title>${esc(clip(s.name, iw - 40 - (s.engine.length * 9 + 14), 14.5))}</text><text x="${p.x + p.w - 18}" y="${by + 42}" text-anchor="end" class="svk">${esc(s.engine)}</text>
       <text x="${p.x + 20}" y="${by + 90}" class="svb">${esc(fP(s.params))}</text>
-      <text x="${p.x + 20}" y="${by + 120}" class="svk">${esc(fB(s.weight_bytes) + " " + inp.precision + (s.kv && s.kv.per_token ? " + KV " + fB(s.kv_total) : ""))}</text>
-      ${s.active_params < s.params ? `<text x="${p.x + 20}" y="${by + 146}" class="svk">${esc(fP(s.active_params) + " " + t("sv_active_s"))}</text>` : ""}
-      <text x="${p.x + 20}" y="${by + 172}" class="svk">${esc((s.steps || 0) + " " + t("sv_l"))}${s.inner && s.inner.steps ? ` (× ${s.inner.steps + 1} ${esc(s.inner.what)})` : ""}</text>
-      <text x="${p.x + 20}" y="${by + 196}" class="svg ${s.place ? "" : "bad"}">${esc(where)}</text>
+      <text x="${p.x + 20}" y="${by + 120}" class="svk">${esc(clip(fB(s.weight_bytes) + " " + (inp.precision === "stored" ? t("sv_stored_s") : inp.precision) + (s.kv && s.kv.per_token ? " + KV " + fB(s.kv_total) : ""), iw, 8.8))}</text>
+      ${s.active_params < s.params ? `<text x="${p.x + 20}" y="${by + 146}" class="svk">${esc(clip(fP(s.active_params) + " " + t("sv_active_s"), iw, 8.8))}</text>` : ""}
+      <text x="${p.x + 20}" y="${by + 172}" class="svk">${esc(clip((s.steps || 0) + " " + t("sv_l") + (s.inner && s.inner.steps ? ` (× ${s.inner.steps + 1} ${s.inner.what})` : ""), iw, 8.8))}</text>
+      <text x="${p.x + 20}" y="${by + 196}" class="svg ${s.place ? "" : "bad"}">${esc(clip(where, iw, 10.4))}</text>
       ${waits ? `<text x="${p.x + p.w / 2}" y="${by + bh + 34}" text-anchor="middle" class="svw">${esc(t("sv_waits", {s: s.name}))}</text>` : ""}</g>`; });
-  const diag = `<div class="hscroll"><svg id="svSvg" viewBox="0 0 ${W} ${by + bh + 56}" style="min-width:${Math.max(760, n * 300)}px" role="img" aria-label="${esc(t("sv_h2"))}">${g}</svg></div>
+  const diag = `<div class="hscroll"><svg id="svSvg" viewBox="0 0 ${W} ${by + bh + 56}" style="min-width:${Math.max(760, W * 0.62)}px" role="img" aria-label="${esc(t("sv_h2"))}">${g}</svg></div>
     ${live.length > 1 ? `<p class="dim svptr">${esc(t(o.ptr ? "sv_ptr_on" : "sv_ptr_off"))} <span class="svleg"><i style="background:${K.enc}"></i>SharedMemory <i style="background:${K.dec}"></i>Mooncake (RDMA)</span></p>` : ""}`;
   // ---- weights vs loops
   const pc = v => (v * 100).toFixed(v < .1 ? 1 : 0) + "%";
@@ -3800,12 +3906,12 @@ function renderServe() {
   else { const s = R.stages.find(x => x.id === selS) || live[0]; if (s) det = `<h4>${esc(s.name)} <span class="dim mono">${esc(s.model_stage)}</span></h4>
       ${row(t("sv_d_engine"), esc(s.engine + (s.exec ? " · " + s.exec : "")), P.supported ? "src" : "est")}${row(t("sv_d_comps"), `<span class="mono">${esc(s.comps.slice(0, 4).join(", ") + (s.comps.length > 4 ? " …" : ""))}</span>`)}
       ${row(t("sv_d_params"), esc(fP(s.params)), "meas")}${row(t("sv_d_active"), esc(fP(s.active_params)) + ` <span class="dim">(${esc(s.active_basis)})</span>`, s.prov.active)}
-      ${row(t("sv_d_bytes", {p: inp.precision}), esc(fB(s.weight_bytes)), "est")}
+      ${row(t("sv_d_bytes", {p: inp.precision === "stored" ? t("sv_stored_s") : inp.precision}), esc(fB(s.weight_bytes)), "est")}
       ${s.kv ? row(t("sv_d_kvtok"), s.kv.per_token != null ? esc(fB(s.kv.per_token)) + ` <span class="dim">(${esc(s.kv.note)})</span>` : `<span class="dim">${esc(s.kv.note)}</span>`, s.kv.prov) : ""}
       ${s.kv && s.kv.per_token ? row(t("sv_d_kvtot", {c: inp.ctx.toLocaleString("en-US"), n: inp.concurrency}), esc(fB(s.kv_total)), "est") : ""}
       ${row(t("sv_d_need"), esc(fB(s.mem_need)), "est")}${row(t("sv_d_tp"), s.tp ? String(s.tp) + ` <span class="dim">(${esc(s.tp_note)})</span>` : `<span class="dim">${esc(s.tp_note)}</span>`, "est")}
       ${s.place ? row(t("sv_d_place"), esc(`node ${s.place.node} · GPU ${s.place.gpus.join(",")}${s.place.shared ? " · " + t("sv_shared") : ""}`), "est") + row(t("sv_d_util"), String(s.util), "est") : ""}
-      ${row(t("sv_d_steps"), String(s.steps || 0), s.prov.steps || s.prov.tokens)}
+      ${row(t("sv_d_steps"), String(s.steps || 0), s.prov.steps || s.prov.tokens)}${s.loop ? row(t("hp_loop"), esc(s.loop.note), s.loop.k_from) : ""}
       ${s.inner ? row(t("sv_d_inner"), esc(`${s.inner.what}: ${s.inner.steps} × ${fP(s.inner.params)} per step — ${LANG === "th" && s.inner.note_th ? s.inner.note_th : s.inner.note}`) + ` <a href="${esc(s.inner.source)}" target="_blank" rel="noopener">${esc(t("sv_src"))}</a>`, "src") : ""}`; }
   // ---- checks
   const lv = {warn: "!", info: "i", ok: "✓"};
@@ -3827,6 +3933,7 @@ function renderServe() {
   R.stages.forEach(s => { const el = $("#svT" + s.id); if (el) el.onchange = () => { o.opt.tokens = Object.assign({}, o.opt.tokens || {}); R.stages.forEach(x => { if (o.opt.tokens[x.id] == null && x.engine === "AR" && !x.off) o.opt.tokens[x.id] = x.tokens; });
       o.opt.tokens[s.id] = Math.max(0, +el.value || 0); o.opt.preset = ""; o.opt.off = R.stages.filter(x => x.off).map(x => x.id); if (+el.value > 0) o.opt.off = o.opt.off.filter(i => i !== s.id && !R.edges.some(e => e.to === i && e.from === s.id)); renderServe(); };
     const pn = $("#svPin" + s.id); if (pn) pn.onchange = () => { o.opt.pin = Object.assign({}, o.opt.pin || {}); if (pn.value === "") delete o.opt.pin[s.id]; else o.opt.pin[s.id] = +pn.value; renderServe(); }; });
+  on("svLoops", "loops", el => Math.max(1, Math.round(+el.value || 1))); on("svLcache", "loop_cache", el => el.value);
   const cs = $("#svStream"); if (cs) cs.onchange = () => set("stream", cs.checked);
   const cp = $("#svPd"); if (cp) cp.onchange = () => { o.sel = null; set("pd", cp.checked); };
   const cr = $("#svPtr"); if (cr) cr.onchange = () => { o.ptr = cr.checked; renderServe(); };
@@ -4071,6 +4178,9 @@ function shareRows() {
     REG_ORDER.forEach(r => add(`${dn} · ${regTitle(r).toLowerCase()} ×${nl(D, r)}`, sumR(D, r), "tok", "d", r));
     if (emb1 && D.headTot.bytes < 1e6) add(`${dn} · final norm`, Object.assign({}, D.headTot, {flops: 0}), "in", "d"); else add(`${dn} · norm + logits${D.head.mtp ? " + MTP" : ""}`, D.headTot, "tok", "d"); }
   const ac = moeActive(S.M); rows.forEach(r => r.read = r.p.bytes * (r.per === "tok" || r.per === "step" ? tk : 1) * (ac && /moe|expert/i.test(r.reg || "") ? ac : 1));
+  // a token reads one row of the embedding table, not the whole table (tied or not)
+  if (D && !D.headTot.shared) { const emb = rows.find(r => / · token embedding/.test(r.name) && r.c === "d"), tw = D.stemTot.w.find(w => w.shape.length === 2 && w.shape[0] > 1000);
+    if (emb && tw && emb.p.params) { const tb = emb.p.bytes * (prod(tw.shape) / emb.p.params); emb.read = (emb.p.bytes - tb + tb / tw.shape[0]) * tk; } }
   if (D && D.headTot.shared) { const emb = rows.find(r => / · token embedding/.test(r.name) && r.c === "d"), lg = rows.find(r => / · norm \+ logits/.test(r.name)); const tw = D.stemTot.w.find(w => w.shape.length === 2 && w.shape[0] > 1000);
     if (emb && lg && tw) { const tb = emb.p.bytes * (prod(tw.shape) / Math.max(1, emb.p.params)); emb.read = (emb.p.bytes - tb + tb / tw.shape[0]) * tk; lg.read = tb * tk; } }
   return rows;
@@ -4086,6 +4196,7 @@ function insights() {
   if (D && D.headTot.shared) out.push([C.ok, "✓", t("i_tied")]);
   // an untied head has the embedding's shape by design; only a checkpoint that says it is tied yet stores both is "split"
   if ((M.kind === "ops" || M.meta.tieCfg === true) && D && D.head.logits && D.head.logits.w.length && D.stem.embed && D.stem.embed.w.some(w => D.head.logits.w.some(l => l.shape.join() === w.shape.join()))) out.push([C.red, "!", t("i_split_emb")]);
+  { const lp = M.cfg && Plan.loopOf(M.cfg); if (lp) out.push([C.blue, "↻", t("i_loop", {i: lp.in, r: lp.rec, o: lp.out, k: lp.k, d: lp.depth, d2: lp.in + 2 * lp.rec + lp.out, d4: lp.in + 4 * lp.rec + lp.out})]); }
   if (M.meta.kv_heads && M.meta.heads && M.meta.kv_heads < M.meta.heads) out.push([C.ok, "✓", t("i_gqa", {kv: M.meta.kv_heads, h: M.meta.heads, x: M.meta.heads / M.meta.kv_heads})]);
   if (M.meta.family === "prefix") out.push([C.blueL, "i", t("i_prefix")]);
   if (D) { const lin = D.layers.filter(L => L.regions.linear).length, full = D.layers.filter(L => L.regions.self).length;

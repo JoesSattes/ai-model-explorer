@@ -184,3 +184,44 @@ def test_latent_attention_kv(tmp_path):
                                                       "qk_nope_head_dim": NOPE, "v_head_dim": VD, "vocab_size": V}))
     kv = ame.explore(str(tmp_path)).serve_plan()["stages"][0]["kv"]
     assert kv["basis"] == "mla" and kv["per_token"] == L * (R + ROPE) * 2 and kv["prov"] == "cfg"
+
+
+def test_dory_looped(tmp_path):
+    """NVIDIA Dory (looped nGPT): tensor names as vLLM PR #60149 loads them; KV grows with k only in per_loop mode."""
+    D, L, H, KV, HD, F, V = 256, 24, 4, 2, 64, 512, 2000
+    types = ["mlp" if i % 2 else "full_attention" if i % 8 == 6 else "sliding_attention" for i in range(L)]
+    t = {"backbone.embeddings.weight": [V, D], "lm_head.weight": [V, D], "lm_head.logit_scale": [V]}
+    for i, ty in enumerate(types):
+        p = f"backbone.layers.{i}."
+        if ty == "mlp":
+            t.update({p + "mixer.gate_proj.weight": [F, D], p + "mixer.up_proj.weight": [F, D], p + "mixer.down_proj.weight": [D, F],
+                      p + "mixer.suv_gate": [F], p + "mixer.suv_up": [F], p + "mlp_alpha": [D]})
+        else:
+            t.update({p + "mixer.q_proj.weight": [H * HD, D], p + "mixer.k_proj.weight": [KV * HD, D], p + "mixer.v_proj.weight": [KV * HD, D],
+                      p + "mixer.g_proj.weight": [H * HD, D], p + "mixer.o_proj.weight": [D, H * HD], p + "mixer.sqk": [H * HD],
+                      p + "mixer.s_gate": [H * HD], p + "attn_alpha": [D]})
+    _write(tmp_path / "model.safetensors", t)
+    (tmp_path / "config.json").write_text(json.dumps({"model_type": "dory", "architectures": ["DoryForCausalLM"], "vocab_size": V, "hidden_size": D,
+        "num_hidden_layers": L, "intermediate_size": F, "num_attention_heads": H, "num_key_value_heads": KV, "head_dim": HD, "sliding_window": 1024,
+        "layer_types": types, "n_input_layers": 4, "n_recurrent_layers": 16, "n_output_layers": 4, "n_recurrent_loops": 1, "recurrent_kv_cache_mode": "per_loop"}))
+    m = ame.explore(str(tmp_path))
+    full = [i for i, ty in enumerate(types) if ty == "full_attention"]
+    rec_full = [i for i in full if 4 <= i < 20]
+    per = lambda k: (len(full) + len(rec_full) * (k - 1)) * 2 * KV * HD * 2
+    r1, r4, r4l = m.serve_plan(), m.serve_plan(loops=4), m.serve_plan(loops=4, loop_cache="last_loop")
+    assert r1["stages"][0]["loop"]["depth"] == 24 and r4["stages"][0]["loop"]["depth"] == 4 + 16 * 4 + 4
+    assert r1["stages"][0]["kv"]["per_token"] == per(1) and r4["stages"][0]["kv"]["per_token"] == per(4)
+    assert r4l["stages"][0]["kv"]["per_token"] == per(1)
+    ids = {c["id"] for c in r4["checks"]}
+    assert {"vllm_support", "loops"} <= ids
+    assert '"n_recurrent_loops":4' in r4["export"]["commands"][0] and "#60149" in r4["export"]["commands"][0]
+    assert any("Looped model" in x for x in m.insights())
+
+
+def test_per_layer_topk_list():
+    """Hunyuan lists top-k per layer; the plan reads the largest instead of producing NaN."""
+    import ai_model_explorer._engine as E
+    eng = E.Engine()
+    I = {"comps": [{"id": "(root)", "role": "backbone", "params": 100, "d": 8, "modality": "text"}], "hp": {"experts": 8, "vocab": 10}, "tensors": {}}
+    out = eng.plan(I, {}, {"num_experts_per_tok": [2, 2, 2]}, {"total": 100, "moe_params": 80})
+    assert "NaN" not in json.dumps(out)

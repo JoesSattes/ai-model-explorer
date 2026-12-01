@@ -56,6 +56,8 @@ function normalize(manifest, hint = {}) { // hint: {bits, group} from config.jso
       if ((w.dtype === "I8" || w.dtype === "U8") && sc && /E8M0/.test(sc.dtype) && sc.shape.length === w.shape.length && w.shape[w.shape.length - 1] % sc.shape[sc.shape.length - 1] === 0) { // MXFP4 (DeepSeek-V4 experts): two 4-bit values per byte, one power-of-two scale per 32
         shape = [...w.shape.slice(0, -1), w.shape[w.shape.length - 1] * 2]; qq = q("mxfp4", 4, {group: Math.round(shape[shape.length - 1] / sc.shape[sc.shape.length - 1])}); }
       else if (w.dtype === "U8" && sc && /F8/.test(sc.dtype) && sc.shape.length === w.shape.length) { shape = [...w.shape.slice(0, -1), w.shape[w.shape.length - 1] * 2]; qq = q("nvfp4", 4, {group: Math.round(shape[shape.length - 1] / sc.shape[sc.shape.length - 1])}); }
+      else if (/F8/.test(w.dtype) && sc && /E8M0/.test(sc.dtype) && sc.shape.length === w.shape.length && w.shape[w.shape.length - 1] % sc.shape[sc.shape.length - 1] === 0) // MXFP8 (Dory MXFP8): power-of-two scale per 32 values
+        qq = q("mxfp8", 8, {group: Math.round(w.shape[w.shape.length - 1] / sc.shape[sc.shape.length - 1])});
       else if (/F8/.test(w.dtype)) { const n = sc ? prod(sc.shape) : 0; qq = q("fp8", 8, {scale: !sc ? "none" : n === 1 ? "per-tensor" : sc.shape.length === 2 && sc.shape[1] > 1 ? "block" : "per-channel"}); }
       else if (w.dtype === "U32" && g.scales && g.biases) { const pc = w.shape[w.shape.length - 1], sc = g.scales.shape[g.scales.shape.length - 1], OK = [1, 2, 3, 4, 5, 6, 8]; // MLX: cols = in·bits/32, scales = in/group; bits and group trade off, so the config decides when present
         const Gs = [...new Set([hint.group, 64, 32, 128].filter(Boolean))], fit = Gs.map(G => 32 * pc / (sc * G)).filter(b => OK.includes(b));
@@ -153,7 +155,9 @@ function classify0(names, T, d, ctx) {
   // recurrent / linear-attention mixers without a conv: per-head gate projections [<=64, d] or decay/mix vectors on the mixer itself
   const gates = M.filter(n => T[n].shape[1] === d && T[n].shape[0] <= 64);
   const decay = direct.filter(n => { const s = T[n].shape; return s.length === 1 && s[0] === d || s.length === 3 && s[0] === 1 && s[1] === 1; });
-  if (outs.length && ins.length >= 2 && (gates.length >= 2 && !ctx.expertList || decay.length >= 2)) { ev.push(gates.length ? `per-head gates [${T[gates[0]].shape.join("×")}]` : `${decay.length} decay/mix vectors`); return {kind: "ssm", ev}; }
+  // per-channel scale vectors next to q/k/v projections are nGPT-style scales (Dory's sqk, s_gate), not a state decay
+  const qkvNamed = ctx.lex && ["q_proj", "k_proj", "v_proj"].every(k => M.some(n => n.includes(k)));
+  if (outs.length && ins.length >= 2 && (gates.length >= 2 && !ctx.expertList || decay.length >= 2 && !qkvNamed)) { ev.push(gates.length ? `per-head gates [${T[gates[0]].shape.join("×")}]` : `${decay.length} decay/mix vectors`); return {kind: "ssm", ev}; }
   // feed-forward: d -> f (one or two parallel) -> d
   if (M.length <= 3 && outs.length === 1 && ins.length === M.length - 1 && ins.length >= 1) {
     const f = T[outs[0]].shape[1], ups = ins.map(n => T[n].shape[0]);
@@ -232,6 +236,8 @@ function infer(manifest, opts = {}) {
     const multiRoot = [...R.kids.values()].filter(k => k.all.length >= 3).length > 1; // several top-level components (diffusers folders, VAE + transformer)
     while (h.parent && !inner.some(O => !under(O, h) && under(O, h.parent)) && !(h.parent === R && multiRoot)) h = h.parent;
     if (!homes.has(h)) homes.set(h, []); homes.get(h).push(L); }
+  // no repeated stack at all (ALBERT shares one layer; a VQ model is all convolutions): the whole model is one component
+  if (!homes.size && Object.keys(T).length) homes.set(R, []);
   // nested homes (e.g. a vision tower inside the model home): keep both; a tensor belongs to the deepest home that prefixes it
   const homeList = [...homes.keys()].sort((a, b) => b.path.length - a.path.length);
   const ownerHome = name => homeList.find(h => !h.path || name.startsWith(h.path + ".")) || null;
